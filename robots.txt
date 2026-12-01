@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /api/
+Disallow: /.netlify/
+Disallow: /horse.html
+
+Sitemap: https://brightdressage.com/sitemap.xml
