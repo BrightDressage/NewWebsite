@@ -989,3 +989,6 @@ article#boot-camp.svc-card { background:var(--white); padding:0; display:flex; }
 .oc-approach-inner { max-width:760px; }
 .oc-approach-inner p:not(.section-tag) { font-size:1rem; line-height:1.85; color:#555; text-align:center; }
 @media (max-width: 900px) { #oc-approach { padding:64px 0 24px; } }
+.oc-cards .coaching-card { display:flex; flex-direction:column; }
+.oc-cards .btn-pkg { margin-top:auto; }
+.oc-cards ~ .coaching-btns { justify-content:center; }
