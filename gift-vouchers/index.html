@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dressage Gift Vouchers | Bright Dressage</title>
+<meta name="description" content="Gift vouchers for dressage lessons, online coaching and clinics with Grand Prix rider Joseph Bright. Christmas, birthday and special occasion designs, valid 12 months.">
+<meta property="og:title" content="Dressage Gift Vouchers | Bright Dressage">
+<meta property="og:description" content="Gift vouchers for dressage lessons, online coaching and clinics with Grand Prix rider Joseph Bright. Christmas, birthday and special occasion designs, valid 12 months.">
+<meta property="og:image" content="https://brightdressage.com/hero-joseph.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="/logo-horse.png">
+<link rel="stylesheet" href="/style.css">
+
+<link rel="canonical" href="https://brightdressage.com/gift-vouchers">
+<style>
+#stay { background:var(--off-white); padding:100px 0; }
+.stay-grid { display:grid; grid-template-columns:1.1fr 1fr; gap:64px; align-items:center; }
+.stay-photos { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+.stay-photos img { width:100%; height:auto; aspect-ratio:1; object-fit:cover; display:block; }
+.stay-photos .stay-main { grid-column:1 / -1; aspect-ratio:16/10; }
+.stay-copy h2 { margin-bottom:18px; }
+.stay-copy > p:not(.section-tag) { font-size:0.95rem; line-height:1.8; color:#555; }
+.stay-points { list-style:none; margin:22px 0 28px; padding:0; }
+.stay-points li { font-size:0.88rem; color:var(--dark-grey); padding:10px 0 10px 26px; border-bottom:1px solid var(--light-grey); position:relative; }
+.stay-points li::before { content:'\2713'; position:absolute; left:0; color:var(--accent); }
+@media (max-width: 900px) { #stay { padding:72px 0; } .stay-grid { grid-template-columns:1fr; gap:32px; } }
+</style>
+<link rel="stylesheet" href="/vouchers.css">
+</head>
+
+<body class="sub-page">
+
+<nav id="navbar">
+<div class="nav-inner">
+<a href="/" class="nav-logo-wrap">
+<img src="/logo-horse.png" alt="Bright Dressage" class="nav-logo-img">
+<span class="nav-logo-text">BRIGHT<span>DRESSAGE</span></span>
+</a>
+<ul class="nav-links">
+<li class="mobile-menu-header">
+<div class="mobile-menu-logo">
+<img src="/logo-horse.png" alt="Bright Dressage" class="mobile-menu-horse">
+<span class="mobile-menu-brand">BRIGHT<span>DRESSAGE</span></span>
+</div>
+<button class="mobile-close" id="mobile-close" aria-label="Close menu">&#10005;</button>
+</li>
+<li><a href="/#about">About</a></li>
+<li><a href="/#services">Services</a></li>
+<li><a href="/online-coaching">Online Coaching</a></li>
+<li><a href="/sales/">Horses for Sale</a></li>
+<li class="nav-gift"><a href="/gift-vouchers">Gift Vouchers</a></li>
+<li class="nav-mobile-only"><a href="/book">Book</a></li>
+<li><a href="/#events">Events</a></li>
+<li><a href="/results">Results</a></li>
+<li><a href="/#contact">Contact</a></li>
+</ul>
+<a href="/book" class="nav-cta">Book Now</a>
+<button class="hamburger" id="hamburger">&#9776;</button>
+</div>
+</nav>
+
+<main class="sub-main">
+<section class="gv-page">
+<div class="container">
+<div class="gv-hero">
+<div class="gv-intro">
+<span class="section-label">Gift Vouchers</span>
+<h1>Give the Gift of Training</h1>
+<p>A Bright Dressage gift voucher for Christmas, a birthday or any special occasion. Choose the occasion, add a personal message, and download it straight away or have it emailed. Valid for 12 months against lessons, boot camps, online coaching and clinics with Joseph Bright.</p>
+</div>
+<img id="gv-box" class="gv-box" src="/gift-vouchers/box-christmas.jpg" alt="A Bright Dressage gift voucher in a gift box with a gold ribbon" width="1400" height="987">
+</div>
+<div class="gv-layout">
+<form class="gv-form" id="gv-form" novalidate>
+<fieldset><legend>1. Choose the occasion</legend>
+<div class="gv-themes">
+<button type="button" class="gv-theme is-active" data-theme="christmas" aria-pressed="true"><span class="sw sw-christmas"></span>Christmas</button>
+<button type="button" class="gv-theme" data-theme="birthday" aria-pressed="false"><span class="sw sw-birthday"></span>Birthday</button>
+<button type="button" class="gv-theme" data-theme="occasion" aria-pressed="false"><span class="sw sw-occasion"></span>Special Occasion</button>
+</div></fieldset>
+<fieldset><legend>2. Choose a value</legend>
+<div class="gv-amounts" id="gv-amounts"></div>
+<div class="gv-custom-row" id="gv-custom-row" hidden><label for="gv-custom">Amount in pounds</label><div class="gv-pound"><span>£</span><input type="number" id="gv-custom" min="25" max="1000" step="1" inputmode="numeric" placeholder="e.g. 75"></div></div>
+</fieldset>
+<fieldset><legend>3. Personalise it</legend>
+<div class="gv-row"><label>To<input name="to" maxlength="60" placeholder="Recipient's name" required></label><label>From<input name="from" maxlength="60" placeholder="Your name" required></label></div>
+<label>Personal message <small>(optional, up to 240 characters)</small><textarea name="message" maxlength="240" rows="3" placeholder="e.g. Happy Christmas! Enjoy your lessons with Joe."></textarea></label>
+</fieldset>
+<fieldset><legend>4. How should it arrive?</legend>
+<label class="gv-radio"><input type="radio" name="send_to" value="me" checked> Email it to me (and download it straight away)</label>
+<label class="gv-radio"><input type="radio" name="send_to" value="recipient"> Email it to the recipient as well, now or on a date you choose</label>
+<label>Your email <small>(for your receipt and voucher)</small><input type="email" name="email" required placeholder="you@example.com"></label>
+<div id="gv-recipient-row" hidden><div class="gv-row"><label>Recipient's email<input type="email" name="recipient_email" placeholder="them@example.com"></label><label>Send it on <small>(leave blank to send now)</small><input type="date" name="send_on" id="gv-send-on"></label></div></div>
+</fieldset>
+<p class="gv-error" id="gv-error" role="alert"></p>
+<button type="submit" class="btn-dark gv-buy">Buy Voucher</button>
+<p class="gv-secure">Secure payment by card, Apple Pay or Google Pay through Stripe.</p>
+</form>
+<div class="gv-side">
+<p class="gv-side-label">Your voucher</p>
+<div id="gv-preview"></div>
+<ul class="gv-points">
+<li>Valid for 12 months from purchase</li>
+<li>Use against private lessons, boot camps, online coaching or clinics</li>
+<li>Download as a PDF to print, or send by email</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="container footer-inner">
+<img src="/logo-horse.png" alt="Bright Dressage" class="footer-logo-img">
+<div class="footer-logo">BRIGHT<span>DRESSAGE</span></div>
+<p class="footer-tagline">British Dressage Rider &amp; Trainer · Cork Farm, Long Hill, Old Wives Lees, Canterbury, Kent, UK, CT4 8BN · Online Coaching Worldwide</p>
+<div class="footer-links">
+<a href="/#about">About</a>
+<a href="/#services">Services</a>
+<a href="/online-coaching">Online Coaching</a>
+<a href="/book">Book</a>
+<a href="/#events">Clinics &amp; Events</a>
+<a href="/results">Results</a>
+<a href="/sales/">Horses for Sale</a>
+<a href="/gift-vouchers">Gift Vouchers</a>
+<a href="/#contact">Contact</a>
+<a href="/privacy">Privacy Policy</a>
+<a href="/#" data-cookie-settings>Cookie Settings</a>
+</div>
+<div class="footer-social">
+<a href="https://www.instagram.com/brightdressage" target="_blank" rel="noopener" class="soc soc-instagram" aria-label="Instagram"></a>
+<a href="https://www.facebook.com/brightdressage" target="_blank" rel="noopener" class="soc soc-facebook" aria-label="Facebook"></a>
+<a href="https://www.youtube.com/@brightdressage" target="_blank" rel="noopener" class="soc soc-youtube" aria-label="YouTube"></a>
+<a href="https://www.tiktok.com/@josephbright963" target="_blank" rel="noopener" class="soc soc-tiktok" aria-label="TikTok"></a>
+</div>
+<p class="footer-copy">&copy; 2026 Bright Dressage · Joseph Bright · All rights reserved</p>
+<p class="footer-bd"><a href="https://britishdressage.online/rider_results/21928" target="_blank">View Joseph's British Dressage Profile &rarr;</a></p>
+<p class="footer-credit">Designed by PipSEO Websites</p>
+</div>
+</footer>
+<script src="/script.js"></script>
+<script src="/vouchers.js"></script>
+<script src="/cookies.js"></script>
+</body>
+</html>
