@@ -67,12 +67,6 @@
 <li>&#10003; No British Dressage membership needed</li>
 </ul>
 </div>
-<div class="oc-cur" role="group" aria-label="Show prices in">
-<span class="oc-cur-label">Show prices in</span>
-<button type="button" data-cur="GBP" class="is-on">&pound; GBP</button>
-<button type="button" data-cur="EUR">&euro; EUR</button>
-<button type="button" data-cur="USD">$ USD</button>
-</div>
 <div class="coaching-card-wrap oc-cards">
 <div class="coaching-card featured-pkg">
 <div class="pkg-header">Live Online Lesson</div>
@@ -105,7 +99,7 @@
 <a href="#contact" class="btn-pkg">Enquire</a>
 </div>
 </div>
-<p class="oc-currency" id="oc-cur-note">Prices are in pounds sterling (GBP). Your card converts the amount automatically, wherever you are.</p>
+<p class="oc-currency" id="oc-cur-note">Prices in pounds sterling (GBP).</p>
 <div class="coaching-btns">
 <a href="/book?type=online" class="btn-primary" data-booking-open="online">Book an Online Session</a>
 <a href="#contact" class="btn-outline-light">Ask a Question</a>
@@ -164,7 +158,7 @@
 <details><summary>What level do I need to be?</summary><p>Any level. Joseph coaches riders from their first dressage tests right up to Grand Prix, amateurs and professionals alike.</p></details>
 <details><summary>Do I need a Pivo?</summary><p>No. A Pivo follows you round the arena automatically, which makes things easier, but a phone on a tripod or a friend filming works too, over Zoom.</p></details>
 <details><summary>Can under 18s have online lessons?</summary><p>Yes, with a parent or guardian's consent. A parent or guardian books the lesson, and a responsible adult must be at the arena for the whole session.</p></details>
-<details><summary>How do I pay?</summary><p>By card when you book. Lessons are charged in pounds sterling (GBP) and your card converts the amount automatically. The euro and dollar prices on this page are a guide, based on today's exchange rate.</p></details>
+<details><summary>How do I pay?</summary><p>By card when you book, in your own currency: pounds, euros or US dollars.</p></details>
 </div>
 </section>
 
@@ -244,32 +238,18 @@
 <script src="/cookies.js"></script>
 <script>
 (function(){
-  var sym={GBP:'\u00a3',EUR:'\u20ac',USD:'$'}, rates={GBP:1}, cur='GBP', date='';
-  var btns=document.querySelectorAll('.oc-cur button'), note=document.getElementById('oc-cur-note');
-  var gbpNote=note?note.textContent:'';
-  function guess(){
-    try{ var s=localStorage.getItem('bd-cur'); if(s&&sym[s]) return s; }catch(e){}
-    var tz=''; try{ tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''; }catch(e){}
-    if(/^America\//.test(tz)) return 'USD';
-    if(/^Europe\//.test(tz) && !/London|Dublin|Belfast|Guernsey|Jersey|Isle_of_Man/.test(tz)) return 'EUR';
-    return 'GBP';
-  }
-  function show(c){
-    if(!rates[c]) c='GBP'; cur=c;
-    btns.forEach(function(b){ b.classList.toggle('is-on', b.getAttribute('data-cur')===c); });
-    document.querySelectorAll('.pkg-price[data-gbp]').forEach(function(el){
-      var g=+el.getAttribute('data-gbp'), from=el.hasAttribute('data-from');
-      if(c==='GBP'){ el.textContent=(from?'From ':'')+'\u00a3'+g; return; }
-      el.innerHTML=(from?'From ':'About ')+sym[c]+Math.round(g*rates[c])+'<span class="oc-gbp">\u00a3'+g+' GBP</span>';
-    });
-    if(note) note.textContent = c==='GBP' ? gbpNote : 'Guide price in '+c+' at today\'s exchange rate'+(date?' ('+date+')':'')+'. You pay in pounds sterling (GBP) and your card converts it automatically.';
-  }
-  btns.forEach(function(b){ b.addEventListener('click', function(){ var c=b.getAttribute('data-cur'); try{ localStorage.setItem('bd-cur', c); }catch(e){} show(c); }); });
-  fetch('https://api.frankfurter.dev/v1/latest?base=GBP&symbols=EUR,USD').then(function(r){ return r.json(); }).then(function(d){
-    rates.EUR=d.rates.EUR; rates.USD=d.rates.USD;
-    if(d.date){ var p=d.date.split('-'); date=p[2]+'/'+p[1]+'/'+p[0]; }
-    show(guess());
-  }).catch(function(){ var w=document.querySelector('.oc-cur'); if(w) w.style.display='none'; });
+  var P={GBP:{s:'£',live:55,video:30,n:'pounds sterling (GBP)'},EUR:{s:'€',live:65,video:35,n:'euros (EUR)'},USD:{s:'$',live:95,video:50,n:'US dollars (USD)'}};
+  var tz=''; try{ tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''; }catch(e){}
+  var c='GBP';
+  if(/^America\//.test(tz)) c='USD';
+  else if(/^Europe\//.test(tz) && !/London|Dublin|Belfast|Guernsey|Jersey|Isle_of_Man/.test(tz)) c='EUR';
+  try{ var q=new URLSearchParams(location.search).get('cur'); if(q&&P[q.toUpperCase()]) c=q.toUpperCase(); }catch(e){}
+  var p=P[c];
+  document.querySelectorAll('.pkg-price[data-gbp]').forEach(function(el){
+    var from=el.hasAttribute('data-from');
+    el.textContent=(from?'From ':'')+p.s+(from?p.video:p.live);
+  });
+  var note=document.getElementById('oc-cur-note'); if(note) note.textContent='Prices in '+p.n+'.';
 })();
 </script>
 </body>
