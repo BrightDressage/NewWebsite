@@ -7,7 +7,7 @@ var N=D.length/2, xs=new Float32Array(N), ys=new Float32Array(N), zs=new Float32
 for(var i=0;i<N;i++){ var la=D[2*i]*Math.PI/180, lo=D[2*i+1]*Math.PI/180;
   xs[i]=Math.cos(la)*Math.sin(lo); ys[i]=Math.sin(la); zs[i]=Math.cos(la)*Math.cos(lo); }
 var tilt=24*Math.PI/180, ct=Math.cos(tilt), st=Math.sin(tilt);
-var sun=[ -0.55, 0.35, 0.76 ]; var sl=Math.hypot(sun[0],sun[1],sun[2]); sun=[sun[0]/sl,sun[1]/sl,sun[2]/sl];
+var sun=[ -0.82, 0.3, 0.48 ]; var sl=Math.hypot(sun[0],sun[1],sun[2]); sun=[sun[0]/sl,sun[1]/sl,sun[2]/sl];
 var kent={la:51.28*Math.PI/180, lo:1.08*Math.PI/180};
 var rot=-20*Math.PI/180, last=0, run=true;
 var still=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -24,8 +24,8 @@ function draw(t){
   var dr=Math.max(1,R/150);
   for(var i=0;i<N;i++){ var p=proj(xs[i],ys[i],zs[i]); if(p[2]<0) continue;
     var l=p[0]*sun[0]+p[1]*sun[1]+p[2]*sun[2];
-    var day=Math.max(0,Math.min(1,(l+0.12)/0.3));
-    var a=(0.16+0.8*day)*(0.35+0.65*p[2]);
+    var day=Math.max(0,Math.min(1,(l+0.05)/0.2));
+    var a=(0.07+0.9*day)*(0.35+0.65*p[2]);
     ctx.fillStyle='rgba('+Math.round(150+80*day)+','+Math.round(125+60*day)+','+Math.round(80+40*day)+','+a.toFixed(3)+')';
     ctx.beginPath(); ctx.arc(cx+p[0]*R, cy-p[1]*R, dr*(0.8+0.4*day), 0, 7); ctx.fill(); }
   var k=proj(Math.cos(kent.la)*Math.sin(kent.lo),Math.sin(kent.la),Math.cos(kent.la)*Math.cos(kent.lo));
