@@ -1,0 +1,135 @@
+/* GIFT VOUCHERS: designs, purchase form, thank-you download.
+   Payment is taken by Stripe Checkout (netlify/functions/voucher-checkout.mjs).
+   Every voucher is recorded on its Stripe payment, so Stripe is the record of what has been sold. */
+(function () {
+  var THEMES = {
+    christmas: { name: 'Christmas', greeting: 'Merry Christmas' },
+    birthday: { name: 'Birthday', greeting: 'Happy Birthday' },
+    occasion: { name: 'Special Occasion', greeting: 'A Gift For You' }
+  };
+  var PRESETS = [
+    { amount: 55, label: '1 Private Lesson', desc: 'One private lesson' },
+    { amount: 110, label: '2 Private Lessons', desc: 'Two private lessons' },
+    { amount: 165, label: '3 Private Lessons', desc: 'Three private lessons' },
+    { amount: 220, label: '4 Private Lessons', desc: 'Four private lessons' },
+    { amount: 495, label: '1 Week Boot Camp', desc: 'One week boot camp' }
+  ];
+  var MIN = 25, MAX = 1000;
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function fmtDate(d) { return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); }
+
+  /* The voucher itself: one design, colourway and artwork set by the occasion */
+  function voucherHTML(v) {
+    var th = THEMES[v.theme] ? v.theme : 'occasion', t = THEMES[th];
+    return '<div class="gv gv-' + th + '"><div class="gv-band"></div>' +
+      '<img src="/gift-vouchers/art-' + th + '.webp" alt="" class="gv-art">' +
+      '<div class="gv-body">' +
+        '<div class="gv-top"><img src="/logo-horse.png" alt="" class="gv-logo"><p class="gv-brand">BRIGHT<span>DRESSAGE</span></p></div>' +
+        '<div><p class="gv-greeting">' + esc(t.greeting) + '</p>' +
+        '<p class="gv-title">Gift Voucher</p>' +
+        '<div class="gv-valrow"><p class="gv-value">£' + esc(v.amount) + '</p><p class="gv-desc">' + esc(v.desc) + '</p></div></div>' +
+        '<div class="gv-names">' +
+          '<p><span>To</span>' + esc(v.to || 'Recipient name') + '</p>' +
+          '<p><span>From</span>' + esc(v.from || 'Your name') + '</p>' +
+        '</div>' +
+        (v.message ? '<p class="gv-message">&ldquo;' + esc(v.message) + '&rdquo;</p>' : '') +
+        '<div><div class="gv-foot">' +
+          '<p><span>Code</span><b>' + esc(v.code || 'BD-XXXX-XXXX') + '</b></p>' +
+          '<p><span>Valid until</span><b>' + esc(v.expires || '12 months from purchase') + '</b></p>' +
+        '</div>' +
+        '<p class="gv-redeem">Redeem against lessons, boot camps, online coaching or clinics with Joseph Bright. Book at brightdressage.com/book or WhatsApp 07771 365693, quoting your code.</p></div>' +
+      '</div></div>';
+  }
+  window.BDVoucher = { html: voucherHTML, themes: THEMES };
+
+  /* PURCHASE PAGE */
+  var form = document.getElementById('gv-form');
+  if (form) {
+    var state = { theme: 'christmas', design: 'ivory', amount: 55, desc: PRESETS[0].desc, custom: false };
+    var preview = document.getElementById('gv-preview');
+    var amountWrap = document.getElementById('gv-amounts');
+    amountWrap.innerHTML = PRESETS.map(function (p, i) {
+      return '<button type="button" class="gv-amt' + (i === 0 ? ' is-active' : '') + '" data-amt="' + p.amount + '"><b>£' + p.amount + '</b><span>' + esc(p.label) + '</span></button>';
+    }).join('') + '<button type="button" class="gv-amt" data-amt="custom"><b>Any amount</b><span>From £' + MIN + '</span></button>';
+    var customRow = document.getElementById('gv-custom-row'), customIn = document.getElementById('gv-custom');
+    function draw() {
+      var f = new FormData(form);
+      var bx = document.getElementById('gv-box'); if (bx) bx.src = '/gift-vouchers/box-' + state.theme + '.jpg';
+      preview.innerHTML = voucherHTML({ theme: state.theme, amount: state.amount || '—', desc: state.desc, to: f.get('to'), from: f.get('from'), message: f.get('message') });
+    }
+    document.querySelectorAll('.gv-theme').forEach(function (b) {
+      b.addEventListener('click', function () {
+        document.querySelectorAll('.gv-theme').forEach(function (x) { x.classList.toggle('is-active', x === b); x.setAttribute('aria-pressed', x === b); });
+        state.theme = b.getAttribute('data-theme'); draw();
+      });
+    });
+    amountWrap.addEventListener('click', function (e) {
+      var b = e.target.closest('.gv-amt'); if (!b) return;
+      amountWrap.querySelectorAll('.gv-amt').forEach(function (x) { x.classList.toggle('is-active', x === b); });
+      var a = b.getAttribute('data-amt');
+      if (a === 'custom') { state.custom = true; customRow.hidden = false; customIn.focus(); setCustom(); }
+      else { state.custom = false; customRow.hidden = true; var p = PRESETS.filter(function (x) { return String(x.amount) === a; })[0]; state.amount = p.amount; state.desc = p.desc; draw(); }
+    });
+    function setCustom() { var n = Math.round(Number(customIn.value)); state.amount = n || ''; state.desc = 'Towards lessons, boot camps or coaching'; draw(); }
+    customIn.addEventListener('input', setCustom);
+    form.addEventListener('input', draw);
+    var rr = document.getElementById('gv-recipient-row');
+    var so = document.getElementById('gv-send-on'); if (so) { var d0 = new Date(); d0.setDate(d0.getDate() + 1); so.min = d0.toISOString().slice(0, 10); }
+    form.querySelectorAll('input[name=send_to]').forEach(function (r) { r.addEventListener('change', function () { var on = form.querySelector('input[name=send_to]:checked').value === 'recipient'; rr.hidden = !on; rr.querySelector('input').required = on; }); });
+    draw();
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var err = document.getElementById('gv-error'); err.textContent = '';
+      var amt = Number(state.amount);
+      if (!amt || amt < MIN || amt > MAX || Math.round(amt) !== amt) { err.textContent = 'Please choose an amount between £' + MIN + ' and £' + MAX + ', in whole pounds.'; return; }
+      var f = new FormData(form);
+      var btn = form.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = 'Taking you to secure payment...';
+      fetch('/api/voucher-checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
+        theme: state.theme, design: state.design, amount: amt, preset: !state.custom, to: f.get('to'), from: f.get('from'), message: f.get('message'), email: f.get('email'),
+        recipientEmail: f.get('send_to') === 'recipient' ? f.get('recipient_email') : '',
+        sendOn: f.get('send_to') === 'recipient' ? (f.get('send_on') || '') : ''
+      }) }).then(function (r) { return r.json(); }).then(function (j) {
+        if (j.url) { location.href = j.url; return; }
+        throw new Error(j.error || 'failed');
+      }).catch(function () {
+        err.textContent = 'Sorry, payment could not be started. Please try again or WhatsApp Joe on 07771 365693.';
+        btn.disabled = false; btn.textContent = 'Buy Voucher';
+      });
+    });
+  }
+
+  /* THANK-YOU PAGE: fetch the paid voucher, show it, download as PDF */
+  var done = document.getElementById('gv-done');
+  if (done) {
+    var sid = new URLSearchParams(location.search).get('session_id');
+    var box = document.getElementById('gv-done-voucher'), msg = document.getElementById('gv-done-msg');
+    if (!sid) { msg.textContent = 'We could not find your voucher. Please check the email from Stripe, or WhatsApp Joe on 07771 365693.'; return; }
+    fetch('/api/voucher?session_id=' + encodeURIComponent(sid)).then(function (r) { return r.json(); }).then(function (v) {
+      if (!v.code) throw new Error('not paid');
+      box.innerHTML = voucherHTML(v);
+      var when = v.sendOn ? new Date(v.sendOn + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+      msg.textContent = 'Thank you. Your voucher is ready to download.' +
+        (v.emailed ? ' A copy has been emailed to you.' : '') +
+        (v.recipientEmail ? (v.sendOn ? ' We\'ll email it to ' + v.recipientEmail + ' on ' + when + '.' : (v.recipientEmailed ? ' It has also been emailed to ' + v.recipientEmail + '.' : '')) : '');
+      var link = location.origin + '/gift-vouchers/voucher?session_id=' + encodeURIComponent(sid);
+      document.getElementById('gv-email').href = 'mailto:?subject=' + encodeURIComponent('A Bright Dressage gift voucher for you') + '&body=' + encodeURIComponent('You have been sent a Bright Dressage gift voucher. View and download it here: ' + link);
+      document.getElementById('gv-done-actions').hidden = false;
+      document.getElementById('gv-download').addEventListener('click', function () { downloadPDF(box.querySelector('.gv'), 'Bright-Dressage-Gift-Voucher-' + v.code + '.pdf'); });
+    }).catch(function () {
+      msg.textContent = 'Your payment is being confirmed. Refresh this page in a moment, or WhatsApp Joe on 07771 365693 if your voucher does not appear.';
+    });
+  }
+
+  /* PDF: renders the voucher at high resolution into an A5 landscape page */
+  function downloadPDF(el, name) {
+    if (!window.html2canvas || !window.jspdf) { window.print(); return; }
+    window.html2canvas(el, { scale: 2, backgroundColor: null, useCORS: true }).then(function (canvas) {
+      var pdf = new window.jspdf.jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a5' });
+      var w = 210, h = 148, ratio = canvas.height / canvas.width, iw = w, ih = w * ratio;
+      if (ih > h) { ih = h; iw = h / ratio; }
+      pdf.addImage(canvas.toDataURL('image/jpeg', 0.95), 'JPEG', (w - iw) / 2, (h - ih) / 2, iw, ih);
+      pdf.save(name);
+    });
+  }
+  window.BDVoucher.download = downloadPDF;
+})();

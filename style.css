@@ -963,3 +963,44 @@ article#boot-camp.svc-card { background:var(--white); padding:0; display:flex; }
 .event-image { padding:0 20px 24px; order:3; }
 .event-image img { max-width:420px; margin:0 auto; }
 }
+
+/* GIFT VOUCHER BANNER (home): full-width festive green strip, content in the site container.
+   Wide screens show the panoramic scene behind the content; smaller screens use the box image. */
+.gift-banner { position:relative; overflow:hidden; color:#f7f1e6; padding:64px 0; background:url(/gift-vouchers/banner-edge-christmas.webp) left center / auto 100% no-repeat, url(/gift-vouchers/banner-edge-christmas-r.webp) right center / auto 100% no-repeat, #0e2a14; }
+.gift-banner-inner { position:relative; z-index:1; display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:48px; align-items:center; }
+.gift-banner-img { order:1; display:block; position:relative; }
+.gift-banner-img::before { content:''; position:absolute; inset:-8% -6%; background:radial-gradient(closest-side, #1a3a1f 0%, rgba(14,42,20,0) 100%); z-index:-1; }
+.gift-banner-text { order:2; }
+.gift-banner-img img { display:block; width:100%; height:auto; max-height:440px; object-fit:contain; }
+.gift-banner h2 { font-family:var(--serif); font-weight:300; font-size:clamp(2rem,3.6vw,3rem); line-height:1.1; margin:6px 0 14px; color:#f7f1e6; }
+.gift-banner p { color:rgba(247,241,230,0.82); line-height:1.8; margin:0 0 26px; max-width:46ch; }
+.gift-banner .section-tag { color:#c9a96e; margin:0; }
+.gift-banner .btn-primary { min-height:48px; display:inline-flex; align-items:center; justify-content:center; }
+@media (min-width: 1200px) {
+.gift-banner { padding:0; min-height:420px; display:flex; align-items:center; }
+.gift-banner::before { content:''; position:absolute; top:0; bottom:0; left:calc(50% - 605px); width:1260px; background:url(/gift-vouchers/banner-pano-christmas.webp) left center / auto 100% no-repeat; pointer-events:none; }
+.gift-banner .container { width:100%; }
+.gift-banner-inner { display:block; }
+.gift-banner-img { display:none; }
+.gift-banner-text { margin-left:640px; padding:48px 0; }
+}
+@media (max-width: 960px) {
+.gift-banner { padding:48px 0 40px; background:#0e2a14; }
+.gift-banner-inner { grid-template-columns:1fr; gap:28px; }
+.gift-banner-text { order:1; text-align:center; }
+.gift-banner .section-tag { text-align:center; }
+.gift-banner p { margin-left:auto; margin-right:auto; }
+.gift-banner-img { order:2; max-width:620px; margin:0 auto; width:100%; }
+}
+@media (max-width: 480px) {
+.gift-banner .btn-primary { width:100%; }
+}
+@media (max-width: 1560px) { .nav-links { gap:26px; } }
+@media (max-width: 1300px) { .nav-links { gap:20px; } }
+
+/* Gift Vouchers menu item: outlined so it stands out */
+.nav-links .nav-gift a, .nav-gift-link { border:1px solid #c9a96e; color:#e7cf98 !important; padding:8px 14px; }
+.nav-links .nav-gift a:hover, .nav-gift-link:hover { background:rgba(201,169,110,0.15); color:#fff !important; }
+@media (max-width: 768px) {
+.nav-links.open .nav-gift a { border:1px solid #c9a96e; padding:10px 22px; color:#e7cf98 !important; display:inline-block; }
+}

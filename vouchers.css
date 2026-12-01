@@ -1,0 +1,108 @@
+/* GIFT VOUCHERS */
+.gv-page { background:var(--off-white); padding:60px 0 90px; }
+.gv-intro { max-width:720px; margin-bottom:36px; }
+.gv-intro h1, .gv-done h1, .gv-admin h1 { font-family:var(--serif); font-weight:300; font-size:clamp(2.4rem,5vw,3.6rem); line-height:1.05; margin:4px 0 14px; }
+.gv-intro p { color:#555; line-height:1.8; font-size:0.98rem; }
+.gv-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.05fr); gap:48px; align-items:start; }
+.gv-form fieldset { border:none; padding:0; margin:0 0 26px; }
+.gv-form legend { font-family:var(--serif); font-size:1.35rem; margin-bottom:12px; padding:0; }
+.gv-form label { display:block; font-size:0.78rem; letter-spacing:0.04em; color:#555; margin-bottom:12px; }
+.gv-form label small { color:#888; letter-spacing:0; }
+.gv-form input:not([type=radio]), .gv-form textarea { display:block; width:100%; margin-top:6px; border:1px solid var(--light-grey); background:#fff; padding:12px 14px; font:400 0.92rem var(--sans); color:var(--black); }
+.gv-form textarea { resize:vertical; }
+.gv-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.gv-themes { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+.gv-theme { display:flex; flex-direction:column; align-items:center; gap:8px; padding:14px 8px; border:1px solid var(--light-grey); background:#fff; cursor:pointer; font:600 0.72rem var(--sans); letter-spacing:0.06em; text-transform:uppercase; color:var(--dark-grey); }
+.gv-theme.is-active { border-color:var(--black); box-shadow:inset 0 0 0 1px var(--black); }
+.sw { width:44px; height:28px; display:block; border:2px solid var(--accent); }
+.sw-christmas { background:#14301f; } .sw-birthday { background:#0a0a0a; } .sw-occasion { background:#f7f1e6; }
+.gv-amounts { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+.gv-amt { display:flex; flex-direction:column; gap:3px; text-align:left; padding:14px 16px; border:1px solid var(--light-grey); background:#fff; cursor:pointer; }
+.gv-amt b { font-family:var(--serif); font-weight:400; font-size:1.5rem; color:var(--black); }
+.gv-amt span { font-size:0.78rem; color:#666; }
+.gv-amt.is-active { border-color:var(--black); box-shadow:inset 0 0 0 1px var(--black); }
+.gv-custom-row { margin-top:12px; }
+.gv-pound { display:flex; align-items:center; gap:8px; max-width:220px; }
+.gv-pound span { font-family:var(--serif); font-size:1.4rem; }
+.gv-radio { display:flex !important; align-items:center; gap:10px; font-size:0.9rem !important; color:var(--black) !important; letter-spacing:0 !important; }
+.gv-error { color:#8a2a2a; font-size:0.88rem; min-height:1em; }
+.gv-buy { width:100%; padding:16px; font-size:0.85rem; border:none; cursor:pointer; }
+.gv-buy:disabled { opacity:0.6; }
+.gv-secure { font-size:0.78rem; color:#777; text-align:center; margin-top:10px; }
+.gv-side { position:sticky; top:96px; }
+.gv-side-label { font-size:0.68rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--accent); font-weight:600; margin-bottom:12px; }
+.gv-points { list-style:none; padding:0; margin:22px 0 0; }
+.gv-points li { padding:10px 0 10px 24px; border-bottom:1px solid var(--light-grey); font-size:0.86rem; color:var(--dark-grey); position:relative; }
+.gv-points li::before { content:'\2713'; position:absolute; left:0; color:var(--accent); }
+
+/* The voucher (A5 landscape): gold band, occasion colourway and photo artwork */
+.gv { --ink:#f7f1e6; --soft:rgba(247,241,230,0.72); --gold:#c9a96e; --label:#c9a96e; --greet:#c9a96e; --line:rgba(201,169,110,0.45); position:relative; overflow:hidden; aspect-ratio:840/592; width:100%; background:#14301f; color:var(--ink); box-shadow:0 20px 50px rgba(0,0,0,0.18); container-type:inline-size; font-family:var(--sans); }
+.gv-birthday { background:#0a0a0a; --greet:#e3a99d; }
+.gv-occasion { background:#f7f1e6; --ink:#161616; --soft:#5f574c; --gold:#a8843f; --label:#7d6230; --greet:#1f4a35; --line:rgba(168,132,63,0.45); }
+.gv p { margin:0; }
+.gv-band { position:absolute; left:5.95%; top:0; bottom:0; width:5.48%; background:linear-gradient(115deg,#a98340 0%,#f1dcaa 28%,#c9a96e 45%,#fff1c9 58%,#b48d4a 78%,#e7cf98 100%); }
+.gv-art { position:absolute; height:auto; }
+.gv-christmas .gv-art { right:3.6%; top:-1%; height:94.6%; width:auto; }
+.gv-birthday .gv-art { right:6%; top:3%; height:93.9%; width:auto; }
+.gv-occasion .gv-art { right:3.6%; top:10.8%; height:72.6%; width:auto; }
+.gv-body { position:absolute; left:17.9%; right:34.5%; top:8.4%; bottom:6.8%; display:flex; flex-direction:column; justify-content:space-between; }
+.gv-top { display:flex; align-items:center; gap:1.4cqw; }
+.gv-logo { height:3.6cqw; width:auto; }
+.gv-brand { font-family:var(--serif); font-weight:600; letter-spacing:0.16em; font-size:2.38cqw; color:var(--ink); }
+.gv-brand span { color:var(--gold); }
+.gv-greeting { font-family:var(--serif); font-style:italic; font-size:3.57cqw; color:var(--greet); line-height:1.2; }
+.gv-title { font-family:var(--serif); font-weight:300; font-size:7.38cqw; line-height:1; color:var(--ink); }
+.gv-valrow { display:flex; align-items:baseline; gap:1.9cqw; margin-top:1.7cqw; }
+.gv-value { font-family:var(--serif); font-size:6.43cqw; line-height:1; color:var(--gold); }
+.gv-desc { font-size:1.43cqw; letter-spacing:0.16em; text-transform:uppercase; color:var(--soft); }
+.gv-names { display:flex; gap:5.7cqw; }
+.gv-names p { font-family:var(--serif); font-size:2.62cqw; color:var(--ink); }
+.gv-names span, .gv-foot span { display:block; font-family:var(--sans); font-size:1.19cqw; letter-spacing:0.2em; text-transform:uppercase; color:var(--label); margin-bottom:0.3cqw; }
+.gv-message { font-family:var(--serif); font-style:italic; font-size:2.14cqw; color:var(--soft); line-height:1.35; }
+.gv-foot { display:flex; gap:5.7cqw; padding-top:1.4cqw; border-top:1px solid var(--line); }
+.gv-foot p { font-size:1.67cqw; color:var(--ink); }
+.gv-foot b { font-weight:600; letter-spacing:0.06em; }
+.gv-redeem { font-size:1.25cqw; color:var(--soft); line-height:1.5; margin-top:0.95cqw !important; }
+
+/* Hero gift box and style picker */
+.gv-hero { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); gap:48px; align-items:center; margin-bottom:44px; }
+.gv-hero .gv-intro { margin-bottom:0; }
+.gv-box { width:100%; height:auto !important; max-height:none !important; aspect-ratio:1400/987; object-fit:cover; display:block; box-shadow:0 20px 50px rgba(0,0,0,0.15); }
+
+/* Thank-you */
+.gv-done { max-width:820px; }
+.gv-done-msg { color:#555; margin-bottom:26px; }
+.gv-done-voucher { margin-bottom:26px; }
+.gv-done-actions { display:flex; gap:12px; flex-wrap:wrap; }
+.gv-done-actions .btn-dark, .gv-done-actions .btn-line { border:none; cursor:pointer; }
+.gv-done-actions .btn-line { border:1px solid var(--black); }
+
+/* Tracker */
+.gva-login { display:flex; gap:10px; max-width:420px; margin-top:20px; }
+.gva-login input, .gva-bar input { flex:1; border:1px solid var(--light-grey); padding:12px 14px; font:400 0.92rem var(--sans); }
+.gva-login button { border:none; cursor:pointer; }
+.gva-bar { display:flex; gap:16px; align-items:center; margin:20px 0 14px; flex-wrap:wrap; }
+.gva-bar span { font-size:0.86rem; color:#555; }
+.gva-table-wrap { overflow-x:auto; background:#fff; border:1px solid var(--light-grey); }
+.gva-table { width:100%; border-collapse:collapse; font-size:0.82rem; }
+.gva-table th { text-align:left; background:var(--black); color:#fff; font-size:0.66rem; letter-spacing:0.1em; text-transform:uppercase; padding:10px; white-space:nowrap; }
+.gva-table td { padding:10px; border-bottom:1px solid var(--light-grey); vertical-align:middle; }
+.gva-table input, .gva-table select { border:1px solid var(--light-grey); padding:6px 8px; font:400 0.82rem var(--sans); max-width:120px; }
+.gva-table .btn-line { padding:7px 12px; font-size:0.66rem; }
+
+@media (max-width: 900px) {
+.gv-hero { grid-template-columns:1fr; gap:24px; margin-bottom:32px; }
+.gv-layout { grid-template-columns:1fr; gap:28px; }
+.gv-side { position:static; order:-1; }
+.gv-page { padding:40px 0 70px; }
+}
+@media (max-width: 600px) {
+.gv-row { grid-template-columns:1fr; }
+.gv-themes { grid-template-columns:repeat(3,1fr); }
+.gv-done-actions a, .gv-done-actions button { width:100%; text-align:center; }
+}
+@media print { body * { visibility:hidden; } .gv, .gv * { visibility:visible; } .gv { position:fixed; inset:0; box-shadow:none; } }
+.gv .gv-title, .gv .gv-names p, .gv .gv-foot p, .gv .gv-foot b, .gv .gv-brand { color:var(--ink); }
+.gv .gv-value, .gv .gv-brand span { color:var(--gold); }
+.gv .gv-greeting { color:var(--greet); }
+.gv .gv-desc, .gv .gv-message, .gv .gv-redeem { color:var(--soft); }

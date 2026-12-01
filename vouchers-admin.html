@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voucher Tracker | Bright Dressage</title>
+<meta name="description" content="Private.">
+<meta property="og:title" content="Voucher Tracker | Bright Dressage">
+<meta property="og:description" content="Private.">
+<meta property="og:image" content="https://brightdressage.com/hero-joseph.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="/logo-horse.png">
+<link rel="stylesheet" href="/style.css">
+
+<link rel="canonical" href="https://brightdressage.com/vouchers-admin">
+<style>
+#stay { background:var(--off-white); padding:100px 0; }
+.stay-grid { display:grid; grid-template-columns:1.1fr 1fr; gap:64px; align-items:center; }
+.stay-photos { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+.stay-photos img { width:100%; height:auto; aspect-ratio:1; object-fit:cover; display:block; }
+.stay-photos .stay-main { grid-column:1 / -1; aspect-ratio:16/10; }
+.stay-copy h2 { margin-bottom:18px; }
+.stay-copy > p:not(.section-tag) { font-size:0.95rem; line-height:1.8; color:#555; }
+.stay-points { list-style:none; margin:22px 0 28px; padding:0; }
+.stay-points li { font-size:0.88rem; color:var(--dark-grey); padding:10px 0 10px 26px; border-bottom:1px solid var(--light-grey); position:relative; }
+.stay-points li::before { content:'\2713'; position:absolute; left:0; color:var(--accent); }
+@media (max-width: 900px) { #stay { padding:72px 0; } .stay-grid { grid-template-columns:1fr; gap:32px; } }
+</style>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="/vouchers.css">
+</head>
+
+<body class="sub-page">
+
+<nav id="navbar">
+<div class="nav-inner">
+<a href="/" class="nav-logo-wrap">
+<img src="/logo-horse.png" alt="Bright Dressage" class="nav-logo-img">
+<span class="nav-logo-text">BRIGHT<span>DRESSAGE</span></span>
+</a>
+<ul class="nav-links">
+<li class="mobile-menu-header">
+<div class="mobile-menu-logo">
+<img src="/logo-horse.png" alt="Bright Dressage" class="mobile-menu-horse">
+<span class="mobile-menu-brand">BRIGHT<span>DRESSAGE</span></span>
+</div>
+<button class="mobile-close" id="mobile-close" aria-label="Close menu">&#10005;</button>
+</li>
+<li><a href="/#about">About</a></li>
+<li><a href="/#services">Services</a></li>
+<li><a href="/online-coaching">Online Coaching</a></li>
+<li><a href="/sales/">Horses for Sale</a></li>
+<li class="nav-mobile-only"><a href="/book">Book</a></li>
+<li><a href="/#events">Events</a></li>
+<li><a href="/results">Results</a></li>
+<li><a href="/#contact">Contact</a></li>
+</ul>
+<a href="/book" class="nav-cta">Book Now</a>
+<button class="hamburger" id="hamburger">&#9776;</button>
+</div>
+</nav>
+
+<main class="sub-main">
+<section class="gv-page">
+<div class="container gv-admin">
+<span class="section-label">Private</span>
+<h1>Gift Voucher Tracker</h1>
+<form id="gva-login" class="gva-login"><input type="password" id="gva-pw" placeholder="Password" autocomplete="current-password"><button class="btn-dark" type="submit">Open</button></form>
+<div id="gva-app" hidden>
+<div class="gva-bar"><input id="gva-search" placeholder="Search code or name"><span id="gva-total"></span></div>
+<div class="gva-table-wrap"><table class="gva-table"><thead><tr><th>Code</th><th>Bought</th><th>Value</th><th>To / From</th><th>Buyer</th><th>Delivery</th><th>Expires</th><th>Status</th><th>Balance £</th><th>Note</th><th></th></tr></thead><tbody id="gva-rows"></tbody></table></div>
+</div>
+<p id="gva-msg" class="gv-error"></p>
+</div>
+</section>
+<script>
+(function(){
+ var pw='',rows=[];
+ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+ function load(){fetch('/api/vouchers-admin',{headers:{'x-admin-password':pw}}).then(function(r){if(r.status===401)throw 'pw';return r.json()}).then(function(j){rows=j.vouchers||[];document.getElementById('gva-login').hidden=true;document.getElementById('gva-app').hidden=false;render()}).catch(function(e){document.getElementById('gva-msg').textContent=e==='pw'?'Wrong password.':'Could not load vouchers.'})}
+ function render(){var q=document.getElementById('gva-search').value.toLowerCase();var list=rows.filter(function(v){return !q||(v.code+' '+v.to+' '+v.from+' '+v.buyerEmail).toLowerCase().indexOf(q)>-1});
+  var sold=rows.reduce(function(a,v){return a+v.amount},0),out=rows.reduce(function(a,v){return a+Number(v.balance||0)},0);
+  document.getElementById('gva-total').textContent=rows.length+' sold, £'+sold+' total, £'+out+' still to be used';
+  document.getElementById('gva-rows').innerHTML=list.map(function(v){return '<tr data-id="'+esc(v.id)+'"><td><b>'+esc(v.code)+'</b></td><td>'+esc(v.purchased)+'</td><td>£'+esc(v.amount)+'</td><td>'+esc(v.to)+' / '+esc(v.from)+'</td><td>'+esc(v.buyerEmail)+'</td><td>'+esc(v.delivery)+'</td><td>'+esc(v.expires)+'</td><td><select class="s">'+['Unused','Part used','Used'].map(function(o){return '<option'+(o===v.status?' selected':'')+'>'+o+'</option>'}).join('')+'</select></td><td><input class="b" type="number" min="0" value="'+esc(v.balance)+'"></td><td><input class="n" value="'+esc(v.note)+'"></td><td><button class="btn-line sv" type="button">Save</button></td></tr>'}).join('')||'<tr><td colspan="11">No vouchers yet.</td></tr>'}
+ document.getElementById('gva-login').addEventListener('submit',function(e){e.preventDefault();pw=document.getElementById('gva-pw').value;load()});
+ document.getElementById('gva-search').addEventListener('input',render);
+ document.getElementById('gva-rows').addEventListener('click',function(e){var b=e.target.closest('.sv');if(!b)return;var tr=b.closest('tr');b.textContent='Saving...';
+  fetch('/api/vouchers-admin',{method:'POST',headers:{'x-admin-password':pw,'Content-Type':'application/json'},body:JSON.stringify({id:tr.dataset.id,status:tr.querySelector('.s').value,balance:tr.querySelector('.b').value,note:tr.querySelector('.n').value})}).then(function(r){if(!r.ok)throw 0;b.textContent='Saved';var v=rows.filter(function(x){return x.id===tr.dataset.id})[0];v.status=tr.querySelector('.s').value;v.balance=tr.querySelector('.b').value;v.note=tr.querySelector('.n').value;setTimeout(function(){b.textContent='Save'},1500)}).catch(function(){b.textContent='Failed'})});
+})();
+</script>
+</main>
+
+<footer>
+<div class="container footer-inner">
+<img src="/logo-horse.png" alt="Bright Dressage" class="footer-logo-img">
+<div class="footer-logo">BRIGHT<span>DRESSAGE</span></div>
+<p class="footer-tagline">British Dressage Rider &amp; Trainer · Cork Farm, Long Hill, Old Wives Lees, Canterbury, Kent, UK, CT4 8BN · Online Coaching Worldwide</p>
+<div class="footer-links">
+<a href="/#about">About</a>
+<a href="/#services">Services</a>
+<a href="/online-coaching">Online Coaching</a>
+<a href="/book">Book</a>
+<a href="/#events">Clinics &amp; Events</a>
+<a href="/results">Results</a>
+<a href="/sales/">Horses for Sale</a>
+<a href="/#contact">Contact</a>
+<a href="/privacy">Privacy Policy</a>
+<a href="/#" data-cookie-settings>Cookie Settings</a>
+</div>
+<div class="footer-social">
+<a href="https://www.instagram.com/brightdressage" target="_blank" rel="noopener" class="soc soc-instagram" aria-label="Instagram"></a>
+<a href="https://www.facebook.com/brightdressage" target="_blank" rel="noopener" class="soc soc-facebook" aria-label="Facebook"></a>
+<a href="https://www.youtube.com/@brightdressage" target="_blank" rel="noopener" class="soc soc-youtube" aria-label="YouTube"></a>
+<a href="https://www.tiktok.com/@josephbright963" target="_blank" rel="noopener" class="soc soc-tiktok" aria-label="TikTok"></a>
+</div>
+<p class="footer-copy">&copy; 2026 Bright Dressage · Joseph Bright · All rights reserved</p>
+<p class="footer-bd"><a href="https://britishdressage.online/rider_results/21928" target="_blank">View Joseph's British Dressage Profile &rarr;</a></p>
+<p class="footer-credit">Designed by PipSEO Websites</p>
+</div>
+</footer>
+<script src="/script.js"></script>
+<script src="/vouchers.js"></script>
+<script src="/cookies.js"></script>
+</body>
+</html>
