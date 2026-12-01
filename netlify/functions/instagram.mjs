@@ -14,7 +14,10 @@ export default async () => {
     const res = await fetch(url);
     const data = await res.json();
     if (!res.ok || !Array.isArray(data.data)) {
-      return Response.json({ posts: [], error: "instagram unavailable" }, { status: 200, headers: { "Cache-Control": "no-store" } });
+      const e = data && data.error ? data.error : {};
+      // Facebook's reason for refusing (never includes the token itself)
+      const detail = { code: e.code, subcode: e.error_subcode, type: e.type, message: e.message };
+      return Response.json({ posts: [], error: "instagram unavailable", detail }, { status: 200, headers: { "Cache-Control": "no-store" } });
     }
     const posts = data.data.map((p) => ({
       image: p.media_type === "VIDEO" ? p.thumbnail_url : p.media_url,
