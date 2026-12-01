@@ -979,4 +979,13 @@ article#boot-camp.svc-card { background:var(--white); padding:0; display:flex; }
 #oc-how, #oc-faq { padding:72px 0; }
 }
 @media (max-width: 560px) { .oc-steps { grid-template-columns:1fr; } }
-@media (max-width: 768px) { .oc-currency { order:5; margin:0 0 20px; } }
+@media (max-width: 768px) { .oc-currency { order:5; margin:0 0 20px; } .oc-cur { order:5; } }
+.oc-cur { display:flex; align-items:center; justify-content:center; gap:8px; flex-wrap:wrap; margin:0 0 26px; position:relative; }
+.oc-cur-label { color:rgba(255,255,255,0.6); font-size:0.72rem; letter-spacing:0.15em; text-transform:uppercase; margin-right:6px; }
+.oc-cur button { background:transparent; border:1px solid rgba(255,255,255,0.25); color:rgba(255,255,255,0.8); font-family:var(--sans); font-size:0.78rem; letter-spacing:0.08em; padding:8px 14px; cursor:pointer; }
+.oc-cur button.is-on { background:var(--accent); border-color:var(--accent); color:var(--black); }
+.oc-gbp { display:block; font-family:var(--sans); font-size:0.75rem; letter-spacing:0.05em; opacity:0.6; margin-top:4px; }
+#oc-approach { background:var(--white); padding:90px 0 40px; }
+.oc-approach-inner { max-width:760px; }
+.oc-approach-inner p:not(.section-tag) { font-size:1rem; line-height:1.85; color:#555; text-align:center; }
+@media (max-width: 900px) { #oc-approach { padding:64px 0 24px; } }
