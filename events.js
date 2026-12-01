@@ -52,7 +52,11 @@ const EVENTS = [
     .filter((e) => parse(e.endDate || e.date) < today)
     .sort((a, b) => parse(b.date) - parse(a.date));
 
-  const navLinks = document.querySelectorAll('a[href="#events"]');
+  const navLinks = document.querySelectorAll('a[href="#events"], a[href="/events"]');
+  if (!upcoming.length && !past.length && section.hasAttribute("data-always")) {
+    list.innerHTML = '<p class="section-intro">No dates announced just now. <a href="#contact" data-enquire="Clinics">Ask about upcoming clinics</a> or to host one at your yard.</p>';
+    return;
+  }
   if (!upcoming.length && !past.length) {
     section.hidden = true;
     navLinks.forEach((a) => { (a.closest("li") || a).hidden = true; });
