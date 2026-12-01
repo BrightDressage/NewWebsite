@@ -6,6 +6,24 @@
 */
 const EVENTS = [
   {
+    title: "Christmas Demo",
+    with: "With Joseph Bright and the Bright Dressage team",
+    type: "Demo",
+    date: "2026-12-28",
+    endDate: "",
+    time: "11am to 2pm: ridden demos to music, then Q&A",
+    location: "Saddlesdane Equestrian, ME13 0NX",
+    price: "£15 per ticket",
+    summary: "Advanced movements aren't just for advanced horses. See how our training system can transform your partnership with your horse, with fun-filled demos to music, plenty of interaction and a Q&A after the ridden demos.",
+    image: "/event-christmas-demo-2026.jpg",
+    imageAlt: "Bright Dressage Christmas Demo poster, Monday 28 December 2026, 11am to 2pm, Saddlesdane Equestrian, tickets £15",
+    book: {
+      type: "link",
+      label: "Book Tickets",
+      url: "https://bookwhen.com/brightdressage"
+    }
+  },
+  {
     title: "Bitting & Dressage Assessment Clinic",
     with: "With Gill Batt & Joe Bright",
     type: "Clinic",
@@ -72,7 +90,7 @@ const EVENTS = [
     const partners = (e.partners || []).map((p) => `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a>`).join(" and ");
 
     return `
-<article class="event-card">
+<article class="event-card${e.image ? " has-image" : ""}">
   <div class="event-date" aria-hidden="true">
     <span class="event-day">${start.getDate()}</span>
     <span class="event-month">${start.toLocaleDateString("en-GB", { month: "short" })}</span>
@@ -92,6 +110,7 @@ const EVENTS = [
     ${partners ? `<p class="event-partners">In partnership with ${partners}</p>` : ""}
     <a href="${esc(href)}" class="btn-primary event-book" target="_blank" rel="noopener">${esc(e.book.label)}</a>
   </div>
+  ${e.image ? `<a class="event-image" href="${esc(href)}" target="_blank" rel="noopener"><img src="${esc(e.image)}" alt="${esc(e.imageAlt || e.title)}" loading="lazy"></a>` : ""}
 </article>`;
   }).join("");
 
