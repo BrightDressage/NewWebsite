@@ -78,7 +78,7 @@
     var others = H.filter(function (x) { return x.slug !== h.slug && x.status !== 'sold'; }).slice(0, 3);
 
     page.innerHTML =
-      '<div class="container"><p class="horse-crumb"><a href="/">Home</a> / <a href="/sales">Horses for Sale</a> / ' + esc(h.name) + '</p>' +
+      '<div class="container"><p class="horse-crumb"><a href="/">Home</a> / <a href="/sales/">Horses for Sale</a> / ' + esc(h.name) + '</p>' +
       '<div class="horse-top"><div class="horse-gallery">' +
         '<div class="gallery-main" role="button" tabindex="0" aria-label="Enlarge photo"><img id="g-main" alt=""><span class="gallery-count" id="g-count"></span></div>' +
         (photos.length > 1 ? '<div class="gallery-thumbs">' + photos.map(function (p, n) { return '<button type="button" data-i="' + n + '" aria-label="Photo ' + (n + 1) + '"><img src="' + esc(p.src) + '" alt="" loading="lazy"></button>'; }).join('') + '</div>' : '') +
