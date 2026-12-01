@@ -1,0 +1,136 @@
+// Shared helpers for gift vouchers. Stripe is called directly over its REST API (no npm packages needed).
+// Netlify environment variables used:
+//   STRIPE_SECRET_KEY        Joe's Stripe secret key (sk_live_...)            required
+//   RESEND_API_KEY           Resend.com key for emailing vouchers             optional (without it, download only)
+//   VOUCHER_FROM_EMAIL       e.g. "Bright Dressage <vouchers@brightdressage.com>" (a sender verified in Resend)
+//   VOUCHER_ADMIN_PASSWORD   password for the voucher tracker page            required for /vouchers-admin
+
+export const THEMES = { christmas: "Christmas", birthday: "Birthday", occasion: "Special Occasion" };
+
+export async function stripe(path, { method = "GET", form } = {}) {
+  const key = process.env.STRIPE_SECRET_KEY;
+  if (!key) throw new Error("Stripe is not configured");
+  const res = await fetch("https://api.stripe.com/v1/" + path, {
+    method,
+    headers: { Authorization: "Bearer " + key, ...(form ? { "Content-Type": "application/x-www-form-urlencoded" } : {}) },
+    body: form ? new URLSearchParams(form).toString() : undefined,
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error((data.error && data.error.message) || "Stripe error");
+  return data;
+}
+
+export function newCode() {
+  const A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  const b = crypto.getRandomValues(new Uint8Array(8));
+  const s = Array.from(b, (x) => A[x % A.length]).join("");
+  return "BD-" + s.slice(0, 4) + "-" + s.slice(4);
+}
+
+export function expiryFrom(unixSeconds) {
+  const d = new Date(unixSeconds * 1000);
+  d.setFullYear(d.getFullYear() + 1);
+  return d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/London" });
+}
+
+// Turn a paid PaymentIntent (or Checkout Session) metadata into the voucher shown to people
+export function voucherFrom(meta, createdUnix) {
+  return {
+    code: meta.voucher_code,
+    theme: meta.theme,
+    design: meta.design || "ivory",
+    amount: Number(meta.amount),
+    desc: meta.desc,
+    to: meta.to,
+    from: meta.from,
+    message: meta.message,
+    recipientEmail: meta.recipient_email || "",
+    sendOn: meta.send_on || "",
+    buyerEmailed: meta.emailed === "yes" || meta.buyer_emailed === "yes",
+    recipientEmailed: meta.recipient_emailed === "yes",
+    expires: expiryFrom(createdUnix),
+    purchased: new Date(createdUnix * 1000).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/London" }),
+  };
+}
+
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+// Today's date in the UK as YYYY-MM-DD, and the UK hour (deliveries go out from 8am)
+export function londonNow() {
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", hourCycle: "h23" }).formatToParts(new Date()).map((x) => [x.type, x.value]));
+  return { date: `${p.year}-${p.month}-${p.day}`, hour: Number(p.hour) };
+}
+export function prettyDate(iso) {
+  if (!iso) return "";
+  const [y, m, d] = iso.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+}
+// Is the recipient's email due? (no date = straight away; a date = from 8am UK that day)
+export function recipientDue(v) {
+  if (!v.recipientEmail || v.recipientEmailed) return false;
+  if (!v.sendOn) return true;
+  const n = londonNow();
+  return v.sendOn < n.date || (v.sendOn === n.date && n.hour >= 8);
+}
+
+const SITE = "https://brightdressage.com";
+const GREET = { christmas: "Merry Christmas", birthday: "Happy Birthday", occasion: "A Gift For You" };
+
+function shell(v, inner, link) {
+  return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"></head><body style="margin:0;background:#f4f1ea">
+<div style="max-width:600px;margin:0 auto;background:#ffffff;font-family:Georgia,'Times New Roman',serif;color:#161616">
+<div style="background:#0a0a0a;padding:22px 32px;text-align:center"><span style="font-size:15px;letter-spacing:5px;color:#ffffff">BRIGHT<span style="color:#c9a96e">DRESSAGE</span></span></div>
+<img src="${SITE}/gift-vouchers/box-${esc(v.theme)}.jpg" alt="Your Bright Dressage gift voucher" width="600" style="display:block;width:100%;height:auto">
+<div style="padding:34px 40px 10px">${inner}</div>
+<div style="padding:0 40px 30px">
+<table role="presentation" width="100%" style="border-collapse:collapse;font-family:Arial,sans-serif;font-size:14px;border-top:1px solid #e6dccb;border-bottom:1px solid #e6dccb">
+<tr><td style="padding:12px 0;color:#7d6230;font-size:11px;letter-spacing:2px">VALUE</td><td style="padding:12px 0;text-align:right"><b>£${esc(v.amount)}</b> · ${esc(v.desc)}</td></tr>
+<tr><td style="padding:12px 0;color:#7d6230;font-size:11px;letter-spacing:2px;border-top:1px solid #f0e9dc">CODE</td><td style="padding:12px 0;text-align:right;border-top:1px solid #f0e9dc;letter-spacing:2px"><b>${esc(v.code)}</b></td></tr>
+<tr><td style="padding:12px 0;color:#7d6230;font-size:11px;letter-spacing:2px;border-top:1px solid #f0e9dc">VALID UNTIL</td><td style="padding:12px 0;text-align:right;border-top:1px solid #f0e9dc">${esc(v.expires)}</td></tr>
+</table>
+<p style="margin:28px 0;text-align:center"><a href="${esc(link)}" style="background:#0a0a0a;color:#ffffff;padding:15px 30px;text-decoration:none;font-family:Arial,sans-serif;font-size:13px;letter-spacing:2px">VIEW AND DOWNLOAD THE VOUCHER</a></p>
+<p style="font-family:Arial,sans-serif;font-size:13px;line-height:1.6;color:#5f574c;margin:0">Redeem against lessons, boot camps, online coaching or clinics with Joseph Bright. Book at <a href="${SITE}/book" style="color:#7d6230">brightdressage.com/book</a> or WhatsApp 07771 365693, quoting the code.</p>
+</div>
+<div style="background:#0a0a0a;padding:18px 32px;text-align:center;font-family:Arial,sans-serif;font-size:11px;color:#9a948a">Bright Dressage · Cork Farm, Long Hill, Old Wives Lees, Canterbury, Kent CT4 8BN</div>
+</div></body></html>`;
+}
+
+export function buyerEmailHTML(v, link) {
+  const delivery = v.recipientEmail
+    ? (v.sendOn ? `We'll email it to ${esc(v.to)} at ${esc(v.recipientEmail)} on <b>${esc(prettyDate(v.sendOn))}</b>.` : `We've also emailed it to ${esc(v.to)} at ${esc(v.recipientEmail)}.`)
+    : `Download it below to print or forward to ${esc(v.to)}.`;
+  return shell(v, `<p style="font-size:30px;font-weight:300;margin:0 0 14px">Thank you for your order</p>
+<p style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#3d3830;margin:0">Your gift voucher for ${esc(v.to)} is ready. ${delivery}</p>`, link);
+}
+
+export function recipientEmailHTML(v, link) {
+  return shell(v, `<p style="font-style:italic;font-size:22px;color:#a8843f;margin:0 0 6px">${esc(GREET[v.theme] || GREET.occasion)}, ${esc(v.to)}</p>
+<p style="font-size:30px;font-weight:300;margin:0 0 14px">A gift from ${esc(v.from || "someone special")}</p>
+<p style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#3d3830;margin:0">A Bright Dressage gift voucher for training with Grand Prix rider Joseph Bright.</p>
+${v.message ? `<p style="font-style:italic;font-size:19px;line-height:1.5;color:#5f574c;margin:20px 0 0;padding-left:16px;border-left:2px solid #c9a96e">“${esc(v.message)}”</p>` : ""}`, link);
+}
+
+async function sendEmail(to, subject, html) {
+  const key = process.env.RESEND_API_KEY, from = process.env.VOUCHER_FROM_EMAIL;
+  if (!key || !from || !to) return false;
+  const res = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: "Bearer " + key, "Content-Type": "application/json" },
+    body: JSON.stringify({ from, to: [to], subject, html }),
+  });
+  return res.ok;
+}
+
+// Send whatever is due for one paid voucher, and record it on the Stripe payment so nothing goes twice
+export async function deliver(pi, v, link) {
+  if (!process.env.RESEND_API_KEY) return v;
+  const form = {};
+  if (!v.buyerEmailed && pi.metadata.buyer_email) {
+    if (await sendEmail(pi.metadata.buyer_email, `Your Bright Dressage gift voucher for ${v.to} (${v.code})`, buyerEmailHTML(v, link))) { form["metadata[buyer_emailed]"] = "yes"; v.buyerEmailed = true; }
+  }
+  if (recipientDue(v)) {
+    if (await sendEmail(v.recipientEmail, `A Bright Dressage gift voucher from ${v.from || "someone special"}`, recipientEmailHTML(v, link))) { form["metadata[recipient_emailed]"] = "yes"; v.recipientEmailed = true; }
+  }
+  if (Object.keys(form).length) await stripe("payment_intents/" + pi.id, { method: "POST", form });
+  return v;
+}
