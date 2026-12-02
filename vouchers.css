@@ -193,3 +193,6 @@
 .gva-bar input { flex:1 1 100%; }
 .gva-issue-btn { margin-left:0; width:100%; }
 }
+.gva-expired { display:block; color:#8a2a2a; font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase; margin-top:4px; }
+#gva-filter { border:1px solid var(--light-grey); background:#fff; padding:12px 14px; font:400 0.92rem var(--sans); }
+@media (max-width: 900px) { #gva-filter { flex:1 1 100%; } }

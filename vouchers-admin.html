@@ -68,7 +68,7 @@
 <h1>Gift Voucher Tracker</h1>
 <form id="gva-login" class="gva-login"><input type="password" id="gva-pw" placeholder="Password" autocomplete="current-password"><button class="btn-dark" type="submit">Open</button></form>
 <div id="gva-app" hidden>
-<div class="gva-bar"><input id="gva-search" placeholder="Search code or name"><span id="gva-total"></span><button type="button" class="btn-dark gva-issue-btn" id="gva-issue-open">Issue a voucher</button></div>
+<div class="gva-bar"><input id="gva-search" placeholder="Search code or name"><select id="gva-filter" aria-label="Show"><option value="">Show all</option><option value="active">Still to be used</option><option>Unused</option><option>Part used</option><option>Used</option><option>Expired</option><option>Cancelled</option><option>Refunded</option><option value="post">Cards to post</option></select><span id="gva-total"></span><button type="button" class="btn-dark gva-issue-btn" id="gva-issue-open">Issue a voucher</button></div>
 <form id="gva-issue" class="gva-issue gv-form" hidden novalidate>
 <h2>Issue a voucher <small>(paid by cash or bank transfer)</small></h2>
 <div class="gv-row"><label>Occasion<select name="theme"><option value="christmas">Christmas</option><option value="birthday">Birthday</option><option value="occasion">Special Occasion</option></select></label><label>Paid by<select name="paidBy"><option>Cash</option><option>Bank transfer</option></select></label></div>
@@ -93,21 +93,24 @@
  var pw='',rows=[];
  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
  function load(){fetch('/api/vouchers-admin',{headers:{'x-admin-password':pw}}).then(function(r){if(r.status===401)throw 'pw';return r.json()}).then(function(j){rows=j.vouchers||[];document.getElementById('gva-login').hidden=true;document.getElementById('gva-app').hidden=false;render()}).catch(function(e){document.getElementById('gva-msg').textContent=e==='pw'?'Wrong password.':'Could not load vouchers.'})}
- function render(){var q=document.getElementById('gva-search').value.toLowerCase();var list=rows.filter(function(v){return !q||(v.code+' '+v.to+' '+v.from+' '+v.buyerEmail).toLowerCase().indexOf(q)>-1});
-  var sold=rows.reduce(function(a,v){return a+v.amount},0),out=rows.reduce(function(a,v){return a+Number(v.balance||0)},0);
-  document.getElementById('gva-total').textContent=rows.length+' sold, £'+sold+' total, £'+out+' still to be used';
+ function render(){var q=document.getElementById('gva-search').value.toLowerCase();var fl=document.getElementById('gva-filter').value;function st(v){return v.pastExpiry&&['Used','Expired','Cancelled','Refunded'].indexOf(v.status)<0?'Expired':(v.status||'Unused')}
+  var list=rows.filter(function(v){if(q&&(v.code+' '+v.to+' '+v.from+' '+v.buyerEmail).toLowerCase().indexOf(q)<0)return false;var s=st(v);
+   if(!fl)return true;if(fl==='active')return s==='Unused'||s==='Part used';if(fl==='post')return v.postedCard&&v.cardStatus!=='Posted';return s===fl});
+  var live=rows.filter(function(v){return v.status!=='Cancelled'&&v.status!=='Refunded'}),sold=live.reduce(function(a,v){return a+v.amount},0),out=live.reduce(function(a,v){return a+(v.status==='Expired'||v.pastExpiry?0:Number(v.balance||0))},0),off=rows.length-live.length;
+  document.getElementById('gva-total').textContent=live.length+' sold, £'+sold+' total, £'+out+' still to be used'+(off?' ('+off+' cancelled or refunded)':'');
   document.getElementById('gva-rows').innerHTML=list.map(function(v){return '<tr data-id="'+esc(v.id)+'">'+
    '<td data-label="Voucher"><div class=\"gva-c\"><b class="gva-code">'+esc(v.code)+'</b><span class="gva-val">£'+esc(v.amount)+'</span><small>'+esc(v.paidBy||'Card')+' · '+esc(v.purchased)+'</small></div></td>'+
    '<td data-label="To / From"><div class=\"gva-c\">'+esc(v.to)+' <small>from</small> '+esc(v.from)+'<small>'+esc(v.buyerEmail)+'</small></div></td>'+
    '<td data-label="Delivery"><div class=\"gva-c\">'+esc(v.delivery)+(v.viewLink?'<a class="gva-link" href="'+esc(v.viewLink)+'" target="_blank" rel="noopener">View / print</a>':'')+'</div></td>'+
    '<td data-label="Posted card"><div class=\"gva-c\">'+(v.postedCard?esc(v.postTo||'Address in Stripe')+'<select class="c">'+['To post','Posted'].map(function(o){return '<option'+(o===v.cardStatus?' selected':'')+'>'+o+'</option>'}).join('')+'</select>':'No')+'</div></td>'+
-   '<td data-label="Expires"><div class=\"gva-c\">'+esc(v.expires)+'</div></td>'+
-   '<td data-label="Status" class="gva-edit"><div class=\"gva-c\"><select class="s" aria-label="Status">'+['Unused','Part used','Used'].map(function(o){return '<option'+(o===v.status?' selected':'')+'>'+o+'</option>'}).join('')+'</select>'+
+   '<td data-label="Expires"><div class=\"gva-c\">'+esc(v.expires)+(v.pastExpiry&&['Used','Expired','Cancelled','Refunded'].indexOf(v.status)<0?'<b class="gva-expired">Expired</b>':'')+'</div></td>'+
+   '<td data-label="Status" class="gva-edit"><div class=\"gva-c\"><select class="s" aria-label="Status">'+['Unused','Part used','Used','Expired','Cancelled','Refunded'].map(function(o){return '<option'+(o===v.status?' selected':'')+'>'+o+'</option>'}).join('')+'</select>'+
    '<label class="gva-bal">£<input class="b" type="number" min="0" value="'+esc(v.balance)+'" aria-label="Balance remaining"></label>'+
    '<input class="n" value="'+esc(v.note)+'" placeholder="Note" aria-label="Note">'+
    '<button class="btn-line sv" type="button">Save</button></div></td></tr>'}).join('')||'<tr><td colspan="6">No vouchers yet.</td></tr>'}
  document.getElementById('gva-login').addEventListener('submit',function(e){e.preventDefault();pw=document.getElementById('gva-pw').value;load()});
  document.getElementById('gva-search').addEventListener('input',render);
+ document.getElementById('gva-filter').addEventListener('change',render);
  var isf=document.getElementById('gva-issue');
  document.getElementById('gva-issue-open').addEventListener('click',function(){isf.hidden=false;isf.scrollIntoView({behavior:'smooth'})});
  document.getElementById('gva-issue-close').addEventListener('click',function(){isf.hidden=true});
@@ -115,7 +118,7 @@
   if(!(Number(o.amount)>0)||!o.to){m.textContent='Please add a value and who it is for.';return}
   m.textContent='Creating...';fetch('/api/vouchers-admin',{method:'POST',headers:{'x-admin-password':pw,'Content-Type':'application/json'},body:JSON.stringify(o)}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){m.innerHTML='Created <b>'+esc(j.code)+'</b>. <a href="'+esc(j.link)+'" target="_blank" rel="noopener">Open it to download, print or email</a>.';isf.reset();load()}).catch(function(){m.textContent='Could not create the voucher. Please try again.'})});
  document.getElementById('gva-rows').addEventListener('click',function(e){var b=e.target.closest('.sv');if(!b)return;var tr=b.closest('tr');b.textContent='Saving...';
-  fetch('/api/vouchers-admin',{method:'POST',headers:{'x-admin-password':pw,'Content-Type':'application/json'},body:JSON.stringify({id:tr.dataset.id,status:tr.querySelector('.s').value,balance:tr.querySelector('.b').value,note:tr.querySelector('.n').value,cardStatus:tr.querySelector('.c')?tr.querySelector('.c').value:''})}).then(function(r){if(!r.ok)throw 0;b.textContent='Saved';var v=rows.filter(function(x){return x.id===tr.dataset.id})[0];v.status=tr.querySelector('.s').value;v.balance=tr.querySelector('.b').value;v.note=tr.querySelector('.n').value;if(tr.querySelector('.c'))v.cardStatus=tr.querySelector('.c').value;setTimeout(function(){b.textContent='Save'},1500)}).catch(function(){b.textContent='Failed'})});
+  fetch('/api/vouchers-admin',{method:'POST',headers:{'x-admin-password':pw,'Content-Type':'application/json'},body:JSON.stringify({id:tr.dataset.id,status:tr.querySelector('.s').value,balance:tr.querySelector('.b').value,note:tr.querySelector('.n').value,cardStatus:tr.querySelector('.c')?tr.querySelector('.c').value:''})}).then(function(r){if(!r.ok)throw 0;b.textContent='Saved';var v=rows.filter(function(x){return x.id===tr.dataset.id})[0];v.status=tr.querySelector('.s').value;if(v.status==='Cancelled'||v.status==='Refunded'){tr.querySelector('.b').value=0;}v.balance=tr.querySelector('.b').value;v.note=tr.querySelector('.n').value;if(tr.querySelector('.c'))v.cardStatus=tr.querySelector('.c').value;setTimeout(render,900)}).catch(function(){b.textContent='Failed'})});
 })();
 </script>
 </main>
