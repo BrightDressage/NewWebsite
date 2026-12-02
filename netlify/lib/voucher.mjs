@@ -99,7 +99,7 @@ function shell(v, inner, link) {
 <tr><td style="padding:12px 0;color:#7d6230;font-size:11px;letter-spacing:2px;border-top:1px solid #f0e9dc">CODE</td><td style="padding:12px 0;text-align:right;border-top:1px solid #f0e9dc;letter-spacing:2px"><b>${esc(v.code)}</b></td></tr>
 <tr><td style="padding:12px 0;color:#7d6230;font-size:11px;letter-spacing:2px;border-top:1px solid #f0e9dc">VALID UNTIL</td><td style="padding:12px 0;text-align:right;border-top:1px solid #f0e9dc">${esc(v.expires)}</td></tr>
 </table>
-<p style="margin:28px 0;text-align:center"><a href="${esc(link)}" style="background:#0a0a0a;color:#ffffff;padding:15px 30px;text-decoration:none;font-family:Arial,sans-serif;font-size:13px;letter-spacing:2px">VIEW AND DOWNLOAD THE VOUCHER</a></p>
+<table role="presentation" align="center" style="margin:28px auto;border-collapse:collapse"><tr><td style="background:#0a0a0a;text-align:center"><a href="${esc(link)}" style="display:inline-block;padding:15px 26px;color:#ffffff;text-decoration:none;font-family:Arial,sans-serif;font-size:13px;line-height:18px;letter-spacing:1.5px;font-weight:bold">VIEW AND DOWNLOAD</a></td></tr></table>
 <p style="font-family:Arial,sans-serif;font-size:13px;line-height:1.6;color:#5f574c;margin:0">Redeem against lessons, boot camps, online coaching or clinics with Joseph Bright. Book at <a href="${SITE}/book" style="color:#7d6230">brightdressage.com/book</a> or WhatsApp 07771 365693, quoting the code. <a href="${SITE}/gift-vouchers#terms" style="color:#7d6230">Terms apply</a>.</p>
 </div>
 <div style="background:#0a0a0a;padding:18px 32px;text-align:center;font-family:Arial,sans-serif;font-size:11px;color:#9a948a">Bright Dressage · Cork Farm, Long Hill, Old Wives Lees, Canterbury, Kent CT4 8BN</div>
@@ -122,13 +122,19 @@ export function recipientEmailHTML(v, link) {
 ${v.message ? `<p style="font-style:italic;font-size:19px;line-height:1.5;color:#5f574c;margin:20px 0 0;padding-left:16px;border-left:2px solid #c9a96e">“${esc(v.message)}”</p>` : ""}`, link);
 }
 
+function htmlToText(h) {
+  return h.replace(/<a [^>]*href="([^"]+)"[^>]*>([^<]*)<\/a>/g, "$2: $1").replace(/<(br|\/p|\/tr|\/div)[^>]*>/g, "\n").replace(/<[^>]+>/g, " ")
+    .replace(/&ldquo;|&rdquo;/g, '"').replace(/&amp;/g, "&").replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">")
+    .replace(/[ \t]+/g, " ").replace(/\n\s*\n+/g, "\n\n").trim();
+}
+
 async function sendEmail(to, subject, html) {
   const key = process.env.RESEND_API_KEY, from = process.env.VOUCHER_FROM_EMAIL;
   if (!key || !from || !to) return false;
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: "Bearer " + key, "Content-Type": "application/json" },
-    body: JSON.stringify({ from, to: [to], subject, html }),
+    body: JSON.stringify({ from, to: [to], subject, html, text: htmlToText(html), reply_to: NOTIFY_EMAIL() }),
   });
   return res.ok;
 }
