@@ -199,3 +199,4 @@
 
 .gva-tabs{display:flex;gap:18px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;margin:0 0 10px}
 .gva-tabs a{color:#888;text-decoration:none}.gva-tabs a.on{color:#a8843f}
+.gva-table.nopost th:nth-child(4),.gva-table.nopost td:nth-child(4){display:none}

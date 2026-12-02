@@ -78,8 +78,10 @@
 <div class="gv-row"><label>Buyer's name<input name="buyerName" maxlength="80"></label><label>Buyer's email <small>(optional, emails them the voucher)</small><input name="buyerEmail" type="email"></label></div>
 <div class="gv-row"><label>Recipient's email <small>(optional)</small><input name="recipientEmail" type="email"></label><label>Send it on <small>(blank = now)</small><input name="sendOn" type="date"></label></div>
 <div class="gv-row"><label>At <small>(UK time)</small><select name="sendHour"><option value="6">6am</option><option value="7">7am</option><option value="8" selected>8am</option><option value="9">9am</option><option value="10">10am</option><option value="11">11am</option><option value="12">12pm</option><option value="13">1pm</option><option value="14">2pm</option><option value="15">3pm</option><option value="16">4pm</option><option value="17">5pm</option><option value="18">6pm</option><option value="19">7pm</option><option value="20">8pm</option><option value="21">9pm</option></select></label><span></span></div>
+<!-- Printed card by post switched off Dec 2026:
 <label class="gv-check"><input type="checkbox" name="postedCard"> <span><b>Printed card to post</b></span></label>
 <label>Posting address <small>(if posting a card)</small><textarea name="postTo" maxlength="480" rows="2"></textarea></label>
+-->
 <p class="gv-error" id="gva-issue-msg"></p>
 <div class="gv-done-actions"><button type="submit" class="btn-dark">Create voucher</button><button type="button" class="btn-line" id="gva-issue-close">Cancel</button></div>
 </form>
@@ -98,6 +100,7 @@
    if(!fl)return true;if(fl==='active')return s==='Unused'||s==='Part used';if(fl==='post')return v.postedCard&&v.cardStatus!=='Posted';return s===fl});
   var live=rows.filter(function(v){return v.status!=='Cancelled'&&v.status!=='Refunded'}),sold=live.reduce(function(a,v){return a+v.amount},0),out=live.reduce(function(a,v){return a+(v.status==='Expired'||v.pastExpiry?0:Number(v.balance||0))},0),off=rows.length-live.length;
   document.getElementById('gva-total').textContent=live.length+' sold, £'+sold+' total, £'+out+' still to be used'+(off?' ('+off+' cancelled or refunded)':'');
+  var anyPost=rows.some(function(v){return v.postedCard});document.querySelector('.gva-table').classList.toggle('nopost',!anyPost);var po=document.querySelector('#gva-filter option[value=post]');if(po)po.hidden=!anyPost;
   document.getElementById('gva-rows').innerHTML=list.map(function(v){return '<tr data-id="'+esc(v.id)+'">'+
    '<td data-label="Voucher"><div class=\"gva-c\"><b class="gva-code">'+esc(v.code)+'</b><span class="gva-val">£'+esc(v.amount)+'</span><small>'+esc(v.paidBy||'Card')+' · '+esc(v.purchased)+'</small></div></td>'+
    '<td data-label="To / From"><div class=\"gva-c\">'+esc(v.to)+' <small>from</small> '+esc(v.from)+'<small>'+esc(v.buyerEmail)+'</small></div></td>'+
