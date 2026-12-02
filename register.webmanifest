@@ -1,0 +1,13 @@
+{
+  "name": "Joe's Register",
+  "short_name": "Register",
+  "start_url": "/register#clients",
+  "scope": "/register",
+  "display": "standalone",
+  "background_color": "#0a0a0a",
+  "theme_color": "#0a0a0a",
+  "icons": [
+    { "src": "/register-icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/register-icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

@@ -124,3 +124,21 @@ details.br-grp[open]>summary::before{transform:rotate(45deg)}
 .br-switch small{display:block;font-size:.78rem;color:#777;font-weight:400}
 .br-tog-b{display:none}.br-tog.on .br-tog-b{display:block}
 .br-tog.on{border-color:#d9c79f}
+
+/* list, then tap into one person */
+.br-back{background:none;border:none;padding:6px 0 14px;font:600 .74rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#7d6230;cursor:pointer}
+#br-detail .br-card{max-width:860px}
+.br-list .br-row{grid-template-columns:1.4fr 1fr 1fr auto}
+.br-row::after{content:'\203A';color:#bbb;font-size:1.3rem;align-self:center}
+.br-add-sec{background:#faf8f4;border:1px solid #eee5d3;padding:14px 16px;margin-top:16px}
+.br-add-sec h3{margin-top:0}
+@media(max-width:900px){.br-list .br-row{grid-template-columns:1fr auto auto}}
+
+.br-grid.split{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
+.br-grid:not(.split){grid-template-columns:1fr}
+.br-grid.split .br-row{grid-template-columns:1.2fr 1fr .8fr}
+.br-grid.split .br-row::after{display:none}
+.br-quick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.br-quick .br-btn{text-align:center;text-decoration:none;padding:13px 10px}
+@media(max-width:900px){.br-grid.split{grid-template-columns:1fr}.br-grid.split .br-row{grid-template-columns:1fr auto}}
+.br-dl{margin:-6px 0 14px;font-size:.82rem;text-align:right}.br-dl a{color:#7d6230}

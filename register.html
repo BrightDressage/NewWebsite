@@ -16,6 +16,13 @@
 <link rel="canonical" href="https://brightdressage.com/register">
 <meta name="robots" content="noindex, nofollow">
 <link rel="stylesheet" href="/register.css">
+<link rel="manifest" href="/register.webmanifest">
+<link rel="apple-touch-icon" href="/register-apple-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Register">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#0a0a0a">
 </head>
 
 
@@ -63,10 +70,19 @@
 </form>
 <div id="br-app" hidden>
 <div class="br-toggle" role="tablist"><button type="button" data-k="buyer" role="tab">Buyers <span id="n-buyer"></span></button><button type="button" data-k="client" role="tab">Clients <span id="n-client"></span></button></div>
+<div id="br-top">
 <p class="br-sub" id="br-sub"></p>
 <div class="br-stats" id="br-stats"></div>
 <div class="br-bar"><input id="br-q" placeholder="Search name, phone, email or notes"><select id="br-fs" aria-label="Status"></select><select id="br-fx" aria-label="Filter"></select><button class="br-btn" type="button" id="br-new">+ Add</button></div>
-<div class="br-grid"><div class="br-list" id="br-list"></div><div class="br-card" id="br-card"></div></div>
+<p class="br-dl"><a href="#" id="br-csv">Export</a></p>
+</div>
+<div class="br-grid" id="br-grid">
+<div class="br-list" id="br-list"></div>
+<div id="br-detail">
+<button type="button" class="br-back" id="br-back">&larr; <span id="br-back-l">All clients</span></button>
+<div class="br-card" id="br-card"></div>
+</div>
+</div>
 <p class="br-out"><a href="#" id="br-out">Sign out on this device</a></p>
 </div>
 </div>

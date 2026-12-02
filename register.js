@@ -82,6 +82,7 @@
     }
   };
   function C() { return CFG[kind]; }
+  function split() { return kind === 'buyer'; }
   function budget(p) { return p.budgetMin && p.budgetMax ? k(p.budgetMin) + ' to ' + k(p.budgetMax) : p.budgetMax ? 'Up to ' + k(p.budgetMax) : p.budgetMin ? 'From ' + k(p.budgetMin) : ''; }
   function last(p) { return (p.log || []).reduce(function (a, l) { return l.d > a ? l.d : a; }, p.created || 0); }
   function open(p) { return CFG[p._k || kind].closed.indexOf(p.status) < 0; }
@@ -127,7 +128,7 @@
   }
 
   function setKind(k2) {
-    kind = k2; mode = 'view';
+    kind = k2; mode = 'view'; sel.buyer = sel.client = null;
     try { history.replaceState(null, '', k2 === 'client' ? '#clients' : '#buyers'); } catch (e) {}
     $('br-q').value = '';
     $('br-fs').innerHTML = '<option value="">All statuses</option>' + C().statuses.map(function (s) { return '<option>' + s + '</option>'; }).join('');
@@ -166,13 +167,21 @@
       : [[all.length, 'Clients on file'], [all.filter(function (p) { return p.status === 'Active'; }).length, 'Active'], [all.filter(due).length, 'Due a check-in'], [all.filter(function (p) { return p.status === 'Lapsed'; }).length, 'Lapsed']];
     $('br-stats').innerHTML = stats.map(function (s) { return '<div class="br-stat"><b>' + s[0] + '</b><span>' + s[1] + '</span></div>'; }).join('');
     var list = filtered();
-    if (!current() && list.length && mode === 'view') sel[kind] = list[0].id;
     $('br-list').innerHTML = list.map(function (p) {
       var l = last(p), d = due(p);
       return '<div class="br-row' + (p.id === sel[kind] && mode !== 'new' ? ' on' : '') + '" data-id="' + esc(p.id) + '"><div><b>' + esc(p.name) + '</b><small>' + esc(C().rowSub(p) || p.location || '') + '</small></div>' +
         '<div class="r3"><small>' + (d && p.nextOn ? 'Follow up due' : 'Last contact') + '</small><small class="' + (d ? 'stale' : '') + '">' + (d && p.nextOn ? ukIso(p.nextOn) : ago(l)) + '</small></div>' +
         '<div style="text-align:right">' + pill(p) + '</div></div>';
     }).join('') || '<p class="br-empty">' + (all.length ? 'Nobody matches.' : 'No ' + (kind === 'buyer' ? 'buyers' : 'clients') + ' yet. Click + Add to start.') + '</p>';
+    if (split() && !current() && list.length && mode === 'view') { sel[kind] = list[0].id; return draw(); }
+    var detail = mode === 'new' || !!current();
+    $('br-grid').classList.toggle('split', split());
+    $('br-top').hidden = !split() && detail;
+    $('br-list').hidden = !split() && detail;
+    $('br-detail').hidden = !split() && !detail;
+    $('br-back').hidden = split();
+    $('br-back-l').textContent = 'All clients';
+    if (!detail) { $('br-card').innerHTML = '<p class="br-empty" style="padding:0">Nobody here yet. Click + Add to start.</p>'; return; }
     if (mode === 'new' || mode === 'edit') form(mode === 'edit' ? current() : null); else card();
   }
 
@@ -181,6 +190,8 @@
     if (!p) { el.innerHTML = '<p class="br-empty" style="padding:0">Select someone from the list, or add someone new.</p>'; return; }
     var log = (p.log || []).slice().sort(function (a, b) { return b.d - a.d; });
     var contact = [p.phone ? '<a href="tel:' + esc(p.phone.replace(/\s/g, '')) + '">' + esc(p.phone) + '</a>' : '', p.phone ? '<a href="https://wa.me/' + esc(p.phone.replace(/[^0-9]/g, '').replace(/^0/, '44')) + '" target="_blank" rel="noopener">WhatsApp</a>' : '', p.email ? '<a href="mailto:' + esc(p.email) + '">' + esc(p.email) + '</a>' : ''].filter(Boolean).join(' · ');
+    var tel = (p.phone || '').replace(/[^0-9+]/g, ''), wa = tel.replace(/^\+/, '').replace(/^0/, '44');
+    var quick = (tel || p.email) ? '<div class="br-quick">' + (tel ? '<a class="br-btn" href="tel:' + esc(tel) + '">Call</a><a class="br-btn" href="https://wa.me/' + esc(wa) + '" target="_blank" rel="noopener">WhatsApp</a>' : '') + (p.email ? '<a class="br-btn o" href="mailto:' + esc(p.email) + '">Email</a>' : '') + '</div>' : '';
     var where = [p.location, p.source ? 'Found us via ' + p.source : '', 'Added ' + uk(p.created)].filter(Boolean).map(esc).join(' · ');
     var m = matches(p);
     var nx = p.nextOn ? '<div class="br-next' + (p.nextOn <= today() ? ' due' : '') + '"><b>' + (p.nextOn <= today() ? 'Follow-up due: ' : 'Next follow-up: ') + '</b>' + ukIso(p.nextOn) + (p.nextWhat ? ' · ' + esc(p.nextWhat) : '') + '</div>'
@@ -202,10 +213,11 @@
       body += sec('training', 'Training package and lesson rate', p.trOn ? kvs([['Package', p.trPkg], ['Lessons included', p.trLessons], ['Package price', p.trPrice ? money(p.trPrice) + ' ' + (p.trPer || '') : ''], ['Lesson rate', p.trRate ? money(p.trRate) + ' per lesson' : ''], ['Lesson length', p.trLength], ['Lessons logged, last 30 days', String(lessons30(p))]]) + note('Notes', p.trNotes) : '<p class="br-none">No package or rate set. Click Edit to add one.</p>', !p.trOn);
     }
     $('br-card').innerHTML =
-      '<div class="br-head"><div><h2>' + esc(p.name) + '</h2><div class="br-contact">' + (contact ? contact + '<br>' : '') + where + '</div></div><div class="br-head-r">' + pill(p) + '<button type="button" class="br-btn o sm" data-edit="">Edit all</button></div></div>' + nx + body +
-      '<div class="br-sec"><h3>Add activity</h3><form class="br-add" id="br-add"><select id="br-at">' + C().logTypes.map(function (t) { return '<option>' + t + '</option>'; }).join('') + '</select>' +
+      '<div class="br-head"><div><h2>' + esc(p.name) + '</h2><div class="br-contact">' + ([p.phone ? esc(p.phone) : '', p.email ? '<a href="mailto:' + esc(p.email) + '">' + esc(p.email) + '</a>' : ''].filter(Boolean).join(' · ') || '') + (p.phone || p.email ? '<br>' : '') + where + '</div></div><div class="br-head-r">' + pill(p) + '<button type="button" class="br-btn o sm" data-edit="">Edit all</button></div></div>' + quick + nx +
+      '<div class="br-sec br-add-sec"><h3>Add activity</h3><form class="br-add" id="br-add"><select id="br-at">' + C().logTypes.map(function (t) { return '<option>' + t + '</option>'; }).join('') + '</select>' +
       (p.nextOn ? '<label class="br-done"><input type="checkbox" id="br-clear" checked> Follow-up done</label>' : '<span></span>') +
       '<textarea id="br-ap" placeholder="What was said, what happens next..."></textarea><div class="br-add-btns"><button class="br-btn" type="submit">Add to timeline</button>' + (SR ? '<button class="br-btn o" type="button" id="br-mic">Dictate</button>' : '') + '</div><p class="br-err" id="br-add-msg" style="grid-column:1/-1;margin:0"></p></form></div>' +
+      body +
       '<div class="br-sec"><h3>Activity</h3>' + (log.length ? '<ul class="br-tl">' + log.map(function (l) {
         return '<li class="' + ((Date.now() - l.d) / DAY > 30 ? 'old' : '') + '"><div class="when"><b>' + esc(l.t) + '</b> · ' + uk(l.d) + ' · ' + ago(l.d) + '<button type="button" class="x" data-log="' + esc(l.id) + '" title="Delete this entry">Delete</button></div><p>' + esc(l.p) + '</p></li>';
       }).join('') + '</ul>' : '<p class="br-none">Nothing logged yet.</p>') + '</div>' +
@@ -215,7 +227,7 @@
     el.querySelectorAll('details[data-sec]').forEach(function (d) { d.addEventListener('toggle', function () { try { localStorage.setItem('br-sec-' + kind + '-' + d.dataset.sec, d.open ? '1' : '0'); } catch (e) {} }); });
     $('br-del').onclick = function () {
       if (!confirm('Delete ' + p.name + ' and all their activity? This cannot be undone.')) return;
-      api('POST', { action: 'delete', id: p.id }).then(function () { data[kind] = people().filter(function (x) { return x.id !== p.id; }); sel[kind] = null; draw(); }).catch(function () { alert('Could not delete. Please try again.'); });
+      api('POST', { action: 'delete', id: p.id }).then(function () { data[kind] = people().filter(function (x) { return x.id !== p.id; }); sel[kind] = null; mode = 'view'; draw(); toTop(); }).catch(function () { alert('Could not delete. Please try again.'); });
     };
     if ($('br-mic')) $('br-mic').onclick = function () { dictate($('br-ap'), $('br-mic')); };
     $('br-add').onsubmit = function (e) {
@@ -296,7 +308,7 @@
       '<p class="br-err" id="br-form-msg"></p><div class="br-actions"><button type="submit" class="br-btn">' + (p.id ? 'Save changes' : 'Add ' + (kind === 'buyer' ? 'buyer' : 'client')) + '</button><button type="button" class="br-btn o" id="br-cancel">Cancel</button></div></form>';
     el.querySelectorAll('.br-tog input[type=checkbox]').forEach(function (cb) { cb.onchange = function () { cb.closest('.br-tog').classList.toggle('on', cb.checked); }; });
     if (fg) { var t = el.querySelector('[data-g="' + fg + '"]'); if (t) setTimeout(function () { t.scrollIntoView({ block: 'center' }); }, 0); }
-    $('br-cancel').onclick = function () { mode = 'view'; draw(); };
+    $('br-cancel').onclick = function () { if (mode === 'new' && !split()) sel[kind] = null; mode = 'view'; draw(); scrollCard(); };
     $('br-form').onsubmit = function (e) {
       e.preventDefault();
       var f = this, o = {}, msg = $('br-form-msg');
@@ -308,15 +320,27 @@
         .catch(function () { msg.textContent = 'Could not save. Please try again.'; btn.disabled = false; });
     };
   }
-  function scrollCard() { if (window.innerWidth <= 900) $('br-card').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  function scrollCard() { if (split()) { if (window.innerWidth <= 900) $('br-card').scrollIntoView({ behavior: 'smooth', block: 'start' }); } else toTop(); }
+  function toTop() { var y = $('br-app').getBoundingClientRect().top + window.pageYOffset - 90; window.scrollTo(0, Math.max(0, y)); }
+  function openDetail() { if (!split()) { try { history.pushState({ br: 1 }, ''); } catch (e) {} } draw(); scrollCard(); }
+  function closeDetail() { sel[kind] = null; mode = 'view'; draw(); toTop(); }
 
   // Events
   $('br-login').addEventListener('submit', function (e) { e.preventDefault(); pw = $('br-pw').value; remember(pw, $('br-keep').checked); start(); });
   $('br-out').addEventListener('click', function (e) { e.preventDefault(); remember(''); location.reload(); });
   document.querySelectorAll('.br-toggle button').forEach(function (b) { b.addEventListener('click', function () { setKind(b.dataset.k); }); });
-  $('br-list').addEventListener('click', function (e) { var r = e.target.closest('.br-row'); if (!r) return; sel[kind] = r.dataset.id; mode = 'view'; draw(); scrollCard(); });
+  $('br-list').addEventListener('click', function (e) { var r = e.target.closest('.br-row'); if (!r) return; sel[kind] = r.dataset.id; mode = 'view'; openDetail(); });
+  $('br-back').addEventListener('click', function () { if (history.state && history.state.br) history.back(); else closeDetail(); });
+  window.addEventListener('popstate', function () { if (!split() && $('br-list').hidden) closeDetail(); });
   ['br-q', 'br-fs', 'br-fx'].forEach(function (id) { $(id).addEventListener('input', draw); });
-  $('br-new').addEventListener('click', function () { mode = 'new'; draw(); scrollCard(); });
+  $('br-csv').addEventListener('click', function (e) {
+    e.preventDefault(); var a = this; a.textContent = 'Preparing...';
+    fetch('/api/register?kind=' + kind + '&format=csv', { headers: { 'x-admin-password': pw } }).then(function (r) {
+      if (!r.ok) throw 0; var name = ((r.headers.get('Content-Disposition') || '').match(/filename="([^"]+)"/) || [])[1] || (kind + 's.csv');
+      return r.blob().then(function (b) { var u = URL.createObjectURL(b), l = document.createElement('a'); l.href = u; l.download = name; document.body.appendChild(l); l.click(); l.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 2000); });
+    }).catch(function () { alert('Could not download. Please try again.'); }).finally(function () { a.textContent = 'Export'; });
+  });
+  $('br-new').addEventListener('click', function () { sel[kind] = null; mode = 'new'; openDetail(); });
 
   kind = /client/.test(location.hash) ? 'client' : 'buyer';
   setKind(kind);
