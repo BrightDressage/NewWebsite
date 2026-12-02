@@ -5,6 +5,9 @@ import { stripe, newCode, THEMES, CARD_PRICE_PENCE, londonNow } from "../lib/vou
 const PRESETS = { 55: "One private lesson", 110: "Two private lessons", 165: "Three private lessons", 220: "Four private lessons", 495: "One week boot camp" };
 const clean = (s, n) => String(s || "").replace(/[\u0000-\u001f]/g, " ").trim().slice(0, n);
 
+// Printed card posted by Royal Mail (+£9.99). Switched off Dec 2026 while print quality is sorted. Set to true to bring it back.
+const POSTED_CARDS = false;
+
 export default async (req) => {
   if (req.method !== "POST") return new Response("Method not allowed", { status: 405 });
   let b;
@@ -37,7 +40,7 @@ export default async (req) => {
     recipient_email: recipientEmail,
     send_on: sendOn,
     send_hour: sendOn ? String(Math.min(21, Math.max(6, Math.round(Number(b.sendHour) || 8)))) : "",
-    posted_card: b.postedCard ? "yes" : "no",
+    posted_card: POSTED_CARDS && b.postedCard ? "yes" : "no",
     status: "Unused",
     balance: String(amount),
   };
@@ -51,7 +54,7 @@ export default async (req) => {
     "line_items[0][price_data][unit_amount]": String(amount * 100),
     "line_items[0][price_data][product_data][name]": `Bright Dressage Gift Voucher (${THEMES[theme]}) £${amount}`,
     "line_items[0][price_data][product_data][description]": desc,
-    ...(b.postedCard ? {
+    ...(POSTED_CARDS && b.postedCard ? {
       "line_items[1][quantity]": "1",
       "line_items[1][price_data][currency]": "gbp",
       "line_items[1][price_data][unit_amount]": String(CARD_PRICE_PENCE),
