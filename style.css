@@ -1006,3 +1006,5 @@ article#boot-camp.svc-card { background:var(--white); padding:0; display:flex; }
 @media (max-width: 768px) {
 .nav-links.open .nav-gift a { border:1px solid #c9a96e; padding:10px 22px; color:#e7cf98 !important; display:inline-block; }
 }
+/* two-part section labels: one line on desktop, stacked on phones */
+@media (max-width:600px){.tag-sep{display:none}.tag-2{display:block;margin-top:2px}}
