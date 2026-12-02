@@ -135,3 +135,31 @@
 .gv-done-actions { align-items:stretch; }
 .gv-done-actions .btn-dark, .gv-done-actions .btn-line { width:auto; min-height:48px; display:inline-flex; align-items:center; justify-content:center; }
 @media (max-width: 600px) { .gv-done-actions .btn-dark, .gv-done-actions .btn-line { width:100%; } }
+
+/* A4 gift letter (built off-screen for the PDF) */
+.gl-holder { position:fixed; left:-10000px; top:0; }
+.gl { width:794px; height:1123px; box-sizing:border-box; padding:60px 57px 45px; display:flex; flex-direction:column; background:#fff; font-family:var(--sans); color:#161616; }
+.gl p, .gl h1, .gl h2 { margin:0; }
+.gl-head { display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid #e6dccb; padding-bottom:22px; }
+.gl-brand { display:flex; align-items:center; gap:11px; font-family:var(--serif); font-weight:600; letter-spacing:0.16em; font-size:20px; }
+.gl-brand img { height:42px; width:auto; }
+.gl-brand span { color:#a8843f; }
+.gl-head p { font-size:11px; color:#7d6230; letter-spacing:0.2em; text-transform:uppercase; }
+.gl-intro { margin:26px 0 22px; }
+.gl-intro h1 { font-family:var(--serif); font-weight:300; font-size:35px; line-height:1.1; margin-bottom:8px; }
+.gl-intro p { font-size:13px; color:#5f574c; line-height:1.6; }
+.gl-cut { border:1px dashed #c9bfae; padding:11px; position:relative; }
+.gl-cut-note { position:absolute; top:-8px; right:15px; background:#fff; padding:0 8px; font-size:9px; color:#9a9083; line-height:1.4; }
+.gl-cut .gv { box-shadow:none; }
+.gl-cols { display:grid; grid-template-columns:1.1fr 1fr; gap:34px; margin-top:30px; }
+.gl-cols h2 { font-family:var(--serif); font-weight:400; font-size:20px; margin-bottom:11px; }
+.gl-steps { list-style:none; padding:0; margin:0; counter-reset:s; }
+.gl-steps li { counter-increment:s; display:grid; grid-template-columns:30px 1fr; gap:8px; font-size:12.5px; line-height:1.5; margin-bottom:11px; color:#3d3830; }
+.gl-steps li::before { content:counter(s); width:22px; height:22px; border-radius:50%; background:#0a0a0a; color:#fff; font-size:11px; display:flex; align-items:center; justify-content:center; margin-top:1px; }
+.gl-terms { font-size:11px; line-height:1.55; color:#5f574c; padding-left:15px; margin:0; }
+.gl-terms li { margin-bottom:5px; }
+.gl-foot { margin-top:auto; border-top:1px solid #e6dccb; padding-top:15px; display:flex; justify-content:space-between; font-size:10.5px; color:#7a7266; }
+/* Thank-you buttons: an even 2 x 2 grid (downloads on top), stacked on phones */
+.gv-done-actions:not([hidden]) { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px; max-width:640px; }
+.gv-done-actions .btn-dark, .gv-done-actions .btn-line { width:100%; box-sizing:border-box; padding-left:16px; padding-right:16px; }
+@media (max-width: 600px) { .gv-done-actions:not([hidden]) { grid-template-columns:1fr; } }

@@ -131,7 +131,8 @@
       var link = location.origin + '/gift-vouchers/voucher?' + (vcode ? 'code=' + encodeURIComponent(vcode) : 'session_id=' + encodeURIComponent(sid));
       document.getElementById('gv-email').href = 'mailto:?subject=' + encodeURIComponent('A Bright Dressage gift voucher for you') + '&body=' + encodeURIComponent('You have been sent a Bright Dressage gift voucher. View and download it here: ' + link);
       document.getElementById('gv-done-actions').hidden = false;
-      document.getElementById('gv-download').addEventListener('click', function () { downloadPDF(box.querySelector('.gv'), 'Bright-Dressage-Gift-Voucher-' + v.code + '.pdf'); });
+      document.getElementById('gv-download').addEventListener('click', function () { downloadPDF(box.querySelector('.gv'), 'Bright-Dressage-Gift-Voucher-' + v.code + '-A5-card.pdf'); });
+      var dl = document.getElementById('gv-download-letter'); if (dl) dl.addEventListener('click', function () { downloadLetter(v, 'Bright-Dressage-Gift-Voucher-' + v.code + '-A4-letter.pdf'); });
     }).catch(function () {
       msg.textContent = 'Your payment is being confirmed. Refresh this page in a moment, or WhatsApp Joe on 07771 365693 if your voucher does not appear.';
     });
@@ -149,6 +150,42 @@
     });
   }
   window.BDVoucher.download = downloadPDF;
+
+  /* A4 GIFT LETTER: the voucher plus how to use it and the key terms, on one A4 portrait page */
+  function letterHTML(v) {
+    return '<div class="gl">' +
+      '<div class="gl-head"><div class="gl-brand"><img src="/logo-horse.png" alt="">BRIGHT<span>DRESSAGE</span></div><p>Gift Voucher</p></div>' +
+      '<div class="gl-intro"><h1>Someone has given you the gift of training</h1><p>A gift for ' + esc(v.to || 'you') + (v.from ? ', from ' + esc(v.from) : '') + '. Enjoy dressage training with Grand Prix rider Joseph Bright at Cork Farm, near Canterbury in Kent, or online wherever you ride.</p></div>' +
+      '<div class="gl-cut"><span class="gl-cut-note">&#9986; cut along the dotted line to keep as a card</span>' + voucherHTML(v) + '</div>' +
+      '<div class="gl-cols"><div><h2>How to use your voucher</h2><ol class="gl-steps">' +
+        '<li><span><b>Choose your session.</b> Lessons, boot camps, online coaching or clinics with Joe.</span></li>' +
+        '<li><span><b>Book in advance</b> at brightdressage.com/book or WhatsApp Joe on 07771 365693.</span></li>' +
+        '<li><span><b>Quote your voucher code</b> when you book. Any remaining balance stays on the voucher until it expires.</span></li>' +
+      '</ol></div><div><h2>Good to know</h2><ul class="gl-terms">' +
+        '<li>Valid for 12 months from the date of issue. Lessons must be booked and taken before the expiry date.</li>' +
+        '<li>Non-refundable and cannot be exchanged for cash.</li>' +
+        '<li>Please give 48 hours\' notice to reschedule a booked lesson.</li>' +
+        '<li>Lessons depend on weather, arena conditions, and horse and rider fitness. If we cancel, we reschedule at no penalty.</li>' +
+        '<li>Treat it like cash. Full terms at brightdressage.com/gift-vouchers</li>' +
+      '</ul></div></div>' +
+      '<div class="gl-foot"><span>Bright Dressage &middot; Cork Farm, Long Hill, Old Wives Lees, Canterbury, Kent CT4 8BN</span><span>brightdressage.com</span></div>' +
+    '</div>';
+  }
+  function downloadLetter(v, name) {
+    var holder = document.createElement('div'); holder.className = 'gl-holder'; holder.innerHTML = letterHTML(v);
+    document.body.appendChild(holder);
+    var el = holder.firstChild, imgs = [].slice.call(el.querySelectorAll('img'));
+    Promise.all(imgs.map(function (i) { return i.complete ? 0 : new Promise(function (r) { i.onload = i.onerror = r; }); })).then(function () {
+      if (!window.html2canvas || !window.jspdf) { holder.remove(); return; }
+      return window.html2canvas(el, { scale: 2, backgroundColor: '#ffffff', useCORS: true }).then(function (canvas) {
+        var pdf = new window.jspdf.jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+        pdf.addImage(canvas.toDataURL('image/jpeg', 0.92), 'JPEG', 0, 0, 210, 297);
+        pdf.save(name); holder.remove();
+      });
+    });
+  }
+  window.BDVoucher.letter = letterHTML;
+  window.BDVoucher.downloadLetter = downloadLetter;
 
   /* PRINTING: print just the voucher, one A5 landscape page (see @page in vouchers.css) */
   function preparePrint() {
