@@ -101,7 +101,9 @@
 .gv-themes { grid-template-columns:repeat(3,1fr); }
 .gv-done-actions a, .gv-done-actions button { width:100%; text-align:center; }
 }
-@media print { body * { visibility:hidden; } .gv, .gv * { visibility:visible; } .gv { position:fixed; inset:0; box-shadow:none; } }
+@page { size: A5 landscape; margin: 0; }
+@media print { html, body { margin:0 !important; padding:0 !important; background:#fff !important; } body > *:not(#gv-print) { display:none !important; } #gv-print { display:block !important; } #gv-print .gv { width:210mm; height:148mm; aspect-ratio:auto; box-shadow:none; -webkit-print-color-adjust:exact; print-color-adjust:exact; } #gv-print .gv * { -webkit-print-color-adjust:exact; print-color-adjust:exact; } }
+#gv-print { display:none; }
 .gv .gv-title, .gv .gv-names p, .gv .gv-foot p, .gv .gv-foot b, .gv .gv-brand { color:var(--ink); }
 .gv .gv-value, .gv .gv-brand span { color:var(--gold); }
 .gv .gv-greeting { color:var(--greet); }

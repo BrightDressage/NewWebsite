@@ -136,7 +136,7 @@
 
   /* PDF: renders the voucher at high resolution into an A5 landscape page */
   function downloadPDF(el, name) {
-    if (!window.html2canvas || !window.jspdf) { window.print(); return; }
+    if (!window.html2canvas || !window.jspdf) { preparePrint(); window.print(); return; }
     window.html2canvas(el, { scale: 2, backgroundColor: null, useCORS: true }).then(function (canvas) {
       var pdf = new window.jspdf.jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a5' });
       var w = 210, h = 148, ratio = canvas.height / canvas.width, iw = w, ih = w * ratio;
@@ -146,4 +146,14 @@
     });
   }
   window.BDVoucher.download = downloadPDF;
+
+  /* PRINTING: print just the voucher, one A5 landscape page (see @page in vouchers.css) */
+  function preparePrint() {
+    var src = document.querySelector('#gv-done-voucher .gv, #gv-preview .gv'); if (!src) return;
+    var holder = document.getElementById('gv-print');
+    if (!holder) { holder = document.createElement('div'); holder.id = 'gv-print'; document.body.appendChild(holder); }
+    holder.innerHTML = ''; holder.appendChild(src.cloneNode(true));
+  }
+  window.addEventListener('beforeprint', preparePrint);
+  var mq = window.matchMedia && window.matchMedia('print'); if (mq && mq.addListener) mq.addListener(function (m) { if (m.matches) preparePrint(); });
 })();
