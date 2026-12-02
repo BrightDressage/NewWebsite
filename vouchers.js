@@ -85,7 +85,7 @@
     }
     form.addEventListener('input', totals); form.addEventListener('change', totals); form.addEventListener('click', function () { setTimeout(totals, 0); });
     var rr = document.getElementById('gv-recipient-row');
-    var so = document.getElementById('gv-send-on'); if (so) { var d0 = new Date(); d0.setDate(d0.getDate() + 1); so.min = d0.toISOString().slice(0, 10); }
+    var so = document.getElementById('gv-send-on'); if (so) { var d0 = new Date(); so.min = d0.getFullYear() + '-' + String(d0.getMonth() + 1).padStart(2, '0') + '-' + String(d0.getDate()).padStart(2, '0'); }
     form.querySelectorAll('input[name=send_to]').forEach(function (r) { r.addEventListener('change', function () { var on = form.querySelector('input[name=send_to]:checked').value === 'recipient'; rr.hidden = !on; rr.querySelector('input').required = on; }); });
     draw(); totals();
     form.addEventListener('submit', function (e) {
