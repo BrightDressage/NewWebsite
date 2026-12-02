@@ -93,10 +93,13 @@
       var err = document.getElementById('gv-error'); err.textContent = '';
       var amt = Number(state.amount);
       if (!amt || amt < MIN || amt > MAX || Math.round(amt) !== amt) { err.textContent = 'Please choose an amount between £' + MIN + ' and £' + MAX + ', in whole pounds.'; return; }
-      var f = new FormData(form);
+      var f = new FormData(form), ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!String(f.get('to') || '').trim()) { err.textContent = 'Please add who the voucher is for.'; return; }
+      if (!ok.test(String(f.get('email') || '').trim())) { err.textContent = 'Please enter your email address, so we can send your receipt and voucher.'; return; }
+      if (f.get('send_to') === 'recipient' && !ok.test(String(f.get('recipient_email') || '').trim())) { err.textContent = 'Please enter the recipient\'s email address, or choose "Email it to me".'; return; }
       var btn = form.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = 'Taking you to secure payment...';
       fetch('/api/voucher-checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
-        theme: state.theme, design: state.design, amount: amt, preset: !state.custom, to: f.get('to'), from: f.get('from'), message: f.get('message'), email: f.get('email'),
+        theme: state.theme, design: state.design, amount: amt, preset: !state.custom, to: f.get('to'), from: f.get('from'), message: f.get('message'), email: String(f.get('email') || '').trim(),
         recipientEmail: f.get('send_to') === 'recipient' ? f.get('recipient_email') : '',
         sendOn: f.get('send_to') === 'recipient' ? (f.get('send_on') || '') : '',
         sendHour: f.get('send_hour') || 8,
