@@ -47,3 +47,43 @@ export function cleanRecord(b, kind) {
     horses: Array.isArray(b.horses) ? b.horses.slice(0, 20).map((h) => ({ slug: clean(h.slug, 60), name: clean(h.name, 80), note: clean(h.note, 120) })).filter((h) => h.slug || h.name) : [],
   };
 }
+
+// Spreadsheet export (CSV opens straight in Excel or Numbers)
+const ukDate = (t) => (t ? new Date(t).toLocaleDateString("en-GB", { timeZone: "Europe/London" }) : "");
+const ukIso = (s) => (s ? s.split("-").reverse().join("/") : "");
+const lastContact = (p) => (p.log || []).reduce((a, l) => (l.d > a ? l.d : a), p.created || 0);
+const activity = (p) => (p.log || []).slice().sort((a, b) => b.d - a.d).map((l) => `${ukDate(l.d)} ${l.t}: ${l.p}`).join("\n");
+// Excel drops the leading 0 from a phone number written as digits only, so keep it as text
+const phoneCell = (p) => (/^\+?\d+$/.test(p.phone || "") ? `="${p.phone}"` : p.phone || "");
+const yes = (v) => (v ? "Yes" : "");
+const COLS = {
+  buyer: [
+    ["Name", "name"], ["Phone", phoneCell], ["Email", "email"], ["Location", "location"], ["Found us via", "source"], ["Status", "status"],
+    ["Looking for", "type"], ["Breed", "breed"], ["Sex", "sex"], ["Age from", "ageMin"], ["Age to", "ageMax"], ["Height from", "heightMin"], ["Height to", "heightMax"],
+    ["Level", "level"], ["Budget from £", "budgetMin"], ["Budget to £", "budgetMax"], ["Buying", "when"], ["Rider", "rider"], ["Must haves", "notes"],
+    ["Horses interested", (p) => (p.horses || []).map((h) => h.name + (h.note ? ` (${h.note})` : "")).join("; ")],
+    ["Next follow-up", (p) => ukIso(p.nextOn)], ["Follow-up about", "nextWhat"],
+    ["Added", (p) => ukDate(p.created)], ["Last contact", (p) => ukDate(lastContact(p))], ["Activity (newest first)", activity],
+  ],
+  client: [
+    ["Name", "name"], ["Phone", phoneCell], ["Email", "email"], ["Location", "location"], ["Found us via", "source"], ["Status", "status"],
+    ["Horse(s)", "horse"], ["Trains with Joe", "services"], ["How often", "often"], ["Level", "level"], ["Goals", "goals"], ["Birthday", "birthday"], ["Notes", "notes"],
+    ["On livery", (p) => yes(p.livOn)], ["Livery package", "livPkg"], ["Livery price £", "livPrice"], ["Livery charged", "livPer"], ["Livery started", (p) => ukIso(p.livSince)], ["Livery extras", "livExtras"],
+    ["Training package", (p) => (p.trOn ? p.trPkg : "")], ["Lessons included", "trLessons"], ["Package price £", "trPrice"], ["Package charged", "trPer"],
+    ["Lesson rate £", "trRate"], ["Lesson length", "trLength"], ["Training notes", "trNotes"],
+    ["Next check-in", (p) => ukIso(p.nextOn)], ["Check-in about", "nextWhat"],
+    ["Added", (p) => ukDate(p.created)], ["Last contact", (p) => ukDate(lastContact(p))], ["Activity (newest first)", activity],
+  ],
+};
+const cell = (v) => { const s = v == null ? "" : String(v); return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+export function toCSV(kind, people) {
+  const cols = COLS[kind];
+  const rows = people.slice().sort((a, b) => String(a.name).localeCompare(String(b.name)))
+    .map((p) => cols.map(([, k]) => cell(typeof k === "function" ? k(p) : p[k])).join(","));
+  return "﻿" + [cols.map(([h]) => cell(h)).join(","), ...rows].join("\r\n");
+}
+export async function allPeople(kind) {
+  const store = await regStore(kind);
+  const { blobs } = await store.list();
+  return (await Promise.all(blobs.map((b) => store.get(b.key, { type: "json" })))).filter(Boolean);
+}
