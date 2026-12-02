@@ -38,7 +38,7 @@ export default async (req) => {
       }
       if (/^m:BD-[A-Z0-9-]{9}$/.test(b.id || "")) {
         const up = {};
-        if (["Unused", "Part used", "Used"].includes(b.status)) up.status = b.status;
+        if (["Unused", "Part used", "Used", "Expired", "Cancelled", "Refunded"].includes(b.status)) { up.status = b.status; if (b.status === "Cancelled" || b.status === "Refunded") b.balance = 0; }
         if (b.balance !== undefined && !isNaN(Number(b.balance))) up.balance = String(Math.max(0, Number(b.balance)));
         if (b.note !== undefined) up.note = String(b.note).slice(0, 300);
         if (["To post", "Posted"].includes(b.cardStatus)) up.card_status = b.cardStatus;
@@ -48,7 +48,7 @@ export default async (req) => {
       }
       if (!/^pi_[A-Za-z0-9]+$/.test(b.id || "")) return Response.json({ error: "id" }, { status: 400 });
       const form = {};
-      if (["Unused", "Part used", "Used"].includes(b.status)) form["metadata[status]"] = b.status;
+      if (["Unused", "Part used", "Used", "Expired", "Cancelled", "Refunded"].includes(b.status)) { form["metadata[status]"] = b.status; if (b.status === "Cancelled" || b.status === "Refunded") b.balance = 0; }
       if (b.balance !== undefined && !isNaN(Number(b.balance))) form["metadata[balance]"] = String(Math.max(0, Number(b.balance)));
       if (b.note !== undefined) form["metadata[note]"] = String(b.note).slice(0, 300);
       if (["To post", "Posted"].includes(b.cardStatus)) form["metadata[card_status]"] = b.cardStatus;
@@ -98,6 +98,8 @@ export default async (req) => {
           delivery: m.recipient_email ? m.recipient_email + (m.send_on ? " on " + ukDate(m.send_on) + (m.send_hour ? " at " + hourLabel(m.send_hour) : "") : "") + (m.recipient_emailed === "yes" ? " (sent)" : " (not sent yet)") : "Buyer only" });
       }
     } catch (e) {}
+    const now = Date.now() / 1000;
+    for (const r of rows) { const d = new Date(r.created * 1000); d.setFullYear(d.getFullYear() + 1); r.pastExpiry = now > d.getTime() / 1000; }
     rows.sort((a, b) => b.created - a.created);
     return Response.json({ vouchers: rows }, { headers: { "Cache-Control": "no-store" } });
   } catch (e) {
