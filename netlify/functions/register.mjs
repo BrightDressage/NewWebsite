@@ -1,6 +1,6 @@
 // Joe's Register API (password protected, same password as the voucher tracker).
 // ?kind=buyer or ?kind=client
-import { regStore, adminOk, newId, clean, cleanRecord, KINDS, LOG_TYPES } from "../lib/register.mjs";
+import { regStore, adminOk, newId, clean, cleanRecord, KINDS, LOG_TYPES, toCSV } from "../lib/register.mjs";
 
 export default async (req) => {
   if (!adminOk(req)) return Response.json({ error: "unauthorised" }, { status: 401 });
@@ -11,6 +11,10 @@ export default async (req) => {
     if (req.method === "GET") {
       const { blobs } = await store.list();
       const people = (await Promise.all(blobs.map((b) => store.get(b.key, { type: "json" })))).filter(Boolean);
+      if (new URL(req.url).searchParams.get("format") === "csv") {
+        const day = new Date().toLocaleDateString("en-GB", { timeZone: "Europe/London" }).split("/").join("-");
+        return new Response(toCSV(kind, people), { headers: { "Content-Type": "text/csv; charset=utf-8", "Content-Disposition": `attachment; filename="bright-dressage-${KINDS[kind]}-${day}.csv"`, "Cache-Control": "no-store" } });
+      }
       return Response.json({ people }, { headers: { "Cache-Control": "no-store" } });
     }
     const b = await req.json();
