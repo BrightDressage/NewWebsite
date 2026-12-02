@@ -200,3 +200,12 @@
 .gva-tabs{display:flex;gap:18px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;margin:0 0 10px}
 .gva-tabs a{color:#888;text-decoration:none}.gva-tabs a.on{color:#a8843f}
 .gva-table.nopost th:nth-child(4),.gva-table.nopost td:nth-child(4){display:none}
+/* terms as a drop down */
+.gv-terms summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.gv-terms summary::-webkit-details-marker{display:none}
+.gv-terms summary h2{margin:0}
+.gv-terms summary::after{content:'';flex:0 0 10px;width:10px;height:10px;border-right:1.5px solid #a8843f;border-bottom:1.5px solid #a8843f;transform:rotate(45deg);margin-top:-6px;transition:transform .2s}
+.gv-terms[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+.gv-terms[open] summary{margin-bottom:14px}
+/* phones: centre the label above the heading */
+@media (max-width:600px){.gv-intro .section-label{display:block;text-align:center}}
