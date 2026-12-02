@@ -1,6 +1,6 @@
 // Starts a Stripe Checkout payment for a gift voucher. The voucher code is created here and stored
 // on the payment, so every sale is recorded in Stripe even if the buyer closes the page.
-import { stripe, newCode, THEMES, CARD_PRICE_PENCE } from "../lib/voucher.mjs";
+import { stripe, newCode, THEMES, CARD_PRICE_PENCE, londonNow } from "../lib/voucher.mjs";
 
 const PRESETS = { 55: "One private lesson", 110: "Two private lessons", 165: "Three private lessons", 220: "Four private lessons", 495: "One week boot camp" };
 const clean = (s, n) => String(s || "").replace(/[\u0000-\u001f]/g, " ").trim().slice(0, n);
@@ -20,8 +20,8 @@ export default async (req) => {
   if (!emailOk(email) || (recipientEmail && !emailOk(recipientEmail))) return Response.json({ error: "email" }, { status: 400 });
 
   const iso = /^\d{4}-\d{2}-\d{2}$/.test(b.sendOn || "") ? b.sendOn : "";
-  const today = new Date().toISOString().slice(0, 10);
-  const sendOn = recipientEmail && iso > today ? iso : "";
+  const today = londonNow().date; // a date today or later; a time already passed today means it goes straight away
+  const sendOn = recipientEmail && iso >= today ? iso : "";
   const desc = b.preset && PRESETS[amount] ? PRESETS[amount] : "Towards lessons, boot camps or coaching";
   const meta = {
     type: "gift_voucher",
@@ -45,6 +45,7 @@ export default async (req) => {
   const form = {
     mode: "payment",
     customer_email: email,
+    "payment_intent_data[receipt_email]": email, // Stripe sends its own payment receipt
     "line_items[0][quantity]": "1",
     "line_items[0][price_data][currency]": "gbp",
     "line_items[0][price_data][unit_amount]": String(amount * 100),
