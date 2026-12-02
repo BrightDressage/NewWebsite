@@ -1,6 +1,6 @@
 // Starts a Stripe Checkout payment for a gift voucher. The voucher code is created here and stored
 // on the payment, so every sale is recorded in Stripe even if the buyer closes the page.
-import { stripe, newCode, THEMES } from "../lib/voucher.mjs";
+import { stripe, newCode, THEMES, CARD_PRICE_PENCE } from "../lib/voucher.mjs";
 
 const PRESETS = { 55: "One private lesson", 110: "Two private lessons", 165: "Three private lessons", 220: "Four private lessons", 495: "One week boot camp" };
 const clean = (s, n) => String(s || "").replace(/[\u0000-\u001f]/g, " ").trim().slice(0, n);
@@ -36,6 +36,8 @@ export default async (req) => {
     buyer_email: email,
     recipient_email: recipientEmail,
     send_on: sendOn,
+    send_hour: sendOn ? String(Math.min(21, Math.max(6, Math.round(Number(b.sendHour) || 8)))) : "",
+    posted_card: b.postedCard ? "yes" : "no",
     status: "Unused",
     balance: String(amount),
   };
@@ -48,6 +50,14 @@ export default async (req) => {
     "line_items[0][price_data][unit_amount]": String(amount * 100),
     "line_items[0][price_data][product_data][name]": `Bright Dressage Gift Voucher (${THEMES[theme]}) £${amount}`,
     "line_items[0][price_data][product_data][description]": desc,
+    ...(b.postedCard ? {
+      "line_items[1][quantity]": "1",
+      "line_items[1][price_data][currency]": "gbp",
+      "line_items[1][price_data][unit_amount]": String(CARD_PRICE_PENCE),
+      "line_items[1][price_data][product_data][name]": "Printed gift card, posted Royal Mail 1st Class",
+      "shipping_address_collection[allowed_countries][0]": "GB",
+      "custom_text[shipping_address][message]": "Enter the address the printed card should be posted to.",
+    } : {}),
     success_url: `${origin}/gift-vouchers/thank-you?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${origin}/gift-vouchers`,
   };
