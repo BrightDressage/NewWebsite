@@ -14,7 +14,7 @@
     { amount: 220, label: '4 Private Lessons', desc: 'Four private lessons' },
     { amount: 495, label: '1 Week Boot Camp', desc: 'One week boot camp' }
   ];
-  var MIN = 25, MAX = 1000, CARD = 9.99, XMAS_CUTOFF = '2026-12-19';
+  var MIN = 1, MAX = 1000, CARD = 9.99, XMAS_CUTOFF = '2026-12-19';
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function fmtDate(d) { return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); }
 
