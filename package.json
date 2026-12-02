@@ -1,0 +1,7 @@
+{
+  "name": "bright-dressage-website",
+  "private": true,
+  "dependencies": {
+    "@netlify/blobs": "^11.1.0"
+  }
+}
