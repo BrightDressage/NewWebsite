@@ -83,7 +83,7 @@
 <p class="gv-error" id="gva-issue-msg"></p>
 <div class="gv-done-actions"><button type="submit" class="btn-dark">Create voucher</button><button type="button" class="btn-line" id="gva-issue-close">Cancel</button></div>
 </form>
-<div class="gva-table-wrap"><table class="gva-table"><thead><tr><th>Code</th><th>Bought</th><th>Value</th><th>Paid</th><th>To / From</th><th>Buyer</th><th>Delivery</th><th>Posted card</th><th>Expires</th><th>Status</th><th>Balance £</th><th>Note</th><th></th></tr></thead><tbody id="gva-rows"></tbody></table></div>
+<div class="gva-table-wrap"><table class="gva-table"><thead><tr><th>Voucher</th><th>To / From</th><th>Delivery</th><th>Posted card</th><th>Expires</th><th>Status and balance</th></tr></thead><tbody id="gva-rows"></tbody></table></div>
 </div>
 <p id="gva-msg" class="gv-error"></p>
 </div>
@@ -96,7 +96,16 @@
  function render(){var q=document.getElementById('gva-search').value.toLowerCase();var list=rows.filter(function(v){return !q||(v.code+' '+v.to+' '+v.from+' '+v.buyerEmail).toLowerCase().indexOf(q)>-1});
   var sold=rows.reduce(function(a,v){return a+v.amount},0),out=rows.reduce(function(a,v){return a+Number(v.balance||0)},0);
   document.getElementById('gva-total').textContent=rows.length+' sold, £'+sold+' total, £'+out+' still to be used';
-  document.getElementById('gva-rows').innerHTML=list.map(function(v){return '<tr data-id="'+esc(v.id)+'"><td><b>'+esc(v.code)+'</b></td><td>'+esc(v.purchased)+'</td><td>£'+esc(v.amount)+'</td><td>'+esc(v.paidBy||'Card')+'</td><td>'+esc(v.to)+' / '+esc(v.from)+'</td><td>'+esc(v.buyerEmail)+'</td><td>'+esc(v.delivery)+(v.viewLink?'<br><a href="'+esc(v.viewLink)+'" target="_blank" rel="noopener">View / print</a>':'')+'</td><td>'+(v.postedCard?esc(v.postTo||'Address in Stripe')+'<br><select class="c">'+['To post','Posted'].map(function(o){return '<option'+(o===v.cardStatus?' selected':'')+'>'+o+'</option>'}).join('')+'</select>':'No')+'</td><td>'+esc(v.expires)+'</td><td><select class="s">'+['Unused','Part used','Used'].map(function(o){return '<option'+(o===v.status?' selected':'')+'>'+o+'</option>'}).join('')+'</select></td><td><input class="b" type="number" min="0" value="'+esc(v.balance)+'"></td><td><input class="n" value="'+esc(v.note)+'"></td><td><button class="btn-line sv" type="button">Save</button></td></tr>'}).join('')||'<tr><td colspan="13">No vouchers yet.</td></tr>'}
+  document.getElementById('gva-rows').innerHTML=list.map(function(v){return '<tr data-id="'+esc(v.id)+'">'+
+   '<td data-label="Voucher"><div class=\"gva-c\"><b class="gva-code">'+esc(v.code)+'</b><span class="gva-val">£'+esc(v.amount)+'</span><small>'+esc(v.paidBy||'Card')+' · '+esc(v.purchased)+'</small></div></td>'+
+   '<td data-label="To / From"><div class=\"gva-c\">'+esc(v.to)+' <small>from</small> '+esc(v.from)+'<small>'+esc(v.buyerEmail)+'</small></div></td>'+
+   '<td data-label="Delivery"><div class=\"gva-c\">'+esc(v.delivery)+(v.viewLink?'<a class="gva-link" href="'+esc(v.viewLink)+'" target="_blank" rel="noopener">View / print</a>':'')+'</div></td>'+
+   '<td data-label="Posted card"><div class=\"gva-c\">'+(v.postedCard?esc(v.postTo||'Address in Stripe')+'<select class="c">'+['To post','Posted'].map(function(o){return '<option'+(o===v.cardStatus?' selected':'')+'>'+o+'</option>'}).join('')+'</select>':'No')+'</div></td>'+
+   '<td data-label="Expires"><div class=\"gva-c\">'+esc(v.expires)+'</div></td>'+
+   '<td data-label="Status" class="gva-edit"><div class=\"gva-c\"><select class="s" aria-label="Status">'+['Unused','Part used','Used'].map(function(o){return '<option'+(o===v.status?' selected':'')+'>'+o+'</option>'}).join('')+'</select>'+
+   '<label class="gva-bal">£<input class="b" type="number" min="0" value="'+esc(v.balance)+'" aria-label="Balance remaining"></label>'+
+   '<input class="n" value="'+esc(v.note)+'" placeholder="Note" aria-label="Note">'+
+   '<button class="btn-line sv" type="button">Save</button></div></td></tr>'}).join('')||'<tr><td colspan="6">No vouchers yet.</td></tr>'}
  document.getElementById('gva-login').addEventListener('submit',function(e){e.preventDefault();pw=document.getElementById('gva-pw').value;load()});
  document.getElementById('gva-search').addEventListener('input',render);
  var isf=document.getElementById('gva-issue');

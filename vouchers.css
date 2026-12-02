@@ -163,3 +163,33 @@
 .gv-done-actions:not([hidden]) { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px; max-width:640px; }
 .gv-done-actions .btn-dark, .gv-done-actions .btn-line { width:100%; box-sizing:border-box; padding-left:16px; padding-right:16px; }
 @media (max-width: 600px) { .gv-done-actions:not([hidden]) { grid-template-columns:1fr; } }
+
+/* Tracker: compact 6-column table that fits without scrolling, cards on phones */
+.gva-table-wrap { overflow-x:visible; }
+.gva-table { table-layout:fixed; }
+.gva-table th:nth-child(1) { width:17%; } .gva-table th:nth-child(2) { width:18%; } .gva-table th:nth-child(3) { width:19%; }
+.gva-table th:nth-child(4) { width:16%; } .gva-table th:nth-child(5) { width:10%; } .gva-table th:nth-child(6) { width:20%; }
+.gva-table td { vertical-align:top; line-height:1.45; word-break:break-word; }
+.gva-table td small { display:block; color:#777; font-size:0.74rem; }
+.gva-table td small:not(:last-child) { display:inline; }
+.gva-code { display:block; letter-spacing:0.04em; }
+.gva-val { display:block; font-family:var(--serif); font-size:1.2rem; }
+.gva-link { display:block; margin-top:4px; color:#7d6230; }
+.gva-table select, .gva-table input { display:block; width:100%; max-width:none; box-sizing:border-box; margin-top:6px; }
+.gva-edit select:first-child { margin-top:0; }
+.gva-bal { display:flex; align-items:center; gap:6px; margin-top:6px; font-size:0.85rem; }
+.gva-bal input { margin-top:0; }
+.gva-edit .btn-line { width:100%; margin-top:8px; padding:9px 12px; }
+@media (max-width: 900px) {
+.gva-table thead { display:none; }
+.gva-table, .gva-table tbody, .gva-table tr, .gva-table td { display:block; width:100%; }
+.gva-table tr { border-bottom:8px solid var(--off-white); padding:14px 16px; box-sizing:border-box; }
+.gva-table td { border:none; padding:6px 0; display:grid; grid-template-columns:110px 1fr; gap:10px; }
+.gva-table td::before { content:attr(data-label); font-size:0.66rem; letter-spacing:0.12em; text-transform:uppercase; color:#7d6230; font-weight:600; padding-top:3px; }
+.gva-table td.gva-edit { grid-template-columns:1fr; padding-top:10px; }
+.gva-table td.gva-edit::before { display:none; }
+.gva-table td[colspan] { display:block; }
+.gva-table td[colspan]::before { display:none; }
+.gva-bar input { flex:1 1 100%; }
+.gva-issue-btn { margin-left:0; width:100%; }
+}
