@@ -1,6 +1,7 @@
 // Voucher tracker for Joe: lists every voucher sold and lets him mark them used or record a remaining balance.
 // Protected by VOUCHER_ADMIN_PASSWORD (sent in the x-admin-password header).
-import { stripe, voucherFrom, newCode, THEMES, deliver, manualStore, saveToManual } from "../lib/voucher.mjs";
+import { stripe, voucherFrom, newCode, THEMES, deliver, manualStore, saveToManual, hourLabel } from "../lib/voucher.mjs";
+const ukDate = (iso) => iso ? iso.split("-").reverse().join("/") : "";
 
 const clean = (s, n) => String(s || "").replace(/[\u0000-\u001f]/g, " ").trim().slice(0, n);
 
@@ -80,7 +81,7 @@ export default async (req) => {
       balance: pi.metadata.balance || pi.metadata.amount,
       note: pi.metadata.note || "",
       viewLink: sess[pi.id] ? "/gift-vouchers/voucher?session_id=" + sess[pi.id] : "",
-      delivery: pi.metadata.recipient_email ? (pi.metadata.recipient_email + (pi.metadata.send_on ? " on " + pi.metadata.send_on + (pi.metadata.send_hour ? " " + pi.metadata.send_hour + ":00" : "") : "") + (pi.metadata.recipient_emailed === "yes" ? " (sent)" : " (not sent yet)")) : "Buyer only",
+      delivery: pi.metadata.recipient_email ? (pi.metadata.recipient_email + (pi.metadata.send_on ? " on " + ukDate(pi.metadata.send_on) + (pi.metadata.send_hour ? " at " + hourLabel(pi.metadata.send_hour) : "") : "") + (pi.metadata.recipient_emailed === "yes" ? " (sent)" : " (not sent yet)")) : "Buyer only",
       paidBy: "Card",
     }));
     // Vouchers Joe issued for cash or bank transfer
@@ -94,7 +95,7 @@ export default async (req) => {
         rows.push({ id: "m:" + bl.key, ...voucherFrom(m, rec.created), created: rec.created, buyerEmail: m.buyer_email || m.buyer_name || "",
           status: m.status || "Unused", balance: m.balance || m.amount, note: m.note || "", paidBy: m.paid_by || "Cash",
           viewLink: "/gift-vouchers/voucher?code=" + bl.key,
-          delivery: m.recipient_email ? m.recipient_email + (m.send_on ? " on " + m.send_on + (m.send_hour ? " " + m.send_hour + ":00" : "") : "") + (m.recipient_emailed === "yes" ? " (sent)" : " (not sent yet)") : "Buyer only" });
+          delivery: m.recipient_email ? m.recipient_email + (m.send_on ? " on " + ukDate(m.send_on) + (m.send_hour ? " at " + hourLabel(m.send_hour) : "") : "") + (m.recipient_emailed === "yes" ? " (sent)" : " (not sent yet)") : "Buyer only" });
       }
     } catch (e) {}
     rows.sort((a, b) => b.created - a.created);
