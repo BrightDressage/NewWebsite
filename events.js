@@ -20,7 +20,7 @@ const EVENTS = [
     book: {
       type: "link",
       label: "Book Tickets",
-      url: "https://bookwhen.com/brightdressage"
+      url: "https://bookwhen.com/brightdressage#focus=ev-snfey-20261228110000"
     }
   },
   {
