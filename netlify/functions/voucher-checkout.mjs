@@ -11,7 +11,7 @@ export default async (req) => {
   try { b = await req.json(); } catch { return Response.json({ error: "bad request" }, { status: 400 }); }
 
   const amount = Math.round(Number(b.amount));
-  if (!(amount >= 1 && amount <= 1000)) return Response.json({ error: "amount" }, { status: 400 });
+  if (!(amount >= 25 && amount <= 1000)) return Response.json({ error: "amount" }, { status: 400 });
   const theme = THEMES[b.theme] ? b.theme : "occasion";
   const design = b.design === "rider" ? "rider" : "ivory";
   const email = clean(b.email, 200);
