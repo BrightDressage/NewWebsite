@@ -64,11 +64,11 @@
 <main class="sub-main">
 <section class="gv-page">
 <div class="container gv-admin">
-<span class="section-label">Private</span>
+<p class="gva-tabs"><a href="/register">Register</a><a href="/vouchers-admin" class="on">Voucher tracker</a></p>
 <h1>Gift Voucher Tracker</h1>
 <form id="gva-login" class="gva-login"><input type="password" id="gva-pw" placeholder="Password" autocomplete="current-password"><button class="btn-dark" type="submit">Open</button></form>
 <div id="gva-app" hidden>
-<div class="gva-bar"><input id="gva-search" placeholder="Search code or name"><select id="gva-filter" aria-label="Show"><option value="">Show all</option><option value="active">Still to be used</option><option>Unused</option><option>Part used</option><option>Used</option><option>Expired</option><option>Cancelled</option><option>Refunded</option><option value="post">Cards to post</option></select><span id="gva-total"></span><button type="button" class="btn-dark gva-issue-btn" id="gva-issue-open">Issue a voucher</button></div>
+<div class="gva-bar"><input id="gva-search" placeholder="Search code or name"><select id="gva-filter" aria-label="Show"><option value="">Show all</option><option>Unused</option><option>Part used</option><option>Used</option><option>Expired</option><option>Cancelled</option><option>Refunded</option><option value="post">Cards to post</option></select><span id="gva-total"></span><button type="button" class="btn-dark gva-issue-btn" id="gva-issue-open">Issue a voucher</button></div>
 <form id="gva-issue" class="gva-issue gv-form" hidden novalidate>
 <h2>Issue a voucher <small>(paid by cash or bank transfer)</small></h2>
 <div class="gv-row"><label>Occasion<select name="theme"><option value="christmas">Christmas</option><option value="birthday">Birthday</option><option value="occasion">Special Occasion</option></select></label><label>Paid by<select name="paidBy"><option>Cash</option><option>Bank transfer</option></select></label></div>
@@ -92,7 +92,7 @@
 (function(){
  var pw='',rows=[];
  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
- function load(){fetch('/api/vouchers-admin',{headers:{'x-admin-password':pw}}).then(function(r){if(r.status===401)throw 'pw';return r.json()}).then(function(j){rows=j.vouchers||[];document.getElementById('gva-login').hidden=true;document.getElementById('gva-app').hidden=false;render()}).catch(function(e){document.getElementById('gva-msg').textContent=e==='pw'?'Wrong password.':'Could not load vouchers.'})}
+ function load(){fetch('/api/vouchers-admin',{headers:{'x-admin-password':pw}}).then(function(r){if(r.status===401)throw 'pw';return r.json()}).then(function(j){rows=j.vouchers||[];document.getElementById('gva-login').hidden=true;document.getElementById('gva-app').hidden=false;render()}).catch(function(e){if(e==='pw'){try{localStorage.removeItem('bd-admin-pw')}catch(x){}}document.getElementById('gva-msg').textContent=e==='pw'?'Wrong password.':'Could not load vouchers.'})}
  function render(){var q=document.getElementById('gva-search').value.toLowerCase();var fl=document.getElementById('gva-filter').value;function st(v){return v.pastExpiry&&['Used','Expired','Cancelled','Refunded'].indexOf(v.status)<0?'Expired':(v.status||'Unused')}
   var list=rows.filter(function(v){if(q&&(v.code+' '+v.to+' '+v.from+' '+v.buyerEmail).toLowerCase().indexOf(q)<0)return false;var s=st(v);
    if(!fl)return true;if(fl==='active')return s==='Unused'||s==='Part used';if(fl==='post')return v.postedCard&&v.cardStatus!=='Posted';return s===fl});
@@ -108,7 +108,8 @@
    '<label class="gva-bal">£<input class="b" type="number" min="0" value="'+esc(v.balance)+'" aria-label="Balance remaining"></label>'+
    '<input class="n" value="'+esc(v.note)+'" placeholder="Note" aria-label="Note">'+
    '<button class="btn-line sv" type="button">Save</button></div></td></tr>'}).join('')||'<tr><td colspan="6">No vouchers yet.</td></tr>'}
- document.getElementById('gva-login').addEventListener('submit',function(e){e.preventDefault();pw=document.getElementById('gva-pw').value;load()});
+ document.getElementById('gva-login').addEventListener('submit',function(e){e.preventDefault();pw=document.getElementById('gva-pw').value;try{localStorage.setItem('bd-admin-pw',pw)}catch(x){}load()});
+ try{pw=localStorage.getItem('bd-admin-pw')||sessionStorage.getItem('bd-admin-pw')||''}catch(x){}if(pw)load();
  document.getElementById('gva-search').addEventListener('input',render);
  document.getElementById('gva-filter').addEventListener('change',render);
  var isf=document.getElementById('gva-issue');

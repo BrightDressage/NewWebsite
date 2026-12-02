@@ -120,7 +120,7 @@
         '<input type="hidden" name="form-name" value="contact"><input type="hidden" name="service" value="Horse Sales: ' + esc(h.name) + '">' +
         '<p hidden><label>Don\'t fill this in: <input name="bot-field"></label></p>' +
         '<div class="row"><input name="name" placeholder="Your Name" required><input type="email" name="email" placeholder="Email Address" required></div>' +
-        '<input name="country" placeholder="Your Country">' +
+        '<div class="row"><input type="tel" name="phone" placeholder="Phone Number"><input name="country" placeholder="Your Country"></div>' +
         '<textarea name="message" required>I\'m interested in ' + esc(h.name) + '. </textarea>' +
         '<button type="submit" class="btn-dark">Send Enquiry</button><p class="form-status" id="form-status" role="status"></p>' +
       '</form></div></section>' : '') +
@@ -180,7 +180,7 @@
       e.preventDefault();
       var s = document.getElementById('form-status'), btn = f.querySelector('button');
       btn.disabled = true; btn.textContent = 'Sending...';
-      fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(f)).toString() })
+      fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: (function () { var fd = new FormData(f), ph = String(fd.get('phone') || '').trim(); if (ph) fd.set('message', fd.get('message') + '\n\nPhone: ' + ph); return new URLSearchParams(fd).toString(); })() })
         .then(function (r) { if (!r.ok) throw 0; s.textContent = 'Thank you. Joseph will be in touch soon.'; f.reset(); })
         .catch(function () { s.textContent = 'Sorry, that did not send. Please WhatsApp Joe on 07771 365693.'; })
         .finally(function () { btn.disabled = false; btn.textContent = 'Send Enquiry'; });
