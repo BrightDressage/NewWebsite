@@ -103,7 +103,7 @@ const EVENTS = [
       <li><span class="fact-key">When</span><span class="fact-val">${esc(when)}</span></li>
       ${e.time ? `<li><span class="fact-key">Format</span><span class="fact-val">${esc(e.time)}</span></li>` : ""}
       <li><span class="fact-key">Where</span><span class="fact-val">${esc(e.location)}</span></li>
-      <li><span class="fact-key">Price</span><span class="fact-val">${esc(e.price)}</span></li>
+      <li class="ev-price"><span class="fact-key">Price</span><span class="fact-val">${esc(e.price)}</span></li>
     </ul>
     <p class="event-summary">${esc(e.summary)}</p>
     ${e.includes && e.includes.length ? `<details class="event-includes"><summary>What each session includes</summary><ol>${e.includes.map((i) => `<li>${esc(i)}</li>`).join("")}</ol></details>` : ""}

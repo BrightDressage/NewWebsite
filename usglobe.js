@@ -44,7 +44,7 @@ function draw(t){
     for(var k=0;k<6;k++){ var f2=ph-k*0.025; if(f2<0) continue; var q2=slerp(kent,a.p,f2), p2=pt(q2,1+0.16*Math.sin(Math.PI*f2));
       ctx.fillStyle='rgba(255,240,205,'+((a.main?0.95:0.6)*(1-k/6)).toFixed(3)+')'; ctx.beginPath(); ctx.arc(p2[0],p2[1],(a.main?2.6:1.8)*(1-k/9),0,7); ctx.fill(); }
     var pp=pulse(a.p,t,j*400,a.main); if(a.label) label(pp,a.label,-10,18,'right'); }
-  var kp=pulse(kent,t,0,1); label(kp,'Joseph Bright, Kent',8,-10,'left');
+  var kp=pulse(kent,t,0,1); label(kp,'Joseph Bright, UK',8,-10,'left');
 }
 function loop(t){ if(!run) return; rot=base+Math.sin(t/9000)*6*RAD; draw(t); requestAnimationFrame(loop); }
 size(); draw(0);

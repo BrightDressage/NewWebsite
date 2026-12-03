@@ -56,6 +56,12 @@
   document.querySelectorAll('[data-online-price]').forEach(function (el) { el.textContent = online.price; });
   // US visitors: Boot Camp (horse-only, at Cork Farm) is not relevant, so hide it
   if (region === 'usd') {
+    // US visitors don't see in-person prices (lessons and events at Cork Farm)
+    document.documentElement.classList.add('us-visitor');
+    document.querySelectorAll('.svc-meta').forEach(function (el) {
+      if (/^45 minutes/.test(el.textContent)) el.textContent = '45 minutes · At Cork Farm, Kent';
+    });
+    var yt = document.getElementById('booking-tab-yard'); if (yt) yt.hidden = true;
     var bc = document.getElementById('boot-camp'); if (bc) bc.hidden = true;
     var gb = document.querySelector('.gift-banner-text p:not(.section-tag)');
     if (gb) gb.textContent = gb.textContent.replace('Lessons, a boot camp or any amount', 'Online lessons or any amount');
@@ -341,5 +347,6 @@
   // /book?type=online opens the online tab straight away.
   var startType = 'yard';
   try { startType = new URLSearchParams(location.search).get('type') === 'online' ? 'online' : 'yard'; } catch (err) {}
+  if (region === 'usd') startType = 'online';
   render(startType);
 })();

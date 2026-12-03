@@ -19,10 +19,10 @@
   var US = false;
   try { US = /^(America|US|Pacific\/Honolulu)/.test(Intl.DateTimeFormat().resolvedOptions().timeZone || ''); } catch (e) {}
   if (US) PRESETS = [
-    { amount: 75, label: '1 Online Lesson', desc: 'One online lesson' },
-    { amount: 150, label: '2 Online Lessons', desc: 'Two online lessons' },
-    { amount: 225, label: '3 Online Lessons', desc: 'Three online lessons' },
-    { amount: 300, label: '4 Online Lessons', desc: 'Four online lessons' }
+    { amount: 75, usd: 95, label: '1 Online Lesson', desc: 'One online lesson' },
+    { amount: 150, usd: 190, label: '2 Online Lessons', desc: 'Two online lessons' },
+    { amount: 225, usd: 285, label: '3 Online Lessons', desc: 'Three online lessons' },
+    { amount: 300, usd: 380, label: '4 Online Lessons', desc: 'Four online lessons' }
   ];
   var MIN = 25, MAX = 1000, CARD = 9.99, XMAS_CUTOFF = '2026-12-19';
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -65,7 +65,7 @@
     var preview = document.getElementById('gv-preview');
     var amountWrap = document.getElementById('gv-amounts');
     amountWrap.innerHTML = PRESETS.map(function (p, i) {
-      return '<button type="button" class="gv-amt' + (i === 0 ? ' is-active' : '') + '" data-amt="' + p.amount + '"><b>£' + p.amount + '</b><span>' + esc(p.label) + '</span></button>';
+      return '<button type="button" class="gv-amt' + (i === 0 ? ' is-active' : '') + '" data-amt="' + p.amount + '"><b>£' + p.amount + '</b><span>' + esc(p.label) + (p.usd ? '<br>about $' + p.usd : '') + '</span></button>';
     }).join('') + '<button type="button" class="gv-amt" data-amt="custom"><b>Any amount</b><span>From £' + MIN + '</span></button>';
     var customRow = document.getElementById('gv-custom-row'), customIn = document.getElementById('gv-custom');
     function draw() {
