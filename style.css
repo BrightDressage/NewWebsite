@@ -1008,3 +1008,5 @@ article#boot-camp.svc-card { background:var(--white); padding:0; display:flex; }
 }
 /* two-part section labels: one line on desktop, stacked on phones */
 @media (max-width:600px){.tag-sep{display:none}.tag-2{display:block;margin-top:2px}}
+/* Reviews: on larger screens show the 3 newest; phones and tablets scroll through them all */
+@media (min-width: 901px) { #testimonials .testi-grid > .testi-card:nth-child(n+4) { display:none; } }
