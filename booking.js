@@ -54,6 +54,12 @@
   BOOKING_CONFIG.online.options[0].detail = '1 hour via video call, ' + online.price;
   BOOKING_CONFIG.online.options[0].url = online.url;
   document.querySelectorAll('[data-online-price]').forEach(function (el) { el.textContent = online.price; });
+  // US visitors: Boot Camp (horse-only, at Cork Farm) is not relevant, so hide it
+  if (region === 'usd') {
+    var bc = document.getElementById('boot-camp'); if (bc) bc.hidden = true;
+    var gb = document.querySelector('.gift-banner-text p:not(.section-tag)');
+    if (gb) gb.textContent = gb.textContent.replace('Lessons, a boot camp or any amount', 'Online lessons or any amount');
+  }
 
   // Colours passed to Calendly so the embed matches the site palette.
   var BRAND_PARAMS = {

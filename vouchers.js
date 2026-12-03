@@ -14,6 +14,16 @@
     { amount: 220, label: '4 Private Lessons', desc: 'Four private lessons' },
     { amount: 495, label: '1 Week Boot Camp', desc: 'One week boot camp' }
   ];
+  // Visitors in the Americas (device time zone) are offered online lessons at the US rate
+  // (£75, about $95 each) and no Boot Camp. Everyone else sees the UK options above.
+  var US = false;
+  try { US = /^(America|US|Pacific\/Honolulu)/.test(Intl.DateTimeFormat().resolvedOptions().timeZone || ''); } catch (e) {}
+  if (US) PRESETS = [
+    { amount: 75, label: '1 Online Lesson', desc: 'One online lesson' },
+    { amount: 150, label: '2 Online Lessons', desc: 'Two online lessons' },
+    { amount: 225, label: '3 Online Lessons', desc: 'Three online lessons' },
+    { amount: 300, label: '4 Online Lessons', desc: 'Four online lessons' }
+  ];
   var MIN = 25, MAX = 1000, CARD = 9.99, XMAS_CUTOFF = '2026-12-19';
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function fmtDate(d) { return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); }
@@ -44,8 +54,14 @@
 
   /* PURCHASE PAGE */
   var form = document.getElementById('gv-form');
+  if (US) {
+    document.querySelectorAll('.gv-intro p, .gv-points li').forEach(function (el) {
+      if (el.children.length) return;
+      el.textContent = el.textContent.replace('lessons, boot camps, online coaching and clinics', 'online coaching and lessons').replace('private lessons, boot camps, online coaching or clinics', 'online coaching and lessons');
+    });
+  }
   if (form) {
-    var state = { theme: 'christmas', design: 'ivory', amount: 55, desc: PRESETS[0].desc, custom: false };
+    var state = { theme: 'christmas', design: 'ivory', amount: PRESETS[0].amount, desc: PRESETS[0].desc, custom: false };
     var preview = document.getElementById('gv-preview');
     var amountWrap = document.getElementById('gv-amounts');
     amountWrap.innerHTML = PRESETS.map(function (p, i) {
@@ -70,7 +86,7 @@
       if (a === 'custom') { state.custom = true; customRow.hidden = false; customIn.focus(); setCustom(); }
       else { state.custom = false; customRow.hidden = true; var p = PRESETS.filter(function (x) { return String(x.amount) === a; })[0]; state.amount = p.amount; state.desc = p.desc; draw(); }
     });
-    function setCustom() { var n = Math.round(Number(customIn.value)); state.amount = n || ''; state.desc = 'Towards lessons, boot camps or coaching'; draw(); }
+    function setCustom() { var n = Math.round(Number(customIn.value)); state.amount = n || ''; state.desc = US ? 'Towards online coaching' : 'Towards lessons, boot camps or coaching'; draw(); }
     customIn.addEventListener('input', setCustom);
     form.addEventListener('input', draw);
     var posted = document.getElementById('gv-posted'), buy = document.getElementById('gv-buy'), hr = document.getElementById('gv-hour-row'), xp = document.getElementById('gv-xmas-post');
