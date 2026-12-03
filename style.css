@@ -1025,3 +1025,13 @@ details.booking-help .booking-facts { padding:0 30px 20px; }
 .svc-abroad { font-size:.78rem; color:var(--mid-grey); margin:-4px 0 18px; letter-spacing:.02em; }
 .svc-abroad a { color:var(--black); font-weight:600; text-decoration:underline; text-decoration-color:var(--accent); text-underline-offset:4px; }
 .svc-abroad span { color:var(--accent); margin:0 4px; }
+.booking-livery { font-size:.85rem; color:var(--dark-grey); margin:18px 0 20px; padding-top:16px; border-top:1px solid var(--light-grey); }
+.booking-livery a { color:var(--black); font-weight:600; text-decoration:underline; text-decoration-color:var(--accent); text-underline-offset:4px; }
+.livery-strip { background:#e9e2d4; color:var(--black); padding:44px 0; }
+.livery-strip-inner { display:flex; align-items:center; justify-content:space-between; gap:32px; }
+.livery-strip .section-tag { color:#9a7b45; margin-bottom:8px; }
+.livery-strip h2 { font-family:var(--serif); font-weight:400; font-size:clamp(1.6rem,2.8vw,2.2rem); margin:0 0 8px; color:var(--black); }
+.livery-strip p { color:var(--dark-grey); margin:0; }
+.livery-strip .btn-outline-dark { white-space:nowrap; }
+@media (max-width:768px) { .livery-strip-inner { flex-direction:column; align-items:flex-start; gap:22px; } .livery-strip .btn-outline-dark { width:100%; text-align:center; box-sizing:border-box; } }
+.us-visitor .livery-strip { display:none; }
