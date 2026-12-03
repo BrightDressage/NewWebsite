@@ -65,8 +65,8 @@
   var BRAND_PARAMS = {
     hide_gdpr_banner: '1',
     background_color: 'ffffff',
-    text_color: '0a0a0a',
-    primary_color: 'c9a96e'
+    text_color: 'a6a6a6',
+    primary_color: '0a0a0a'
   };
 
   var CALENDLY_SCRIPT = 'https://assets.calendly.com/assets/external/widget.js';
