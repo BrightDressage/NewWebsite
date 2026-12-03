@@ -31,7 +31,7 @@
       bar.setAttribute('role', 'region');
       bar.setAttribute('aria-label', 'Cookie choices');
       bar.innerHTML =
-        '<p>We use cookies to run the booking calendar and, if you agree, to see how the site is used so we can improve it. <a href="./privacy#cookies">Cookie policy</a></p>' +
+        '<p>We use cookies to run the booking calendar and, if you agree, to see how the site is used so we can improve it. <a href="/privacy#cookies">Cookie policy</a></p>' +
         '<div class="cookie-btns">' +
         '<button type="button" data-cookie="declined">Decline</button>' +
         '<button type="button" data-cookie="accepted">Accept</button>' +
