@@ -15,7 +15,7 @@
 
 <link rel="canonical" href="https://brightdressage.com/book">
 <style>
-#stay { background:var(--off-white); padding:100px 0; }
+#stay { background:var(--white); padding:100px 0; border-top:1px solid var(--light-grey); }
 .stay-grid { display:grid; grid-template-columns:1.1fr 1fr; gap:64px; align-items:center; }
 .stay-photos { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
 .stay-photos img { width:100%; height:auto; aspect-ratio:1; object-fit:cover; display:block; }
@@ -25,7 +25,7 @@
 .stay-points { list-style:none; margin:22px 0 28px; padding:0; }
 .stay-points li { font-size:0.88rem; color:var(--dark-grey); padding:10px 0 10px 26px; border-bottom:1px solid var(--light-grey); position:relative; }
 .stay-points li::before { content:'\2713'; position:absolute; left:0; color:var(--accent); }
-@media (max-width: 900px) { #stay { padding:72px 0; } .stay-grid { grid-template-columns:1fr; gap:32px; } }
+@media (max-width: 900px) { #stay { padding:64px 0; } .stay-grid { display:flex; flex-direction:column; gap:0; } .stay-copy { display:contents; } .stay-copy .section-tag { order:-2; } .stay-copy h2 { order:-1; margin-bottom:24px; } .stay-photos { margin-bottom:28px; } .stay-copy > p:not(.section-tag), .stay-points, .stay-copy > a { order:1; } .stay-copy > a { align-self:flex-start; } }
 </style>
 </head>
 
@@ -112,14 +112,15 @@
 
 <div class="booking-main">
 <div class="booking-options" data-booking-options hidden></div>
-<div class="booking-help">
+<details class="booking-help">
+<summary>How to book, payment &amp; cancellations</summary>
 <ul class="booking-facts">
-<li><span class="fact-key">How to book</span><span class="fact-val">Dates in a circle have spaces. Tap one to see the times.</span></li>
+<li><span class="fact-key">How to book</span><span class="fact-val">Dates in bold have spaces. Tap one to see the times.</span></li>
 <li><span class="fact-key">Payment</span><span class="fact-val">Debit or credit card, or Klarna.</span></li>
 <li><span class="fact-key">Cancellations</span><span class="fact-val">72 hours' notice or more: full refund. 48 hours: 50% refund. 24 hours or less: no refund.</span></li>
 <li><span class="fact-key">Can't find a time?</span><span class="fact-val"><a href="#contact">Send an enquiry</a> or <a href="https://wa.me/447771365693?text=Hi%20Joe%2C%20I%27d%20like%20to%20discuss%20booking%20a%20session." target="_blank" rel="noopener">WhatsApp Joe</a> to discuss a booking.</span></li>
 </ul>
-</div>
+</details>
 <div class="booking-stage" data-booking-stage>
 <div class="booking-notice">
 <p class="booking-notice-title">Live booking opens shortly</p>

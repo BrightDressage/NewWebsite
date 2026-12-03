@@ -1010,3 +1010,13 @@ article#boot-camp.svc-card { background:var(--white); padding:0; display:flex; }
 @media (max-width:600px){.tag-sep{display:none}.tag-2{display:block;margin-top:2px}}
 /* Reviews: on larger screens show the 3 newest; phones and tablets scroll through them all */
 @media (min-width: 901px) { #testimonials .testi-grid > .testi-card:nth-child(n+4) { display:none; } }
+/* Booking on phones: calendar first, details underneath */
+@media (max-width: 900px) { .booking-main { order:-1; } }
+/* How to book: a slim drop-down above the calendar */
+details.booking-help { padding:0; }
+details.booking-help summary { list-style:none; cursor:pointer; padding:16px 30px; font-size:.72rem; letter-spacing:.16em; text-transform:uppercase; font-weight:600; color:var(--black); position:relative; }
+details.booking-help summary::-webkit-details-marker { display:none; }
+details.booking-help summary::after { content:'+'; position:absolute; right:26px; top:50%; transform:translateY(-50%); font-size:1.2rem; color:var(--accent); font-weight:400; }
+details.booking-help[open] summary::after { content:'\2212'; }
+details.booking-help .booking-facts { padding:0 30px 20px; }
+@media (max-width: 900px) { details.booking-help summary { padding:15px 22px; } details.booking-help .booking-facts { padding:0 22px 18px; } }
