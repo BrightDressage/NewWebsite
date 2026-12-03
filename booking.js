@@ -34,6 +34,27 @@
     }
   };
 
+  // ONLINE COACHING PRICED BY REGION
+  // Visitors in the Americas (worked out from their device's time zone) see and pay
+  // the US price in dollars. Everyone else, including Europe, pays the UK price in pounds.
+  // The US price needs its own Calendly event type set to USD. Paste its link below.
+  // Until a link is added, US visitors fall back to the UK price and booking.
+  var ONLINE_PRICES = {
+    gbp: { price: '£55', url: 'https://calendly.com/dressagewithjoe/1-1-online-coaching' },
+    usd: { price: '$95', url: 'https://calendly.com/dressagewithjoe/1-1-online-coaching-usd' }
+  };
+  function onlineRegion() {
+    var z = '';
+    try { z = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+    if (/^(America|US|Pacific\/Honolulu)/.test(z)) return 'usd';
+    return 'gbp';
+  }
+  var region = onlineRegion();
+  var online = ONLINE_PRICES[region] && ONLINE_PRICES[region].url ? ONLINE_PRICES[region] : ONLINE_PRICES.gbp;
+  BOOKING_CONFIG.online.options[0].detail = '1 hour via video call, ' + online.price;
+  BOOKING_CONFIG.online.options[0].url = online.url;
+  document.querySelectorAll('[data-online-price]').forEach(function (el) { el.textContent = online.price; });
+
   // Colours passed to Calendly so the embed matches the site palette.
   var BRAND_PARAMS = {
     hide_gdpr_banner: '1',
