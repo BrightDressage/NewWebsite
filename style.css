@@ -1022,3 +1022,6 @@ details.booking-help .booking-facts { padding:0 30px 20px; }
 @media (max-width: 900px) { details.booking-help summary { padding:15px 22px; } details.booking-help .booking-facts { padding:0 22px 18px; } }
 /* US visitors: hide in-person prices */
 .us-visitor .ev-price { display:none; }
+.svc-abroad { font-size:.78rem; color:var(--mid-grey); margin:-4px 0 18px; letter-spacing:.02em; }
+.svc-abroad a { color:var(--black); font-weight:600; text-decoration:underline; text-decoration-color:var(--accent); text-underline-offset:4px; }
+.svc-abroad span { color:var(--accent); margin:0 4px; }
