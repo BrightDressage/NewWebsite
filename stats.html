@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Site Stats | Bright Dressage</title>
+<meta name="description" content="Private.">
+<meta property="og:title" content="Site Stats | Bright Dressage">
+<meta property="og:description" content="Private.">
+<meta property="og:image" content="https://brightdressage.com/hero-joseph.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="/logo-horse.png">
+<link rel="stylesheet" href="/style.css">
+
+<link rel="canonical" href="https://brightdressage.com/stats">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="/vouchers.css">
+<style>
+.st-wrap { padding-top:110px; padding-bottom:80px; }
+.st-periods { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; margin:18px 0 22px; max-width:520px; }
+.st-periods button { border:1px solid var(--light-grey); background:#fff; padding:10px 4px; font:600 .72rem var(--sans); letter-spacing:.12em; text-transform:uppercase; cursor:pointer; }
+.st-periods button.on { background:var(--black); color:#fff; border-color:var(--black); }
+.st-tiles { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:22px; }
+.st-tile { background:#fff; border-top:3px solid var(--accent); padding:18px 18px 16px; }
+.st-tile b { display:block; font-family:var(--serif); font-size:2.2rem; font-weight:400; line-height:1; }
+.st-tile span { font-size:.7rem; letter-spacing:.14em; text-transform:uppercase; color:#888; font-weight:600; }
+.st-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.st-box { background:#fff; padding:20px 20px 12px; }
+.st-box h2 { font-family:var(--serif); font-weight:400; font-size:1.4rem; margin:0 0 12px; }
+.st-row { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:10px; align-items:center; padding:8px 0; border-bottom:1px solid #f0ede6; font-size:.9rem; }
+.st-row:last-child { border-bottom:none; }
+.st-bar { grid-column:1 / -1; height:4px; background:#f0ede6; margin-top:-2px; }
+.st-bar i { display:block; height:100%; background:var(--accent); }
+.st-row em { font-style:normal; font-weight:600; }
+.st-chart { display:flex; align-items:flex-end; gap:3px; height:120px; padding-top:6px; }
+.st-chart div { flex:1; background:var(--accent); min-height:2px; position:relative; }
+.st-chart-x { display:flex; justify-content:space-between; font-size:.7rem; color:#999; margin-top:6px; }
+.st-note { font-size:.8rem; color:#888; margin-top:18px; line-height:1.6; }
+.st-wide { grid-column:1 / -1; }
+.st-empty { color:#999; font-size:.88rem; padding:6px 0 12px; }
+@media (max-width:700px) { .st-grid { grid-template-columns:1fr; } .st-tiles { gap:8px; } .st-tile { padding:14px 12px; } .st-tile b { font-size:1.7rem; } .st-tile span { font-size:.6rem; } }
+</style>
+</head>
+
+<body class="sub-page">
+
+<nav id="navbar">
+<div class="nav-inner">
+<a href="/" class="nav-logo-wrap">
+<img src="/logo-horse.png" alt="Bright Dressage" class="nav-logo-img">
+<span class="nav-logo-text">BRIGHT<span>DRESSAGE</span></span>
+</a>
+<ul class="nav-links">
+<li class="mobile-menu-header">
+<div class="mobile-menu-logo">
+<img src="/logo-horse.png" alt="Bright Dressage" class="mobile-menu-horse">
+<span class="mobile-menu-brand">BRIGHT<span>DRESSAGE</span></span>
+</div>
+<button class="mobile-close" id="mobile-close" aria-label="Close menu">&#10005;</button>
+</li>
+<li><a href="/#about">About</a></li>
+<li><a href="/#services">Services</a></li>
+<li><a href="/online-coaching">Online Coaching</a></li>
+<li><a href="/sales/">Horses for Sale</a></li>
+<li class="nav-mobile-only"><a href="/book">Book</a></li>
+<li><a href="/#events">Events</a></li>
+<li><a href="/results">Results</a></li>
+<li><a href="/#contact">Contact</a></li>
+</ul>
+<a href="/book" class="nav-cta">Book Now</a>
+<button class="hamburger" id="hamburger">&#9776;</button>
+</div>
+</nav>
+
+<main class="sub-main">
+<section class="gv-page">
+<div class="container gv-admin st-wrap">
+<p class="gva-tabs"><a href="/register">Register</a><a href="/vouchers-admin">Voucher tracker</a><a href="/stats" class="on">Stats</a></p>
+<h1>Site Stats</h1>
+<form id="gva-login" class="gva-login"><input type="password" id="gva-pw" placeholder="Password" autocomplete="current-password"><button class="btn-dark" type="submit">Open</button></form>
+<p id="gva-msg" class="gv-error"></p>
+<div id="st-app" hidden>
+<div class="st-periods" id="st-periods"><button type="button" data-d="1">Today</button><button type="button" data-d="7" class="on">7 days</button><button type="button" data-d="30">30 days</button><button type="button" data-d="90">90 days</button></div>
+<div class="st-tiles"><div class="st-tile"><b id="st-visitors">0</b><span>Visitors</span></div><div class="st-tile"><b id="st-views">0</b><span>Page views</span></div><div class="st-tile"><b id="st-vouchers">0</b><span>Voucher page</span></div></div>
+<div class="st-grid">
+<div class="st-box st-wide"><h2>Visitors per day</h2><div class="st-chart" id="st-chart"></div><div class="st-chart-x"><span id="st-x0"></span><span id="st-x1"></span></div></div>
+<div class="st-box"><h2>Where they came from</h2><div id="st-src"></div></div>
+<div class="st-box"><h2>Top pages</h2><div id="st-pages"></div></div>
+<div class="st-box"><h2>Countries</h2><div id="st-co"></div></div>
+<div class="st-box"><h2>Tagged posts</h2><div id="st-camp"></div></div>
+</div>
+<p class="st-note">Counts every visit, with no cookies and nothing personal stored. Search engine robots are left out. Visitors are counted once a day per device. Tag post links like brightdressage.com/gift-vouchers?utm_source=facebook&amp;utm_campaign=xmas to see each post here.</p>
+</div>
+</div>
+</section>
+</main>
+<script>
+(function(){
+var pw='',all=[],days=7;
+var NAMES={'/':'Home','/gift-vouchers':'Gift vouchers','/gift-vouchers/thank-you':'Voucher bought (thank you)','/gift-vouchers/voucher':'Voucher viewed','/book':'Booking','/online-coaching':'Online coaching','/online-coaching-usa':'Online coaching USA','/online-coaching-europe':'Online coaching Europe','/sales':'Horses for sale','/results':'Results','/privacy':'Privacy'};
+function name(p){p=(p||'/').replace(/\.html$/,'').replace(/\/index$/,'/');if(p.length>1)p=p.replace(/\/$/,'');if(NAMES[p])return NAMES[p];if(/^\/sales\//.test(p))return 'Horse: '+p.slice(7).replace(/-/g,' ');return p}
+var cn;try{cn=new Intl.DisplayNames(['en-GB'],{type:'region'})}catch(e){}
+function country(c){if(!c)return 'Unknown';try{return cn?cn.of(c):c}catch(e){return c}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function list(el,map,empty){var a=Object.keys(map).map(function(k){return[k,map[k]]}).sort(function(x,y){return y[1]-x[1]}).slice(0,10);var max=a.length?a[0][1]:1;
+ el.innerHTML=a.length?a.map(function(r){return '<div class="st-row"><span>'+esc(r[0])+'</span><em>'+r[1]+'</em><div class="st-bar"><i style="width:'+Math.round(r[1]/max*100)+'%"></i></div></div>'}).join(''):'<p class="st-empty">'+empty+'</p>'}
+function ukDay(d){return d.toLocaleDateString('en-CA',{timeZone:'Europe/London'})}
+function render(){
+ var keep={};for(var i=0;i<days;i++)keep[ukDay(new Date(Date.now()-i*864e5))]=1;
+ var v=all.filter(function(r){return keep[r.d]});
+ var first={},pages={},co={},camp={},perDay={},vp=0;
+ v.slice().sort(function(a,b){return a.t-b.t}).forEach(function(r){var k=r.d+'|'+r.v;
+  if(!first[k]){first[k]=r;perDay[r.d]=(perDay[r.d]||0)+1;co[country(r.co)]=(co[country(r.co)]||0)+1}
+  else if(!first[k].s&&r.s)first[k].s=r.s;
+  if(r.c&&!first[k].c)first[k].c=r.c;
+  var n=name(r.p);pages[n]=(pages[n]||0)+1;if(n==='Gift vouchers')vp++});
+ var src={};Object.keys(first).forEach(function(k){var s=first[k].s||'Direct';src[s]=(src[s]||0)+1;var c=first[k].c;if(c){var key=c+' ('+(first[k].s||'?')+')';camp[key]=(camp[key]||0)+1}});
+ document.getElementById('st-visitors').textContent=Object.keys(first).length;
+ document.getElementById('st-views').textContent=v.length;
+ document.getElementById('st-vouchers').textContent=vp;
+ list(document.getElementById('st-src'),src,'No visits yet.');
+ list(document.getElementById('st-pages'),pages,'No visits yet.');
+ list(document.getElementById('st-co'),co,'No visits yet.');
+ list(document.getElementById('st-camp'),camp,'No tagged links yet.');
+ var n=Math.max(days,7),bars=[],mx=1,ks=[];for(var j=n-1;j>=0;j--){var d=ukDay(new Date(Date.now()-j*864e5));ks.push(d);mx=Math.max(mx,perDay[d]||0)}
+ document.getElementById('st-chart').innerHTML=ks.map(function(d){var c=perDay[d]||0;return '<div title="'+d.split('-').reverse().join('/')+': '+c+'" style="height:'+Math.max(2,Math.round(c/mx*100))+'%"></div>'}).join('');
+ document.getElementById('st-x0').textContent=ks[0].split('-').reverse().join('/');document.getElementById('st-x1').textContent='Today';
+}
+function load(){fetch('/api/stats?days=90',{headers:{'x-admin-password':pw}}).then(function(r){if(r.status===401)throw 'pw';return r.json()}).then(function(j){all=j.views||[];document.getElementById('gva-login').hidden=true;document.getElementById('st-app').hidden=false;document.getElementById('gva-msg').textContent='';render()}).catch(function(e){if(e==='pw'){try{localStorage.removeItem('bd-admin-pw')}catch(x){}}document.getElementById('gva-msg').textContent=e==='pw'?'Wrong password.':'Could not load stats.'})}
+document.getElementById('gva-login').addEventListener('submit',function(e){e.preventDefault();pw=document.getElementById('gva-pw').value;try{localStorage.setItem('bd-admin-pw',pw)}catch(x){}load()});
+document.getElementById('st-periods').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;days=+b.getAttribute('data-d');[].forEach.call(this.children,function(x){x.classList.toggle('on',x===b)});render()});
+try{pw=localStorage.getItem('bd-admin-pw')||sessionStorage.getItem('bd-admin-pw')||''}catch(x){}if(pw)load();
+})();
+</script>
+<script src="/script.js"></script>
+</body>
+</html>

@@ -60,3 +60,17 @@
   if (choice === 'accepted') loadAnalytics();
   else if (choice !== 'declined') show();
 })();
+
+/* VISIT COUNTER
+   Counts page views and where visitors came from (Facebook, Instagram, Google and so on).
+   No cookies and nothing personal is stored, so it runs whatever the cookie choice. */
+(function () {
+  try {
+    if (!/brightdressage\.com$/.test(location.hostname)) return;
+    if (/^\/(register|vouchers-admin|stats)/.test(location.pathname)) return;
+    var q = new URLSearchParams(location.search);
+    var body = JSON.stringify({ p: location.pathname, r: document.referrer || '', u: q.get('utm_source') || '', c: q.get('utm_campaign') || '', f: q.get('fbclid') ? 1 : 0, g: q.get('gclid') ? 1 : 0 });
+    if (navigator.sendBeacon) navigator.sendBeacon('/api/track', new Blob([body], { type: 'text/plain' }));
+    else fetch('/api/track', { method: 'POST', body: body, keepalive: true });
+  } catch (e) {}
+})();
