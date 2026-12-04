@@ -40,6 +40,18 @@
 .st-wide { grid-column:1 / -1; }
 .st-empty { color:#999; font-size:.88rem; padding:6px 0 12px; }
 @media (max-width:700px) { .st-grid { grid-template-columns:1fr; } .st-tiles { gap:8px; } .st-tile { padding:14px 12px; } .st-tile b { font-size:1.7rem; } .st-tile span { font-size:.6rem; } }
+.st-link { background:#fff; padding:16px 20px; margin-bottom:22px; border-top:3px solid var(--black); }
+.st-link summary { cursor:pointer; list-style:none; font-family:var(--serif); font-size:1.4rem; position:relative; }
+.st-link summary::-webkit-details-marker { display:none; }
+.st-link summary::after { content:'+'; position:absolute; right:0; color:var(--accent); font-family:var(--sans); }
+.st-link[open] summary::after { content:'\2212'; }
+.st-link-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin:14px 0 12px; }
+.st-link label { font-size:.68rem; letter-spacing:.14em; text-transform:uppercase; color:#888; font-weight:600; display:block; }
+.st-link select, .st-link input { width:100%; box-sizing:border-box; border:1px solid var(--light-grey); padding:11px 10px; font:400 .92rem var(--sans); margin-top:5px; background:#fff; }
+.st-out { display:flex; gap:8px; align-items:stretch; }
+.st-out code { flex:1; min-width:0; background:var(--off-white); padding:12px; font-size:.82rem; word-break:break-all; }
+.st-out button { border:none; background:var(--black); color:#fff; padding:0 18px; font:600 .72rem var(--sans); letter-spacing:.12em; text-transform:uppercase; cursor:pointer; }
+@media (max-width:700px) { .st-link-grid { grid-template-columns:1fr; } .st-out { flex-direction:column; } .st-out button { padding:12px; } }
 </style>
 </head>
 
@@ -81,6 +93,15 @@
 <form id="gva-login" class="gva-login"><input type="password" id="gva-pw" placeholder="Password" autocomplete="current-password"><button class="btn-dark" type="submit">Open</button></form>
 <p id="gva-msg" class="gv-error"></p>
 <div id="st-app" hidden>
+<details class="st-link" id="st-link">
+<summary>Make a tagged link</summary>
+<div class="st-link-grid">
+<label>Page<select id="sl-page"><option value="/gift-vouchers">Gift vouchers</option><option value="/">Home</option><option value="/book">Booking</option><option value="/online-coaching">Online coaching</option><option value="/online-coaching-usa">Online coaching USA</option><option value="/online-coaching-europe">Online coaching Europe</option><option value="/sales/">Horses for sale</option><option value="/results">Results</option></select></label>
+<label>Posting on<select id="sl-src"><option>facebook</option><option>instagram</option><option>whatsapp</option><option>email</option><option>tiktok</option><option>youtube</option></select></label>
+<label>Post name<input id="sl-name" placeholder="e.g. xmas vouchers" autocomplete="off"></label>
+</div>
+<div class="st-out"><code id="sl-out"></code><button type="button" id="sl-copy">Copy</button></div>
+</details>
 <div class="st-periods" id="st-periods"><button type="button" data-d="1">Today</button><button type="button" data-d="7" class="on">7 days</button><button type="button" data-d="30">30 days</button><button type="button" data-d="90">90 days</button></div>
 <div class="st-tiles"><div class="st-tile"><b id="st-visitors">0</b><span>Visitors</span></div><div class="st-tile"><b id="st-views">0</b><span>Page views</span></div><div class="st-tile"><b id="st-vouchers">0</b><span>Voucher page</span></div></div>
 <div class="st-grid">
@@ -128,6 +149,11 @@ function render(){
  document.getElementById('st-x0').textContent=ks[0].split('-').reverse().join('/');document.getElementById('st-x1').textContent='Today';
 }
 function load(){fetch('/api/stats?days=90',{headers:{'x-admin-password':pw}}).then(function(r){if(r.status===401)throw 'pw';return r.json()}).then(function(j){all=j.views||[];document.getElementById('gva-login').hidden=true;document.getElementById('st-app').hidden=false;document.getElementById('gva-msg').textContent='';render()}).catch(function(e){if(e==='pw'){try{localStorage.removeItem('bd-admin-pw')}catch(x){}}document.getElementById('gva-msg').textContent=e==='pw'?'Wrong password.':'Could not load stats.'})}
+function slug(t){return String(t||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40)}
+function mk(){var n=slug(document.getElementById('sl-name').value),u='https://brightdressage.com'+document.getElementById('sl-page').value+'?utm_source='+document.getElementById('sl-src').value+(n?'&utm_campaign='+n:'');document.getElementById('sl-out').textContent=u;return u}
+['sl-page','sl-src','sl-name'].forEach(function(id){document.getElementById(id).addEventListener('input',mk)});mk();
+document.getElementById('sl-copy').addEventListener('click',function(){var b=this,u=mk();function done(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)}
+ if(navigator.clipboard)navigator.clipboard.writeText(u).then(done,function(){prompt('Copy this link',u)});else prompt('Copy this link',u)});
 document.getElementById('gva-login').addEventListener('submit',function(e){e.preventDefault();pw=document.getElementById('gva-pw').value;try{localStorage.setItem('bd-admin-pw',pw)}catch(x){}load()});
 document.getElementById('st-periods').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;days=+b.getAttribute('data-d');[].forEach.call(this.children,function(x){x.classList.toggle('on',x===b)});render()});
 try{pw=localStorage.getItem('bd-admin-pw')||sessionStorage.getItem('bd-admin-pw')||''}catch(x){}if(pw)load();
