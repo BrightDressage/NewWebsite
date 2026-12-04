@@ -6,6 +6,13 @@ export default async (req) => {
   if (!adminOk(req)) return Response.json({ error: "unauthorised" }, { status: 401 });
   const days = Math.min(90, Math.max(1, Number(new URL(req.url).searchParams.get("days")) || 30));
   const store = await statsStore();
+  // Remove test visits (source "Test") so they don't skew the numbers.
+  if (req.method === "POST") {
+    const { blobs } = await store.list({ prefix: "v/" });
+    let removed = 0;
+    for (const b of blobs) { const r = await store.get(b.key, { type: "json" }); if (r && (r.s === "Test" || r.p === "/__test")) { await store.delete(b.key); removed++; } }
+    return Response.json({ removed });
+  }
   const list = [];
   for (let i = 0; i < days; i++) list.push(ukDay(new Date(Date.now() - i * 864e5)));
   const out = [];
