@@ -4,13 +4,13 @@ import { statsStore, ukDay, isBot, sourceOf } from "../lib/stats.mjs";
 const clip = (s, n) => String(s == null ? "" : s).replace(/[^\w\-\/.:?=&%+ ]/g, "").slice(0, n);
 
 export default async (req, context) => {
-  if (req.method !== "POST") return new Response("", { status: 405 });
+  if (req.method !== "POST") return new Response(null, { status: 405 });
   const ua = req.headers.get("user-agent") || "";
-  if (isBot(ua)) return new Response("", { status: 204 });
+  if (isBot(ua)) return new Response(null, { status: 204 });
   let b = {};
   try { b = JSON.parse(await req.text()); } catch (e) {}
   const path = clip(b.p, 120).split("?")[0] || "/";
-  if (/^\/(register|vouchers-admin|stats)/.test(path)) return new Response("", { status: 204 });
+  if (/^\/(register|vouchers-admin|stats)/.test(path)) return new Response(null, { status: 204 });
   const src = sourceOf({ utm: b.u, ref: b.r, ua, fbclid: b.f, gclid: b.g });
   const day = ukDay();
   // A daily, one-way fingerprint so repeat views from the same device count as one visitor.
@@ -25,7 +25,7 @@ export default async (req, context) => {
   };
   const store = await statsStore();
   await store.setJSON("v/" + day + "/" + rec.t.toString(36) + Math.random().toString(36).slice(2, 6), rec);
-  return new Response("", { status: 204 });
+  return new Response(null, { status: 204 });
 };
 
 export const config = { path: "/api/track" };
