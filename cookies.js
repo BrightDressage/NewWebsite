@@ -92,10 +92,14 @@
   document.addEventListener('copy', function (e) { if (!editable(e.target)) e.preventDefault(); });
 })();
 
-/* UK VISITORS: the USA and Europe coaching pages are for overseas riders, so their links are hidden here.
-   (A Netlify edge function also redirects UK visitors away from those pages.) */
+/* REGION LINKS: US and Canadian visitors only see the USA coaching link, European visitors only the Europe link,
+   everyone else neither. (A Netlify edge function also keeps each page to its own region.) */
 (function () {
   try {
-    if (Intl.DateTimeFormat().resolvedOptions().timeZone === 'Europe/London' && !/bd_preview=1/.test(document.cookie)) document.documentElement.classList.add('uk-visitor');
+    if (/bd_preview=1/.test(document.cookie)) return;
+    var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+    var html = document.documentElement;
+    if (!/^(America\/|US\/|Canada\/|Pacific\/Honolulu)/.test(tz)) html.classList.add('no-usa-link');
+    if (!/^(Europe|Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe))/.test(tz) || tz === 'Europe/London') html.classList.add('no-europe-link');
   } catch (e) {}
 })();

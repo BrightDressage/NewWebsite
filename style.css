@@ -1035,5 +1035,8 @@ details.booking-help .booking-facts { padding:0 30px 20px; }
 .livery-strip .btn-outline-dark { white-space:nowrap; }
 @media (max-width:768px) { .livery-strip-inner { flex-direction:column; align-items:flex-start; gap:22px; } .livery-strip .btn-outline-dark { width:100%; text-align:center; box-sizing:border-box; } }
 .us-visitor .livery-strip { display:none; }
-/* UK visitors don't see the overseas coaching pages */
-.uk-visitor .svc-abroad, .uk-visitor a[href^="/online-coaching-usa"], .uk-visitor a[href^="/online-coaching-europe"], .uk-visitor .pivo-zoom:has(a[href^="/online-coaching-usa"]), .uk-visitor .pivo-zoom:has(a[href^="/online-coaching-europe"]) { display:none !important; }
+/* Region links: each overseas coaching link only shows in its own region */
+.no-usa-link a[href^="/online-coaching-usa"], .no-usa-link .pivo-zoom:has(a[href^="/online-coaching-usa"]),
+.no-europe-link a[href^="/online-coaching-europe"], .no-europe-link .pivo-zoom:has(a[href^="/online-coaching-europe"]),
+.no-usa-link.no-europe-link .svc-abroad { display:none !important; }
+.no-usa-link .svc-abroad span, .no-europe-link .svc-abroad span { display:none; }
