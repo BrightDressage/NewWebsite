@@ -96,6 +96,7 @@
    everyone else neither. (A Netlify edge function also keeps each page to its own region.) */
 (function () {
   try {
+    if (/[?&]preview=joe\b/.test(location.search)) document.cookie = 'bd_preview=1; Path=/; Max-Age=31536000; SameSite=Lax; Secure';
     if (/bd_preview=1/.test(document.cookie)) return;
     var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
     var html = document.documentElement;
