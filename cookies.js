@@ -91,3 +91,11 @@
   document.addEventListener('dragstart', function (e) { if (e.target && e.target.tagName === 'IMG') e.preventDefault(); });
   document.addEventListener('copy', function (e) { if (!editable(e.target)) e.preventDefault(); });
 })();
+
+/* UK VISITORS: the USA and Europe coaching pages are for overseas riders, so their links are hidden here.
+   (A Netlify edge function also redirects UK visitors away from those pages.) */
+(function () {
+  try {
+    if (Intl.DateTimeFormat().resolvedOptions().timeZone === 'Europe/London' && !/bd_preview=1/.test(document.cookie)) document.documentElement.classList.add('uk-visitor');
+  } catch (e) {}
+})();
