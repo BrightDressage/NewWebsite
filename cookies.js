@@ -74,3 +74,20 @@
     else fetch('/api/track', { method: 'POST', body: body, keepalive: true });
   } catch (e) {}
 })();
+
+
+/* COPY PROTECTION
+   Turns off right-click, image dragging and text selection on public pages.
+   Forms still work normally. Admin pages (Register, vouchers, stats) are left alone. */
+(function () {
+  if (/^\/(register|vouchers-admin|stats)/.test(location.pathname)) return;
+  var css = document.createElement('style');
+  css.textContent = 'body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}' +
+    'input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:text}' +
+    'img{-webkit-user-drag:none;user-drag:none}';
+  document.head.appendChild(css);
+  function editable(t) { return t && t.closest && t.closest('input,textarea,select,[contenteditable]'); }
+  document.addEventListener('contextmenu', function (e) { if (!editable(e.target)) e.preventDefault(); });
+  document.addEventListener('dragstart', function (e) { if (e.target && e.target.tagName === 'IMG') e.preventDefault(); });
+  document.addEventListener('copy', function (e) { if (!editable(e.target)) e.preventDefault(); });
+})();
