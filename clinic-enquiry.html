@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clinic Enquiry | Bright Dressage</title>
+<meta name="description" content="Enquire about hosting a multi-day dressage clinic with British Grand Prix rider Joseph Bright at your own yard or barn.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/logo-horse.png">
+<link rel="stylesheet" href="/style.css">
+<style>
+.ce-hero { background:var(--black); color:#fff; padding:140px 0 60px; text-align:center; }
+.ce-hero h1 { font-family:var(--serif); font-weight:400; font-size:clamp(2rem,4.4vw,3.2rem); margin:0 0 16px; }
+.ce-hero p { max-width:600px; margin:0 auto; color:rgba(255,255,255,.8); line-height:1.7; }
+.ce-wrap { background:#e9e2d4; padding:60px 0 90px; }
+.ce-form { max-width:760px; margin:0 auto; }
+.ce-sec { background:#fff; border-top:3px solid var(--black); padding:28px 26px 10px; margin-bottom:22px; }
+.ce-sec h2 { font-family:var(--serif); font-weight:400; font-size:1.6rem; margin:0 0 4px; display:flex; gap:12px; align-items:baseline; }
+.ce-sec h2 span { color:#9a7b45; font-size:1.4rem; }
+.ce-sec .ce-sub { font-size:.85rem; color:#888; margin:0 0 18px; }
+.ce-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.ce-f { margin-bottom:18px; }
+.ce-f > label, .ce-f > .ce-l { display:block; font-size:.74rem; letter-spacing:.12em; text-transform:uppercase; font-weight:600; margin-bottom:7px; }
+.ce-f > label i, .ce-f > .ce-l i { color:#9a7b45; font-style:normal; }
+.ce-f input[type=text], .ce-f input[type=email], .ce-f input[type=tel], .ce-f select, .ce-f textarea { width:100%; border:1px solid #cfc8ba; background:#fbfaf7; padding:13px 14px; font:inherit; font-size:16px; border-radius:0; }
+.ce-f textarea { min-height:96px; resize:vertical; }
+.ce-f input:focus, .ce-f select:focus, .ce-f textarea:focus { outline:none; border-color:var(--black); }
+.ce-opts { display:flex; flex-wrap:wrap; gap:8px; }
+.ce-opts label { position:relative; }
+.ce-opts input { position:absolute; opacity:0; }
+.ce-opts span { display:inline-block; border:1px solid #cfc8ba; padding:10px 14px; font-size:.9rem; cursor:pointer; background:#fbfaf7; }
+.ce-opts input:checked + span { background:var(--black); color:#fff; border-color:var(--black); }
+.ce-opts input:focus-visible + span { outline:2px solid #9a7b45; }
+.ce-consent { display:flex; gap:10px; align-items:flex-start; font-size:.88rem; line-height:1.5; margin:6px 0 20px; }
+.ce-consent input { width:18px; height:18px; margin-top:2px; accent-color:var(--black); flex:none; }
+.ce-consent a { color:inherit; text-decoration:underline; }
+.ce-btn { width:100%; background:var(--black); color:#fff; border:none; padding:18px; font-size:.82rem; letter-spacing:.15em; text-transform:uppercase; font-weight:700; cursor:pointer; }
+.ce-btn:hover { background:var(--accent); }
+.ce-note { text-align:center; font-size:.85rem; color:#777; margin-top:14px; }
+.ce-thanks { display:none; background:#fff; border-top:3px solid var(--black); padding:40px 28px; text-align:center; max-width:760px; margin:0 auto; }
+.ce-thanks h2 { font-family:var(--serif); font-weight:400; font-size:2rem; margin:0 0 10px; }
+.ce-sent .ce-thanks { display:block; } .ce-sent .ce-form { display:none; }
+@media (max-width:640px) { .ce-row { grid-template-columns:1fr; gap:0; } .ce-hero { padding:110px 0 44px; } .ce-sec { padding:24px 18px 6px; } }
+</style>
+</head>
+<body class="sub-page">
+<nav id="navbar">
+<div class="nav-inner">
+<a href="/" class="nav-logo-wrap">
+<img src="/logo-horse.png" alt="Bright Dressage" class="nav-logo-img">
+<span class="nav-logo-text">BRIGHT<span>DRESSAGE</span></span>
+</a>
+<ul class="nav-links">
+<li class="mobile-menu-header">
+<div class="mobile-menu-logo">
+<img src="/logo-horse.png" alt="Bright Dressage" class="mobile-menu-horse">
+<span class="mobile-menu-brand">BRIGHT<span>DRESSAGE</span></span>
+</div>
+<button class="mobile-close" id="mobile-close" aria-label="Close menu">&#10005;</button>
+</li>
+<li><a href="/#about">About</a></li>
+<li><a href="/#services">Services</a></li>
+<li><a href="/online-coaching">Online Coaching</a></li>
+<li><a href="/sales">Horses for Sale</a></li>
+<li class="nav-gift"><a href="/gift-vouchers">Gift Vouchers</a></li>
+<li class="nav-mobile-only"><a href="/book">Book</a></li>
+<li><a href="/#events">Events</a></li>
+<li><a href="/#scores">Results</a></li>
+<li><a href="/#contact">Contact</a></li>
+</ul>
+<a href="/book" class="nav-cta">Book Now</a>
+<button class="hamburger" id="hamburger">&#9776;</button>
+</div>
+</nav>
+<main class="sub-main">
+<section class="ce-hero"><div class="container">
+<p class="section-tag">Clinics with Joe in Person</p>
+<h1>Host a Clinic with Joe</h1>
+<p>Tell us a little about your <span data-word="yard">yard</span>, your riders and when you would like Joe to come. He will reply with dates and a tailored quote covering his time, travel and accommodation.</p>
+</div></section>
+
+<section class="ce-wrap"><div class="container">
+<form class="ce-form" name="clinic" method="POST" action="/clinic-enquiry?sent=1" data-netlify="true" netlify-honeypot="bot-field">
+<input type="hidden" name="form-name" value="clinic">
+<input type="hidden" name="subject" value="New Clinic Enquiry: Bright Dressage Website">
+<input type="hidden" name="region" value="">
+<p style="display:none"><label>Don't fill this in: <input name="bot-field"></label></p>
+
+<div class="ce-sec">
+<h2><span>1</span>About You</h2>
+<p class="ce-sub">Fields marked <b style="color:#9a7b45">*</b> are needed. Everything else helps Joe plan.</p>
+<div class="ce-row">
+<div class="ce-f"><label for="ce-name">Your name <i>*</i></label><input type="text" id="ce-name" name="name" required autocomplete="name"></div>
+<div class="ce-f"><label for="ce-email">Email <i>*</i></label><input type="email" id="ce-email" name="email" required autocomplete="email"></div>
+</div>
+<div class="ce-row">
+<div class="ce-f"><label for="ce-phone">Phone or WhatsApp</label><input type="tel" id="ce-phone" name="phone" placeholder="Include country code" autocomplete="tel"></div>
+<div class="ce-f"><label for="ce-yard"><span data-word="Yard">Yard</span> name</label><input type="text" id="ce-yard" name="yard_name"></div>
+</div>
+</div>
+
+<div class="ce-sec">
+<h2><span>2</span>The Venue</h2>
+<p class="ce-sub">Where Joe will be teaching.</p>
+<div class="ce-f"><label for="ce-loc">Location <i>*</i></label><input type="text" id="ce-loc" name="location" required placeholder="Town, region and country"></div>
+<div class="ce-f"><label for="ce-air" data-air>Nearest airport or station</label><input type="text" id="ce-air" name="nearest_airport"></div>
+<div class="ce-f"><span class="ce-l">Arena</span><div class="ce-opts">
+<label><input type="radio" name="arena" value="Indoor"><span>Indoor</span></label>
+<label><input type="radio" name="arena" value="Outdoor"><span>Outdoor</span></label>
+<label><input type="radio" name="arena" value="Both"><span>Both</span></label></div></div>
+<div class="ce-f"><span class="ce-l">Arena size</span><div class="ce-opts">
+<label><input type="radio" name="arena_size" value="20x40"><span>20 x 40</span></label>
+<label><input type="radio" name="arena_size" value="20x60"><span>20 x 60</span></label>
+<label><input type="radio" name="arena_size" value="Other"><span>Other</span></label></div></div>
+<div class="ce-f"><span class="ce-l">Stabling for visiting horses</span><div class="ce-opts">
+<label><input type="radio" name="stabling" value="Yes"><span>Yes</span></label>
+<label><input type="radio" name="stabling" value="No"><span>No</span></label>
+<label><input type="radio" name="stabling" value="Not needed"><span>Not needed</span></label></div></div>
+</div>
+
+<div class="ce-sec">
+<h2><span>3</span>The Riders</h2>
+<p class="ce-sub">A rough idea is fine at this stage.</p>
+<div class="ce-f"><label for="ce-riders">Number of riders <i>*</i></label>
+<select id="ce-riders" name="riders" required><option value="">Choose…</option><option>Up to 6</option><option>6 to 10</option><option>10 to 15</option><option>15+</option></select></div>
+<div class="ce-f"><span class="ce-l">Levels (tick all that apply)</span><div class="ce-opts">
+<label><input type="checkbox" name="levels" value="Young horses"><span>Young horses</span></label>
+<label><input type="checkbox" name="levels" value="Intro / Prelim / Training"><span>Intro to Prelim / Training</span></label>
+<label><input type="checkbox" name="levels" value="Novice / Elementary / First-Second"><span>Novice to Elementary</span></label>
+<label><input type="checkbox" name="levels" value="Medium / Advanced Medium / Third-Fourth"><span>Medium to Advanced Medium</span></label>
+<label><input type="checkbox" name="levels" value="FEI"><span>FEI</span></label></div></div>
+<div class="ce-f"><label for="ce-focus">Main focus</label><textarea id="ce-focus" name="focus" placeholder="For example test preparation, young horses, collection, flying changes"></textarea></div>
+<div class="ce-f"><span class="ce-l">Lesson format</span><div class="ce-opts">
+<label><input type="radio" name="format" value="Private"><span>Private</span></label>
+<label><input type="radio" name="format" value="Shared"><span>Shared</span></label>
+<label><input type="radio" name="format" value="Mix"><span>A mix</span></label></div></div>
+<div class="ce-f"><span class="ce-l">Spectators welcome</span><div class="ce-opts">
+<label><input type="radio" name="spectators" value="Yes"><span>Yes</span></label>
+<label><input type="radio" name="spectators" value="No"><span>No</span></label></div></div>
+</div>
+
+<div class="ce-sec">
+<h2><span>4</span>Dates &amp; Travel</h2>
+<p class="ce-sub">Dates are planned around Joe's diary at home, so a second choice helps.</p>
+<div class="ce-row">
+<div class="ce-f"><label for="ce-d1">Preferred dates <i>*</i></label><input type="text" id="ce-d1" name="preferred_dates" required placeholder="e.g. 14 to 16 March 2027"></div>
+<div class="ce-f"><label for="ce-d2">Alternative dates</label><input type="text" id="ce-d2" name="alternative_dates"></div>
+</div>
+<div class="ce-f"><span class="ce-l">Number of days</span><div class="ce-opts">
+<label><input type="radio" name="days" value="2"><span>2</span></label>
+<label><input type="radio" name="days" value="3"><span>3</span></label>
+<label><input type="radio" name="days" value="4+"><span>4 or more</span></label></div></div>
+<div class="ce-f"><label for="ce-acc">Accommodation for Joe</label><textarea id="ce-acc" name="accommodation" placeholder="A hotel or guest house nearby, or a room with you"></textarea></div>
+<div class="ce-f"><span class="ce-l">Lifts to and from the <span data-air-word>airport or station</span></span><div class="ce-opts">
+<label><input type="radio" name="transfers" value="Yes"><span>We can do this</span></label>
+<label><input type="radio" name="transfers" value="No"><span>Not possible</span></label></div></div>
+<div class="ce-f"><label for="ce-else">Anything else</label><textarea id="ce-else" name="message"></textarea></div>
+</div>
+
+<label class="ce-consent"><input type="checkbox" name="consent" value="Yes" required><span>I agree to Bright Dressage using my details to reply to my enquiry, as set out in the <a href="/privacy" target="_blank">Privacy Policy</a>.</span></label>
+<button type="submit" class="ce-btn">Send Clinic Enquiry</button>
+<p class="ce-note">Joe will reply personally, usually within a few days.</p>
+</form>
+
+<div class="ce-thanks"><h2>Thank You</h2><p>Your clinic enquiry is with Joe. He will be in touch with dates and a quote.</p><p><a href="/" class="btn-primary" style="background:var(--black);color:#fff;display:inline-block;margin-top:14px">Back to Bright Dressage</a></p></div>
+</div></section>
+</main>
+<footer>
+<div class="container footer-inner">
+<img src="/logo-horse.png" alt="Bright Dressage" class="footer-logo-img">
+<div class="footer-logo">BRIGHT<span>DRESSAGE</span></div>
+<p class="footer-tagline">British Dressage Rider &amp; Trainer · Cork Farm, Long Hill, Old Wives Lees, Canterbury, Kent, UK, CT4 8BN · Online Coaching Worldwide</p>
+<div class="footer-links">
+<a href="/#about">About</a>
+<a href="/#services">Services</a>
+<a href="/online-coaching">Online Coaching</a>
+<a href="/book">Book</a>
+<a href="/#events">Clinics &amp; Events</a>
+<a href="/results">Results</a>
+<a href="/sales">Horses for Sale</a>
+<a href="/gift-vouchers">Gift Vouchers</a>
+<a href="/#contact">Contact</a>
+<a href="/privacy">Privacy Policy</a>
+<a href="/privacy#cookies">Cookies</a>
+<a href="/#" data-cookie-settings>Cookie Settings</a>
+</div>
+<div class="footer-social">
+<a href="https://www.instagram.com/brightdressage" target="_blank" rel="noopener" class="soc soc-instagram" aria-label="Instagram"></a>
+<a href="https://www.facebook.com/brightdressage" target="_blank" rel="noopener" class="soc soc-facebook" aria-label="Facebook"></a>
+<a href="https://www.youtube.com/@brightdressage" target="_blank" rel="noopener" class="soc soc-youtube" aria-label="YouTube"></a>
+<a href="https://www.tiktok.com/@josephbright963" target="_blank" rel="noopener" class="soc soc-tiktok" aria-label="TikTok"></a>
+</div>
+<p class="footer-copy">&copy; 2026 Bright Dressage · Joseph Bright · All rights reserved</p>
+<p class="footer-bd"><a href="https://britishdressage.online/rider_results/21928" target="_blank">View Joseph's British Dressage Profile &rarr;</a></p>
+<p class="footer-credit">Designed by <a href="https://pipseo.co.uk" target="_blank" rel="noopener">PipSEO Websites</a></p>
+</div>
+</footer>
+<script src="/script.js"></script>
+<script src="/cookies.js"></script>
+<script>
+(function(){var q=new URLSearchParams(location.search),r=(q.get('from')||'').toLowerCase(),f=document.querySelector('.ce-form');
+if(q.get('sent'))document.body.classList.add('ce-sent');
+if(f)f.region.value=r==='usa'?'USA':r==='europe'?'Europe':'';
+if(r==='usa'){document.querySelectorAll('[data-word]').forEach(function(e){e.textContent=e.dataset.word==='Yard'?'Barn':'barn';});
+document.querySelector('[data-air]').textContent='Nearest airport';document.querySelector('[data-air-word]').textContent='airport';
+document.getElementById('ce-loc').placeholder='Town, state, e.g. Wellington, FL';}
+})();
+</script>
+</body>
+</html>

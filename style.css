@@ -213,6 +213,9 @@ outline:none; transition:border-color 0.2s; width:100%;
 .contact-form input:focus, .contact-form select:focus, .contact-form textarea:focus { border-color:rgba(255,255,255,0.4); }
 .contact-form textarea { min-height:130px; resize:vertical; }
 .btn-submit { background:var(--white); color:var(--black); padding:16px; font-size:0.82rem; letter-spacing:0.15em; text-transform:uppercase; font-weight:700; border:none; cursor:pointer; transition:all 0.2s; }
+.form-consent { display:flex; gap:10px; align-items:flex-start; font-size:.82rem; line-height:1.5; color:rgba(255,255,255,.65); margin:4px 0 6px; cursor:pointer; text-align:left; }
+.form-consent input { width:18px !important; height:18px; min-width:18px; margin:2px 0 0 !important; padding:0 !important; accent-color:var(--accent); flex:none; }
+.form-consent a { color:inherit; text-decoration:underline; }
 .btn-submit:hover { background:var(--accent); color:var(--white); }
 
 /* FOOTER */
