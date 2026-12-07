@@ -1035,6 +1035,7 @@ details.booking-help .booking-facts { padding:0 30px 20px; }
 .svc-abroad { font-size:.78rem; color:var(--mid-grey); margin:-4px 0 18px; letter-spacing:.02em; }
 .svc-abroad a { color:var(--black); font-weight:600; text-decoration:underline; text-decoration-color:var(--accent); text-underline-offset:4px; }
 .svc-abroad span { color:var(--accent); margin:0 4px; }
+.svc-more { color:var(--black); font-weight:600; text-decoration:underline; text-decoration-color:var(--accent); text-underline-offset:4px; white-space:nowrap; }
 .booking-livery { font-size:.85rem; color:var(--dark-grey); margin:18px 0 20px; padding-top:16px; border-top:1px solid var(--light-grey); }
 .booking-livery a { color:var(--black); font-weight:600; text-decoration:underline; text-decoration-color:var(--accent); text-underline-offset:4px; }
 .livery-strip { background:#e9e2d4; color:var(--black); padding:44px 0; }
