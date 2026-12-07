@@ -128,7 +128,7 @@ function htmlToText(h) {
     .replace(/[ \t]+/g, " ").replace(/\n\s*\n+/g, "\n\n").trim();
 }
 
-async function sendEmail(to, subject, html) {
+export async function sendEmail(to, subject, html) {
   const key = process.env.RESEND_API_KEY, from = process.env.VOUCHER_FROM_EMAIL;
   if (!key || !from || !to) return false;
   const res = await fetch("https://api.resend.com/emails", {
