@@ -19,7 +19,7 @@ export default async (req) => {
   for (const day of list) {
     const { blobs } = await store.list({ prefix: "v/" + day + "/" });
     const recs = (await Promise.all(blobs.map((b) => store.get(b.key, { type: "json" })))).filter(Boolean);
-    for (const r of recs) out.push({ d: day, p: r.p, s: r.s, c: r.c, co: r.co, m: r.m, v: r.v, t: r.t });
+    for (const r of recs) out.push({ d: day, p: r.p, s: r.s, c: r.c, co: r.co, m: r.m, v: r.v, t: r.t, k: r.k, e: r.e });
   }
   return Response.json({ days, views: out }, { headers: { "Cache-Control": "no-store" } });
 };

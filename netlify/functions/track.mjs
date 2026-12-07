@@ -23,6 +23,8 @@ export default async (req, context) => {
     co: (context.geo && context.geo.country && context.geo.country.code) || "",
     m: /Mobi|iPhone|Android/i.test(ua) ? 1 : 0, v: hash,
   };
+  // A click on a Book button (k = "book", e = which event), rather than a page view
+  if (b.k === "book") { rec.k = "book"; rec.e = clip(b.e, 60); }
   const store = await statsStore();
   await store.setJSON("v/" + day + "/" + rec.t.toString(36) + Math.random().toString(36).slice(2, 6), rec);
   return new Response(null, { status: 204 });
