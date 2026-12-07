@@ -69,6 +69,17 @@
     if (!/brightdressage\.com$/.test(location.hostname)) return;
     if (/^\/(register|vouchers-admin|stats|test-reviews|feedback)/.test(location.pathname)) return;
     var q = new URLSearchParams(location.search);
+    var land = { r: document.referrer || '', u: q.get('utm_source') || '', c: q.get('utm_campaign') || '', f: q.get('fbclid') ? 1 : 0, g: q.get('gclid') ? 1 : 0 };
+    // Remember how this visit started, so a later Book click is credited to the right post
+    try { if (!sessionStorage.getItem('bd-land') || land.u) sessionStorage.setItem('bd-land', JSON.stringify(land)); } catch (e) {}
+    window.bdTrack = function (kind, what) {
+      try {
+        var l = land; try { l = JSON.parse(sessionStorage.getItem('bd-land')) || land; } catch (e) {}
+        var b = JSON.stringify({ p: location.pathname, k: kind, e: what, r: l.r, u: l.u, c: l.c, f: l.f, g: l.g });
+        if (navigator.sendBeacon) navigator.sendBeacon('/api/track', new Blob([b], { type: 'text/plain' }));
+        else fetch('/api/track', { method: 'POST', body: b, keepalive: true });
+      } catch (e) {}
+    };
     var body = JSON.stringify({ p: location.pathname, r: document.referrer || '', u: q.get('utm_source') || '', c: q.get('utm_campaign') || '', f: q.get('fbclid') ? 1 : 0, g: q.get('gclid') ? 1 : 0 });
     if (navigator.sendBeacon) navigator.sendBeacon('/api/track', new Blob([body], { type: 'text/plain' }));
     else fetch('/api/track', { method: 'POST', body: body, keepalive: true });

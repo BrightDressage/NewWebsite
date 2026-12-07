@@ -70,8 +70,10 @@ const EVENTS = [
     .filter((e) => parse(e.endDate || e.date) < today)
     .sort((a, b) => parse(b.date) - parse(a.date));
 
+  const onEventsPage = /^\/events/.test(location.pathname);
+  const slug = (e) => e.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 50);
   const navLinks = document.querySelectorAll('a[href="#events"]');
-  if (!upcoming.length && !past.length) {
+  if (!upcoming.length && !past.length && !onEventsPage) {
     section.hidden = true;
     navLinks.forEach((a) => { (a.closest("li") || a).hidden = true; });
     return;
@@ -90,7 +92,7 @@ const EVENTS = [
     const partners = (e.partners || []).map((p) => `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a>`).join(" and ");
 
     return `
-<article class="event-card${e.image ? " has-image" : ""}">
+<article class="event-card${e.image ? " has-image" : ""}" id="${slug(e)}">
   <div class="event-date" aria-hidden="true">
     <span class="event-day">${start.getDate()}</span>
     <span class="event-month">${start.toLocaleDateString("en-GB", { month: "short" })}</span>
@@ -108,9 +110,9 @@ const EVENTS = [
     <p class="event-summary">${esc(e.summary)}</p>
     ${e.includes && e.includes.length ? `<details class="event-includes"><summary>What each session includes</summary><ol>${e.includes.map((i) => `<li>${esc(i)}</li>`).join("")}</ol></details>` : ""}
     ${partners ? `<p class="event-partners">In partnership with ${partners}</p>` : ""}
-    <a href="${esc(href)}" class="btn-primary event-book" target="_blank" rel="noopener">${esc(e.book.label)}</a>
+    <div class="event-actions"><a href="${esc(href)}" class="btn-primary event-book" target="_blank" rel="noopener" data-ev="${slug(e)}">${esc(e.book.label)}</a><button type="button" class="event-share" data-share="${slug(e)}" data-title="${esc(e.title)}">Share this event</button></div>
   </div>
-  ${e.image ? `<a class="event-image" href="${esc(href)}" target="_blank" rel="noopener"><img src="${esc(e.image)}" alt="${esc(e.imageAlt || e.title)}" loading="lazy"></a>` : ""}
+  ${e.image ? `<a class="event-image" href="${esc(href)}" target="_blank" rel="noopener" data-ev="${slug(e)}"><img src="${esc(e.image)}" alt="${esc(e.imageAlt || e.title)}" loading="lazy"></a>` : ""}
 </article>`;
   }).join("");
 
@@ -126,4 +128,39 @@ const EVENTS = [
   const noneHtml = upcoming.length ? "" : `<p class="events-none">No dates announced just now. <a href="https://wa.me/447771365693" target="_blank" rel="noopener">Message Joe</a> to hear about the next clinic first.</p>`;
 
   list.innerHTML = noneHtml + upcomingHtml + pastHtml;
+
+  // Count clicks on Book buttons, so the Stats page shows which posts lead to bookings
+  list.addEventListener("click", (ev) => {
+    const a = ev.target.closest("[data-ev]");
+    if (a && window.bdTrack) window.bdTrack("book", a.dataset.ev);
+    const b = ev.target.closest("[data-share]");
+    if (!b) return;
+    const url = "https://brightdressage.com/events#" + b.dataset.share;
+    if (navigator.share) { navigator.share({ title: b.dataset.title + " | Bright Dressage", url }).catch(() => {}); return; }
+    const done = () => { b.textContent = "Link copied"; setTimeout(() => { b.textContent = "Share this event"; }, 1800); };
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, () => prompt("Copy this link", url)); else prompt("Copy this link", url);
+  });
+
+  // Each event has its own link (brightdressage.com/events#christmas-demo): scroll to it once the cards are drawn
+  if (location.hash.length > 1) {
+    const t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (t && t.classList.contains("event-card")) setTimeout(() => { t.scrollIntoView({ block: "start" }); window.scrollBy(0, -90); t.classList.add("event-focus"); }, 60);
+  }
+
+  // Tell Google about upcoming events on the Events page
+  if (onEventsPage && upcoming.length) {
+    const ld = upcoming.map((e) => ({
+      "@context": "https://schema.org", "@type": "Event", name: e.title, description: e.summary,
+      startDate: e.date, endDate: e.endDate || e.date, eventStatus: "https://schema.org/EventScheduled",
+      eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+      location: { "@type": "Place", name: e.location.split(",")[0], address: e.location },
+      image: e.image ? ["https://brightdressage.com" + e.image] : undefined,
+      organizer: { "@type": "Organization", name: "Bright Dressage", url: "https://brightdressage.com/" },
+      performer: { "@type": "Person", name: "Joseph Bright" },
+      url: "https://brightdressage.com/events#" + slug(e),
+    }));
+    const sc = document.createElement("script");
+    sc.type = "application/ld+json"; sc.textContent = JSON.stringify(ld);
+    document.head.appendChild(sc);
+  }
 })();

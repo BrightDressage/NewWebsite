@@ -139,6 +139,7 @@ opacity:0.06;
 .section-tag.light { color:var(--accent); }
 .coaching-list { list-style:none; margin:0; align-self:start; padding-top:48px; }
 .coaching-list li { color:rgba(255,255,255,0.7); font-size:0.88rem; padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.07); }
+.coaching-list a.coaching-tr { color:var(--accent); text-decoration:none; border-bottom:1px solid rgba(201,169,110,.5); }
 .coaching-card-wrap { display:grid; grid-template-columns:repeat(2, 1fr); gap:30px; }
 .coaching-btns { display:flex; gap:16px; flex-wrap:wrap; }
 .btn-outline-light { border:1px solid rgba(255,255,255,0.3); color:rgba(255,255,255,0.8); padding:14px 30px; font-size:0.78rem; letter-spacing:0.1em; text-transform:uppercase; text-decoration:none; font-weight:500; transition:all 0.2s; }
@@ -533,6 +534,10 @@ footer { padding: 48px 0 32px; }
 /* CLINICS & EVENTS */
 #events { padding:120px 0; background:var(--white); }
 #events h2 { font-family:var(--serif); }
+.event-actions { display:flex; gap:14px; align-items:center; flex-wrap:wrap; margin-top:24px; }
+.event-actions .event-book { margin-top:0; }
+.event-share { background:none; border:none; padding:6px 0; font:600 .74rem var(--sans); letter-spacing:.12em; text-transform:uppercase; color:#7d6230; cursor:pointer; text-decoration:underline; text-underline-offset:4px; }
+.event-card.event-focus { box-shadow:0 0 0 2px var(--accent); }
 .events-list { display:grid; gap:24px; max-width:900px; margin:48px auto 0; }
 .event-card { display:grid; grid-template-columns:110px 1fr; background:var(--off-white); border-top:3px solid var(--accent); }
 .event-date { background:var(--black); color:var(--white); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px 12px; }

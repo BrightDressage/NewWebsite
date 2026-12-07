@@ -294,3 +294,10 @@ document.querySelectorAll('[data-enquire]').forEach(function (a) {
   set();
   if (mq.addEventListener) mq.addEventListener('change', set);
 })();
+
+// Test Review price: $55 for visitors in the Americas, £40 for everyone else
+(function () {
+  var usd = false;
+  try { usd = /^(America|US|Pacific\/Honolulu)/.test(Intl.DateTimeFormat().resolvedOptions().timeZone || ''); } catch (e) {}
+  document.querySelectorAll('[data-tr-price]').forEach(function (el) { el.textContent = usd ? '$55' : '£40'; });
+})();
