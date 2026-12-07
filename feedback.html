@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Test Review | Bright Dressage</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="/logo-horse.png">
+<link rel="stylesheet" href="/style.css">
+<style>
+.fb-hero { background:var(--black); color:#fff; padding:130px 0 50px; text-align:center; }
+.fb-hero h1 { font-family:var(--serif); font-weight:400; font-size:clamp(2rem,4.4vw,3.2rem); margin:0 0 12px; }
+.fb-hero p { color:rgba(255,255,255,.8); margin:0; line-height:1.7; }
+.fb-wrap { background:#e9e2d4; padding:50px 0 80px; }
+.fb-box { background:#fff; border-top:3px solid var(--black); padding:26px; max-width:980px; margin:0 auto 22px; }
+.fb-box h2 { font-family:var(--serif); font-weight:400; font-size:1.7rem; margin:0 0 14px; }
+.fb-box video { width:100%; max-height:75vh; background:#000; display:block; }
+.fb-note { white-space:pre-wrap; line-height:1.7; color:#3d3830; margin:16px 0 0; }
+.fb-sheet img { max-width:100%; display:block; }
+.fb-cta { text-align:center; max-width:980px; margin:30px auto 0; }
+.fb-cta p { color:#555; margin:0 0 16px; }
+.fb-miss { text-align:center; padding:60px 20px; }
+@media (max-width:640px) { .fb-box { padding:18px 14px; } .fb-hero { padding:110px 0 40px; } }
+</style>
+</head>
+<body class="sub-page">
+<nav id="navbar">
+<div class="nav-inner">
+<a href="/" class="nav-logo-wrap">
+<img src="/logo-horse.png" alt="Bright Dressage" class="nav-logo-img">
+<span class="nav-logo-text">BRIGHT<span>DRESSAGE</span></span>
+</a>
+<ul class="nav-links">
+<li class="mobile-menu-header">
+<div class="mobile-menu-logo">
+<img src="/logo-horse.png" alt="Bright Dressage" class="mobile-menu-horse">
+<span class="mobile-menu-brand">BRIGHT<span>DRESSAGE</span></span>
+</div>
+<button class="mobile-close" id="mobile-close" aria-label="Close menu">&#10005;</button>
+</li>
+<li><a href="/#about">About</a></li>
+<li><a href="/#services">Services</a></li>
+<li><a href="/online-coaching">Online Coaching</a></li>
+<li><a href="/sales">Horses for Sale</a></li>
+<li class="nav-gift"><a href="/gift-vouchers">Gift Vouchers</a></li>
+<li class="nav-mobile-only"><a href="/book">Book</a></li>
+<li><a href="/#events">Events</a></li>
+<li><a href="/#scores">Results</a></li>
+<li><a href="/#contact">Contact</a></li>
+</ul>
+<a href="/book" class="nav-cta">Book Now</a>
+<button class="hamburger" id="hamburger">&#9776;</button>
+</div>
+</nav>
+<main class="sub-main">
+<section class="fb-hero"><div class="container"><p class="section-tag">Test Review</p><h1 id="fb-title">Your Test Review</h1><p id="fb-sub"></p></div></section>
+<section class="fb-wrap"><div class="container" id="fb-body"><div class="fb-box fb-miss"><p>Loading your review...</p></div></div></section>
+</main>
+<footer>
+<div class="container footer-inner">
+<img src="/logo-horse.png" alt="Bright Dressage" class="footer-logo-img">
+<div class="footer-logo">BRIGHT<span>DRESSAGE</span></div>
+<p class="footer-tagline">British Dressage Rider &amp; Trainer · Cork Farm, Long Hill, Old Wives Lees, Canterbury, Kent, UK, CT4 8BN · Online Coaching Worldwide</p>
+<div class="footer-links">
+<a href="/#about">About</a>
+<a href="/#services">Services</a>
+<a href="/online-coaching">Online Coaching</a>
+<a href="/book">Book</a>
+<a href="/#events">Clinics &amp; Events</a>
+<a href="/results">Results</a>
+<a href="/sales">Horses for Sale</a>
+<a href="/gift-vouchers">Gift Vouchers</a>
+<a href="/#contact">Contact</a>
+<a href="/privacy">Privacy Policy</a>
+<a href="/terms">Terms &amp; Conditions</a>
+<a href="/privacy#cookies">Cookies</a>
+<a href="/#" data-cookie-settings>Cookie Settings</a>
+</div>
+<div class="footer-social">
+<a href="https://www.instagram.com/brightdressage" target="_blank" rel="noopener" class="soc soc-instagram" aria-label="Instagram"></a>
+<a href="https://www.facebook.com/brightdressage" target="_blank" rel="noopener" class="soc soc-facebook" aria-label="Facebook"></a>
+<a href="https://www.youtube.com/@brightdressage" target="_blank" rel="noopener" class="soc soc-youtube" aria-label="YouTube"></a>
+<a href="https://www.tiktok.com/@josephbright963" target="_blank" rel="noopener" class="soc soc-tiktok" aria-label="TikTok"></a>
+</div>
+<p class="footer-copy">&copy; 2026 Bright Dressage · Joseph Bright · All rights reserved</p>
+<p class="footer-bd"><a href="https://britishdressage.online/rider_results/21928" target="_blank">View Joseph's British Dressage Profile &rarr;</a></p>
+<p class="footer-credit">Designed by <a href="https://pipseo.co.uk" target="_blank" rel="noopener">PipSEO Websites</a></p>
+</div>
+</footer>
+<script src="/script.js"></script>
+<script src="/cookies.js"></script>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), id = q.get('id') || '', k = q.get('k') || '', body = document.getElementById('fb-body');
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function src(f) { return '/api/test-review-media?id=' + encodeURIComponent(id) + '&k=' + encodeURIComponent(k) + '&f=' + f; }
+  fetch('/api/test-review?a=view&id=' + encodeURIComponent(id) + '&k=' + encodeURIComponent(k)).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (v) {
+    document.getElementById('fb-title').textContent = v.name ? v.name + ', Your Test Review' : 'Your Test Review';
+    document.getElementById('fb-sub').textContent = [v.test, v.horse].filter(Boolean).join(' · ');
+    body.innerHTML =
+      '<div class="fb-box"><h2>Joe\'s Review</h2><video controls playsinline preload="metadata" src="' + src('feedback') + '"></video>' + (v.note ? '<p class="fb-note">' + esc(v.note) + '</p>' : '') + '</div>' +
+      '<div class="fb-box"><h2>Your Test</h2><video controls playsinline preload="metadata" src="' + src('video') + '"></video></div>' +
+      (v.hasSheet ? '<div class="fb-box fb-sheet"><h2>Your Score Sheet</h2><a href="' + src('sheet') + '" target="_blank" rel="noopener"><img src="' + src('sheet') + '" alt="Score sheet"></a></div>' : '') +
+      '<div class="fb-cta"><p>Want to work on it together? Book a live online lesson with Joe.</p><a href="/book?type=online" class="btn-primary" style="background:var(--black);color:#fff">Book an Online Lesson</a></div>';
+  }).catch(function () {
+    body.innerHTML = '<div class="fb-box fb-miss"><h2>Review not found</h2><p>Please check the link in your email, or contact <a href="mailto:info@brightdressage.com">info@brightdressage.com</a>.</p></div>';
+  });
+})();
+</script>
+</body>
+</html>

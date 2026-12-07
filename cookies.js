@@ -67,7 +67,7 @@
 (function () {
   try {
     if (!/brightdressage\.com$/.test(location.hostname)) return;
-    if (/^\/(register|vouchers-admin|stats)/.test(location.pathname)) return;
+    if (/^\/(register|vouchers-admin|stats|test-reviews|feedback)/.test(location.pathname)) return;
     var q = new URLSearchParams(location.search);
     var body = JSON.stringify({ p: location.pathname, r: document.referrer || '', u: q.get('utm_source') || '', c: q.get('utm_campaign') || '', f: q.get('fbclid') ? 1 : 0, g: q.get('gclid') ? 1 : 0 });
     if (navigator.sendBeacon) navigator.sendBeacon('/api/track', new Blob([body], { type: 'text/plain' }));
@@ -80,7 +80,7 @@
    Turns off right-click, image dragging and text selection on public pages.
    Forms still work normally. Admin pages (Register, vouchers, stats) are left alone. */
 (function () {
-  if (/^\/(register|vouchers-admin|stats)/.test(location.pathname)) return;
+  if (/^\/(register|vouchers-admin|stats|test-reviews|feedback)/.test(location.pathname)) return;
   var css = document.createElement('style');
   css.textContent = 'body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}' +
     'input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:text}' +

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test Reviews | Bright Dressage</title>
+<meta name="description" content="Private.">
+<meta property="og:title" content="Test Reviews | Bright Dressage">
+<meta property="og:description" content="Private.">
+<meta property="og:image" content="https://brightdressage.com/hero-joseph.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="/logo-horse.png">
+<link rel="stylesheet" href="/style.css">
+
+<link rel="canonical" href="https://brightdressage.com/test-reviews">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="/register.css">
+<link rel="manifest" href="/register.webmanifest">
+<link rel="apple-touch-icon" href="/register-apple-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Register">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#0a0a0a">
+<style>
+.trv-row{grid-template-columns:1.3fr 1fr .8fr}
+.trv-video{width:100%;max-height:70vh;background:#000;display:block;margin-top:6px}
+.trv-up{border:1.5px dashed #b9ae99;background:#fbfaf7;padding:18px;text-align:center;position:relative;cursor:pointer;margin-top:6px}
+.trv-up input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;padding:0;border:0}
+.trv-bar{height:8px;background:#e5ddcc;margin-top:10px;display:none}.trv-bar.on{display:block}.trv-bar i{display:block;height:100%;width:0;background:#0a0a0a;transition:width .3s}
+.br-btn:disabled{opacity:.35;cursor:default}
+.trv-big{display:block;width:100%;text-align:center;margin-top:12px}
+.trv-sheet img{max-width:100%;max-height:420px;display:block;border:1px solid var(--light-grey)}
+.p-todo{background:#fff3d6;color:#7a5600}.p-done{background:#e3f4e8;color:#1f6b38}.p-unpaid{background:#f1eded;color:#8a2a2a}
+</style>
+</head>
+<body class="sub-page">
+<nav id="navbar">
+<div class="nav-inner">
+<a href="/" class="nav-logo-wrap">
+<img src="/logo-horse.png" alt="Bright Dressage" class="nav-logo-img">
+<span class="nav-logo-text">BRIGHT<span>DRESSAGE</span></span>
+</a>
+<ul class="nav-links">
+<li class="mobile-menu-header">
+<div class="mobile-menu-logo">
+<img src="/logo-horse.png" alt="Bright Dressage" class="mobile-menu-horse">
+<span class="mobile-menu-brand">BRIGHT<span>DRESSAGE</span></span>
+</div>
+<button class="mobile-close" id="mobile-close" aria-label="Close menu">&#10005;</button>
+</li>
+<li><a href="/#about">About</a></li>
+<li><a href="/#services">Services</a></li>
+<li><a href="/online-coaching">Online Coaching</a></li>
+<li><a href="/sales/">Horses for Sale</a></li>
+<li class="nav-mobile-only"><a href="/book">Book</a></li>
+<li><a href="/#events">Events</a></li>
+<li><a href="/results">Results</a></li>
+<li><a href="/#contact">Contact</a></li>
+</ul>
+<a href="/book" class="nav-cta">Book Now</a>
+<button class="hamburger" id="hamburger">&#9776;</button>
+</div>
+</nav>
+<main class="sub-main">
+<section class="br-page">
+<div class="br">
+<div class="br-tabs"><a href="/register">Register</a><a href="/test-reviews" class="on">Test Reviews</a><a href="/vouchers-admin">Voucher tracker</a><a href="/stats">Stats</a></div>
+<h1>Test Reviews</h1>
+<form id="br-login" class="br-login-wrap">
+<p class="br-sub">Private. Enter the admin password.</p>
+<div class="br-login"><input type="password" id="br-pw" placeholder="Password" autocomplete="current-password"><button class="br-btn" type="submit">Open</button></div>
+<label class="br-keep"><input type="checkbox" id="br-keep" checked> Keep me signed in on this device</label>
+<p class="br-err" id="br-login-msg"></p>
+</form>
+<div id="br-app" hidden>
+<p class="br-sub">Riders' test videos. Watch the test full screen, screen record your review with your voice over, upload the recording here and send it.</p>
+<div class="br-stats" id="trv-stats"></div>
+<div class="br-bar"><select id="trv-f" aria-label="Show"><option value="To review">To review</option><option value="Done">Sent</option><option value="Awaiting payment">Not paid yet</option><option value="">All</option></select></div>
+<div class="br-grid split" id="br-grid">
+<div class="br-list" id="br-list"></div>
+<div id="br-detail"><button type="button" class="br-back" id="br-back" hidden>&larr; All reviews</button><div class="br-card" id="br-card"><p class="br-empty" style="padding:0">Select a review.</p></div></div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer>
+<div class="container footer-inner">
+<img src="/logo-horse.png" alt="Bright Dressage" class="footer-logo-img">
+<div class="footer-logo">BRIGHT<span>DRESSAGE</span></div>
+<p class="footer-tagline">British Dressage Rider &amp; Trainer · Cork Farm, Long Hill, Old Wives Lees, Canterbury, Kent, UK, CT4 8BN · Online Coaching Worldwide</p>
+<div class="footer-links">
+<a href="/#about">About</a>
+<a href="/#services">Services</a>
+<a href="/online-coaching">Online Coaching</a>
+<a href="/book">Book</a>
+<a href="/#events">Clinics &amp; Events</a>
+<a href="/results">Results</a>
+<a href="/sales/">Horses for Sale</a>
+<a href="/#contact">Contact</a>
+<a href="/privacy">Privacy Policy</a>
+<a href="/terms">Terms &amp; Conditions</a>
+<a href="/#" data-cookie-settings>Cookie Settings</a>
+</div>
+<div class="footer-social">
+<a href="https://www.instagram.com/brightdressage" target="_blank" rel="noopener" class="soc soc-instagram" aria-label="Instagram"></a>
+<a href="https://www.facebook.com/brightdressage" target="_blank" rel="noopener" class="soc soc-facebook" aria-label="Facebook"></a>
+<a href="https://www.youtube.com/@brightdressage" target="_blank" rel="noopener" class="soc soc-youtube" aria-label="YouTube"></a>
+<a href="https://www.tiktok.com/@josephbright963" target="_blank" rel="noopener" class="soc soc-tiktok" aria-label="TikTok"></a>
+</div>
+<p class="footer-copy">&copy; 2026 Bright Dressage · Joseph Bright · All rights reserved</p>
+<p class="footer-bd"><a href="https://britishdressage.online/rider_results/21928" target="_blank">View Joseph's British Dressage Profile &rarr;</a></p>
+<p class="footer-credit">Designed by <a href="https://pipseo.co.uk" target="_blank" rel="noopener">PipSEO Websites</a></p>
+</div>
+</footer>
+<script src="/script.js"></script>
+<script src="/cookies.js"></script>
+<script src="/test-reviews.js"></script>
+</body>
+</html>

@@ -388,6 +388,8 @@ h2, h1.as-h2 { font-size: clamp(1.6rem, 7vw, 2.4rem); }
 .coaching-card-wrap { order: 5; display: flex; flex-direction: column; gap: 16px; margin-bottom: 24px; }
 .coaching-btns { order: 6; display: flex; flex-direction: column; gap: 12px; }
 .coaching-btns a { text-align: center; width: 100%; box-sizing: border-box; }
+.coaching-cta { order: 7; display: flex; flex-direction: column; gap: 12px; margin-top: 8px; }
+.coaching-cta a { text-align: center; width: 100%; box-sizing: border-box; }
 #scores { padding: 72px 0; }
 .points-summary { grid-template-columns: repeat(2, 1fr); gap: 2px; margin-bottom: 32px; }
 .pts-card { padding: 16px 8px; }
