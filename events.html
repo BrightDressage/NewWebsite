@@ -22,6 +22,19 @@
 .evp-more p { color:var(--dark-grey); margin:0 0 16px; }
 @media (max-width:640px) { .evp-hero { padding:110px 0 44px; } }
 </style>
+<style>
+#stay { background:var(--white); padding:100px 0; border-top:1px solid var(--light-grey); }
+.stay-grid { display:grid; grid-template-columns:1.1fr 1fr; gap:64px; align-items:center; }
+.stay-photos { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+.stay-photos img { width:100%; height:auto; aspect-ratio:1; object-fit:cover; display:block; }
+.stay-photos .stay-main { grid-column:1 / -1; aspect-ratio:16/10; }
+.stay-copy h2 { margin-bottom:18px; }
+.stay-copy > p:not(.section-tag) { font-size:0.95rem; line-height:1.8; color:#555; }
+.stay-points { list-style:none; margin:22px 0 28px; padding:0; }
+.stay-points li { font-size:0.88rem; color:var(--dark-grey); padding:10px 0 10px 26px; border-bottom:1px solid var(--light-grey); position:relative; }
+.stay-points li::before { content:'\2713'; position:absolute; left:0; color:var(--accent); }
+@media (max-width: 900px) { #stay { padding:64px 0; } .stay-grid { display:flex; flex-direction:column; gap:0; } .stay-copy { display:contents; } .stay-copy .section-tag { order:-2; } .stay-copy h2 { order:-1; margin-bottom:24px; } .stay-photos { margin-bottom:28px; } .stay-copy > p:not(.section-tag), .stay-points, .stay-copy > a { order:1; } .stay-copy > a { align-self:flex-start; } }
+</style>
 </head>
 <body class="sub-page evp-page">
 <nav id="navbar">
@@ -38,15 +51,15 @@
 </div>
 <button class="mobile-close" id="mobile-close" aria-label="Close menu">&#10005;</button>
 </li>
-<li><a href="/#about">About</a></li>
-<li><a href="/#services">Services</a></li>
+<li><a href="/about">About</a></li>
+<li><a href="/services">Services</a></li>
 <li><a href="/online-coaching">Online Coaching</a></li>
 <li><a href="/sales">Horses for Sale</a></li>
 <li class="nav-gift"><a href="/gift-vouchers">Gift Vouchers</a></li>
 <li class="nav-mobile-only"><a href="/book">Book</a></li>
 <li><a href="/events">Events</a></li>
 <li><a href="/#scores">Results</a></li>
-<li><a href="/#contact">Contact</a></li>
+<li><a href="/contact">Contact</a></li>
 </ul>
 <a href="/book" class="nav-cta">Book Now</a>
 <button class="hamburger" id="hamburger">&#9776;</button>
@@ -64,6 +77,29 @@
 </div>
 </section>
 <div class="evp-more"><div class="container"><p>Want to host a clinic with Joe at your own yard?</p><a href="/#contact" class="btn-primary" style="background:var(--black);color:#fff">Get in Touch</a></div></div>
+<section id="stay">
+<div class="container stay-grid">
+<div class="stay-photos">
+<img class="stay-main" src="/woolpack-inn.jpg" alt="The Woolpack Inn, Chilham" loading="lazy" width="1000" height="1000">
+<img src="/woolpack-room.jpg" alt="A bedroom at The Woolpack Inn" loading="lazy" width="700" height="700">
+<img src="/woolpack-bath.jpg" alt="Copper roll-top bath at The Woolpack Inn" loading="lazy" width="700" height="700">
+<img src="/woolpack-dining.jpg" alt="The round dining room at The Woolpack Inn" loading="lazy" width="700" height="700">
+</div>
+<div class="stay-copy">
+<p class="section-tag">Staying Nearby</p>
+<h2>Make a Few Days of It</h2>
+<p>Coming for a clinic or a camp? The Woolpack Inn in Chilham is a 600-year-old village inn just a few minutes from Cork Farm. Bring a non-riding partner or friends: there's Chilham's castle and village square on the doorstep, countryside walks, and Canterbury close by.</p>
+<ul class="stay-points">
+<li>Rooms in the main inn and the converted old stables</li>
+<li>Restaurant and bar, so you're sorted after riding</li>
+<li>Free parking, and Chilham station a short walk away</li>
+<li>On the Pilgrims' Way and North Downs Way, about 15 minutes' drive from Canterbury</li>
+<li>Ideal for a group of friends on a longer camp</li>
+</ul>
+<a href="https://www.woolpackchilham.co.uk" class="btn-outline-dark" target="_blank" rel="noopener">Visit The Woolpack</a>
+</div>
+</div>
+</section>
 </main>
 <footer>
 <div class="container footer-inner">
@@ -71,15 +107,15 @@
 <div class="footer-logo">BRIGHT<span>DRESSAGE</span></div>
 <p class="footer-tagline">British Dressage Rider &amp; Trainer · Cork Farm, Long Hill, Old Wives Lees, Canterbury, Kent, UK, CT4 8BN · Online Coaching Worldwide</p>
 <div class="footer-links">
-<a href="/#about">About</a>
-<a href="/#services">Services</a>
+<a href="/about">About</a>
+<a href="/services">Services</a>
 <a href="/online-coaching">Online Coaching</a>
 <a href="/book">Book</a>
 <a href="/events">Clinics &amp; Events</a>
 <a href="/results">Results</a>
 <a href="/sales">Horses for Sale</a>
 <a href="/gift-vouchers">Gift Vouchers</a>
-<a href="/#contact">Contact</a>
+<a href="/contact">Contact</a>
 <a href="/privacy">Privacy Policy</a>
 <a href="/terms">Terms &amp; Conditions</a>
 <a href="/privacy#cookies">Cookies</a>
