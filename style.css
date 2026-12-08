@@ -1045,6 +1045,10 @@ details.booking-help .booking-facts { padding:0 30px 20px; }
 .livery-strip p { color:var(--dark-grey); margin:0; }
 .livery-strip .btn-outline-dark { white-space:nowrap; }
 @media (max-width:768px) { .livery-strip-inner { flex-direction:column; align-items:flex-start; gap:22px; } .livery-strip .btn-outline-dark { width:100%; text-align:center; box-sizing:border-box; } }
+.livery-strip-img { flex:none; width:180px; display:block; }
+.livery-strip-img img { width:100% !important; height:135px !important; max-height:none !important; object-fit:cover; display:block; }
+.livery-strip-text { flex:1; }
+@media (max-width:768px) { .livery-strip-img { width:100%; } .livery-strip-img img { height:190px !important; } }
 .us-visitor .livery-strip { display:none; }
 /* Region links: each overseas coaching link only shows in its own region */
 .no-usa-link a[href^="/online-coaching-usa"], .no-usa-link .pivo-zoom:has(a[href^="/online-coaching-usa"]),
