@@ -850,7 +850,8 @@ footer { padding: 48px 0 32px; }
 }
 
 /* BOOK STRIP on the home page: two clear choices, full calendar lives on /book */
-#booking .book-strip { display:grid; grid-template-columns:1fr 1fr; gap:20px; max-width:900px; margin:0 auto; }
+#booking .book-strip { display:grid; grid-template-columns:1fr 1fr 1fr; gap:20px; max-width:1100px; margin:0 auto; }
+@media (max-width: 1000px) and (min-width: 701px) { #booking .book-strip { grid-template-columns:1fr 1fr; } }
 .book-choice { display:flex; flex-direction:column; gap:8px; padding:30px 32px; background:var(--white); border:1px solid var(--light-grey); border-top:2px solid var(--accent); text-decoration:none; color:var(--black); transition:box-shadow .25s, transform .25s; }
 .book-choice:hover { box-shadow:0 16px 36px rgba(0,0,0,0.08); transform:translateY(-2px); }
 .book-choice-tag { font-size:0.68rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--accent); font-weight:600; }
